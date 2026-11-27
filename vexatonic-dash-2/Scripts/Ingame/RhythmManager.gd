@@ -425,6 +425,7 @@ func assign_note(note: Note):
 	lane.add_note(note)
 	noteHolders[note.get_data().color].notes.append(note)
 	note.judgement_spread.connect($IngameDataManager.catch_judgement)
+	note.judgement_spread.connect($IngameEffectManager.catch_judgement)
 	if (note.get_data().type == 2):
 		note.judgement_spread.connect(lane._on_jump_character)
 		lane.pending_jump_notes.append(note)

@@ -79,7 +79,7 @@ func catch_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: No
 	if total_note_calls > 0 and pressed_note_count >= total_note_calls:
 		all_notes_cleared.emit()
 
-		
+
 
 # 트랙 스킵 관련 값들을 미리 계산. RhythmManager가 아니라 여기서 자체적으로 chart_path를 구해야
 # _ready() 시점(= IngameUIManager._ready()보다 먼저)에 best_score_border까지 확정할 수 있음
