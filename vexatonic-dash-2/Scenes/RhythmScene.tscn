@@ -61,6 +61,8 @@ ingameDataManager = NodePath("../IngameDataManager")
 [node name="IngameEffectManager" type="Node" parent="RhythmManager" unique_id=872059590]
 script = ExtResource("11_4q30a")
 
+[node name="Effects" type="Node2D" parent="RhythmManager/IngameEffectManager" unique_id=1982806798]
+
 [node name="CharacterHolder" type="Node2D" parent="RhythmManager" unique_id=1750939579]
 
 [node name="Line" parent="RhythmManager/CharacterHolder" unique_id=1871678190 instance=ExtResource("7_frbmc")]
