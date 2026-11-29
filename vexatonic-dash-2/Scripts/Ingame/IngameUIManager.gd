@@ -85,7 +85,7 @@ func _on_status_update(status: GameStatus) -> void:
 			rounded = roundi(status.possible_score)
 	score_text.text = "SCORE %07d" % rounded
 	
-	var note_position := get_note_position(status.note)
+	var note_position := get_judgement_text_pos(status.note)
 
 	# 판정 텍스트 표시
 	var judgement_text = JUDGEMENT_TEXT.instantiate()
@@ -197,7 +197,7 @@ func _on_result_confirm():
 	await TransitionOverlay.close()
 	get_tree().change_scene_to_file("res://Scenes/SelectSong.tscn")
 
-func get_note_position(note: Note) -> Vector2:
+func get_judgement_text_pos(note: Note) -> Vector2:
 	var note_pos = get_viewport().get_canvas_transform() * note.global_position
 	if (Setting.gamemode == Setting.GAMEMODE.Suregi):
 		note_pos.y = get_viewport().get_visible_rect().size.y * 0.65

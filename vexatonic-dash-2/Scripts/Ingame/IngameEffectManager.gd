@@ -6,14 +6,8 @@ class_name IngameEffectManager
 
 
 func catch_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: Note.Fastslow):
-	pass
-	var effect := hit_effect_scene.instantiate() as HitEffect
-	effects.add_child(effect)
-
-	#effect.global_position = hit_position
-
 	var strength := 1.0
-
+	
 	match judgement:
 		0:
 			strength = 1.25
@@ -23,5 +17,11 @@ func catch_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: No
 			strength = 0.75
 		_:
 			return
+	
+	
+	var effect := hit_effect_scene.instantiate() as HitEffect
+	effects.add_child(effect)
 
-	#effect.play(note_color, strength)
+	effect.global_position = note.global_position
+
+	effect.play(note.get_data().color, strength)
