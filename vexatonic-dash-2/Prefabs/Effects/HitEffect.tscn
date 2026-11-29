@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://rftxt8kff0hx"]
 
 [ext_resource type="Script" uid="uid://ne3hmoh48o5r" path="res://Scripts/Effect/HitEffect.gd" id="1_hit_effect"]
-[ext_resource type="Script" uid="uid://cvuej1txmdow6" path="res://Scripts/Effect/HitRing.gd" id="2_3b8v0"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
 blend_mode = 1
@@ -43,8 +42,8 @@ initial_velocity_max = 300.41998
 gravity = Vector3(0, 0, 0)
 damping_min = 50.000004
 damping_max = 70.0
-scale_min = 0.19999999
-scale_max = 0.5
+scale_min = 2.0
+scale_max = 5.0
 color_ramp = SubResource("GradientTexture1D_lifetime")
 
 [node name="HitEffect" type="Node2D" unique_id=930229896]
@@ -64,6 +63,3 @@ one_shot = true
 explosiveness = 1.0
 visibility_rect = Rect2(-360, -360, 720, 720)
 process_material = SubResource("ParticleProcessMaterial_sparks")
-
-[node name="Ring" type="Node2D" parent="." unique_id=1589563105]
-script = ExtResource("2_3b8v0")

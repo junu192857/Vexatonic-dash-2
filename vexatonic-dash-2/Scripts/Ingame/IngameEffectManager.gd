@@ -24,4 +24,4 @@ func catch_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: No
 
 	effect.global_position = note.global_position
 
-	effect.play(note.get_data().color, strength)
+	effect.play(Setting.PROCESSED_COLORS[note.get_data().color], strength)
