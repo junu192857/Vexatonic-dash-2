@@ -3,9 +3,19 @@ extends Node2D
 
 @export_category("Shape")
 @export var flash_radius: float = 32.0
+@export_range(0.0, 1.0, 0.01) var flash_alpha: float = 0.5
+
 @export var ring_radius: float = 54.0
+@export var ring_width: float = 2.5
+@export_range(0.0, 1.0, 0.01) var ring_alpha: float = 0.55
+
 @export_range(0.1, 1.0, 0.01) var inner_ring_ratio: float = 0.62
-@export var ring_width: float = 5.0
+@export_range(0.0, 1.0, 0.01) var inner_ring_alpha: float = 0.35
+
+@export_category("Glow")
+@export var glow_width: float = 14.0
+@export_range(0.0, 1.0, 0.01) var glow_alpha: float = 0.10
+@export_range(1, 8, 1) var glow_layers: int = 4
 
 @export_category("Animation")
 @export var effect_duration: float = 0.24
@@ -25,20 +35,54 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	var flash_color := Color(effect_color, 0.55)
-	var outer_color := Color(effect_color, 0.95)
-	var inner_color := Color.WHITE
+	# 중앙의 채움 원은 아주 희미하게 유지한다.
+	draw_circle(
+		Vector2.ZERO,
+		flash_radius,
+		Color(effect_color, flash_alpha)
+	)
 
-	draw_circle(Vector2.ZERO, flash_radius, flash_color)
-	draw_arc(Vector2.ZERO, ring_radius, 0.0, TAU, 64, outer_color, ring_width, true)
+	# 넓고 희미한 선부터 차례대로 겹쳐서 발광을 표현한다.
+	for layer in range(glow_layers, 0, -1):
+		var ratio := float(layer) / float(glow_layers)
+		var layer_width := ring_width + glow_width * ratio
+
+		# 바깥쪽일수록 더 투명하게 만든다.
+		var proximity := 1.0 - ratio
+		var layer_alpha := glow_alpha * lerpf(0.25, 1.0, proximity)
+
+		draw_arc(
+			Vector2.ZERO,
+			ring_radius,
+			0.0,
+			TAU,
+			64,
+			Color(effect_color, layer_alpha),
+			layer_width,
+			true
+		)
+
+	# outer ring
+	draw_arc(
+		Vector2.ZERO,
+		ring_radius,
+		0.0,
+		TAU,
+		64,
+		Color(effect_color, ring_alpha),
+		ring_width,
+		true
+	)
+	
+	# inner ring
 	draw_arc(
 		Vector2.ZERO,
 		ring_radius * inner_ring_ratio,
 		0.0,
 		TAU,
 		64,
-		inner_color,
-		maxf(1.0, ring_width * 0.45),
+		Color(effect_color, inner_ring_alpha),
+		3.0,
 		true
 	)
 
