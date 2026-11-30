@@ -37,13 +37,12 @@ gradient = SubResource("Gradient_lifetime")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
 spread = 180.0
-initial_velocity_min = 180.81999
-initial_velocity_max = 300.41998
+initial_velocity_min = 550.27997
+initial_velocity_max = 669.88
 gravity = Vector3(0, 0, 0)
 damping_min = 50.000004
 damping_max = 70.0
-scale_min = 2.0
-scale_max = 5.0
+scale_min = 0.5
 color_ramp = SubResource("GradientTexture1D_lifetime")
 
 [node name="HitEffect" type="Node2D" unique_id=930229896]
@@ -61,5 +60,6 @@ texture = SubResource("GradientTexture2D_spark")
 lifetime = 0.3
 one_shot = true
 explosiveness = 1.0
+fixed_fps = 60
 visibility_rect = Rect2(-360, -360, 720, 720)
 process_material = SubResource("ParticleProcessMaterial_sparks")
