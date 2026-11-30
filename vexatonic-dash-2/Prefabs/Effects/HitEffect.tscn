@@ -37,8 +37,8 @@ gradient = SubResource("Gradient_lifetime")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
 spread = 180.0
-initial_velocity_min = 550.27997
-initial_velocity_max = 669.88
+initial_velocity_min = 244.86
+initial_velocity_max = 364.46
 gravity = Vector3(0, 0, 0)
 damping_min = 50.000004
 damping_max = 70.0
@@ -48,6 +48,9 @@ color_ramp = SubResource("GradientTexture1D_lifetime")
 [node name="HitEffect" type="Node2D" unique_id=930229896]
 material = SubResource("CanvasItemMaterial_add")
 script = ExtResource("1_hit_effect")
+effect_duration = 0.5
+end_scale = 1.75
+base_particle_count = 30
 
 [node name="Flash" type="Sprite2D" parent="." unique_id=58531358]
 scale = Vector2(0.25, 0.25)
@@ -62,4 +65,5 @@ one_shot = true
 explosiveness = 1.0
 fixed_fps = 60
 visibility_rect = Rect2(-360, -360, 720, 720)
+local_coords = true
 process_material = SubResource("ParticleProcessMaterial_sparks")
