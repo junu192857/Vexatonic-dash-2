@@ -8,6 +8,8 @@ const SELECTED_COLORS = [Color(1,0,1), Color(0,1,1), Color(1,1,0.7), Color(0,1,0
 const MISSED_COLORS: Array[Color] = [Color(0.431, 0.309, 0.245, 1.0), Color(0.217, 0.216, 0.308, 1.0), Color(0.402, 0.394, 0.258, 1.0), Color(0.376, 0.391, 0.272, 1.0)]
 const EFFECT_COLORS: Array[Color] = [Color(1,0,1), Color(0,1,1), Color(1,1,0.7), Color(0,1,0.5)]
 
+const JUDGEMENT_COLORS: Array[Color] = [Color(1.0, 0.0, 1.0, 1.0), Color(0.0, 1.0, 1.0, 1.0), Color(0.766, 0.354, 0.0, 1.0)]
+
 static var PX_PER_MS = 0.5
 #단노트의 좌우 길이
 static var NOTE_WIDTH = 24

@@ -28,14 +28,14 @@ extends Node2D
 @onready var sparks: GPUParticles2D = $Sparks
 
 var effect_color: Color = Color.WHITE
-
+var effect_judgement_color: Color = Color.WHITE
 
 func _ready() -> void:
 	visible = false
 
 
 func _draw() -> void:
-	# 중앙의 채움 원은 아주 희미하게 유지한다.
+	# inner circle(filled)
 	draw_circle(
 		Vector2.ZERO,
 		flash_radius,
@@ -87,8 +87,9 @@ func _draw() -> void:
 	)
 
 
-func play(color: Color, strength: float = 1.0) -> void:
-	effect_color = color
+func play(color: int, judgement: int, strength: float = 1.0) -> void:
+	effect_color = Setting.EFFECT_COLORS[color]
+	effect_judgement_color = Setting.JUDGEMENT_COLORS[judgement]
 	visible = true
 	modulate = Color.WHITE
 	queue_redraw()

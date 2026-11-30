@@ -9,15 +9,15 @@ func show_text(judgement: int, combo: int, fastslow: Note.Fastslow, combo_cut: b
 	match judgement:
 		0:
 			judgement_text.text = "VEXATONIC"
-			judgement_text.modulate = Color(1.0, 0.0, 1.0, 1.0)
+			judgement_text.modulate = Setting.JUDGEMENT_COLORS[judgement]
 			_apply_display_setting(Setting.vexatonic_display)
 		1:
 			judgement_text.text = "SPARKLIC"
-			judgement_text.modulate = Color(0.0, 1.0, 1.0, 1.0)
+			judgement_text.modulate = Setting.JUDGEMENT_COLORS[judgement]
 			_apply_display_setting(Setting.sparklic_display)
 		2:
 			judgement_text.text = "WILD"
-			judgement_text.modulate = Color(0.766, 0.354, 0.0, 1.0)
+			judgement_text.modulate = Setting.JUDGEMENT_COLORS[judgement]
 			_apply_display_setting(Setting.wild_display)
 		3:
 			judgement_text.text = "MISS"
