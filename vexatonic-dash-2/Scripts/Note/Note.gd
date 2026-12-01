@@ -89,7 +89,7 @@ func set_line():
 	var note_data = get_data()
 	
 	if note_data.adjusted:
-		line.modulate = Color(0.812, 0.225, 0.0, 1.0)
+		line.modulate = Color(3.000, 0.500, 0.0, 1.0)
 	else:
 		line.modulate = Setting.LINE_COLORS[note_data.color]
 	
