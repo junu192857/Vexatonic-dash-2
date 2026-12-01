@@ -11,6 +11,8 @@ extends Node2D
 
 @export_range(0.1, 1.0, 0.01) var inner_ring_ratio: float = 0.62
 @export_range(0.0, 1.0, 0.01) var inner_ring_alpha: float = 0.35
+@export var inner_ring_width: float = 3.0
+
 
 @export_category("Glow")
 @export var glow_width: float = 14.0
@@ -82,7 +84,7 @@ func _draw() -> void:
 		TAU,
 		64,
 		Color(effect_color, inner_ring_alpha),
-		3.0,
+		inner_ring_width,
 		true
 	)
 
