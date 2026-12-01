@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://rftxt8kff0hx"]
+
+[ext_resource type="Script" uid="uid://ne3hmoh48o5r" path="res://Scripts/Effect/HitEffect.gd" id="1_hit_effect"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_730rc"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_730rc"]
+gradient = SubResource("Gradient_730rc")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_spark"]
+offsets = PackedFloat32Array(0, 0.42, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.9, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_spark"]
+gradient = SubResource("Gradient_spark")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_lifetime"]
+offsets = PackedFloat32Array(0, 0.65, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.8, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lifetime"]
+gradient = SubResource("Gradient_lifetime")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_sparks"]
+spread = 180.0
+initial_velocity_min = 244.86
+initial_velocity_max = 364.46
+gravity = Vector3(0, 0, 0)
+damping_min = 50.000004
+damping_max = 70.0
+scale_min = 0.5
+color_ramp = SubResource("GradientTexture1D_lifetime")
+
+[node name="HitEffect" type="Node2D" unique_id=930229896]
+material = SubResource("CanvasItemMaterial_add")
+script = ExtResource("1_hit_effect")
+effect_duration = 0.5
+end_scale = 1.75
+base_particle_count = 30
+
+[node name="Flash" type="Sprite2D" parent="." unique_id=58531358]
+scale = Vector2(0.25, 0.25)
+texture = SubResource("GradientTexture2D_730rc")
+
+[node name="Sparks" type="GPUParticles2D" parent="." unique_id=1669627748]
+emitting = false
+amount = 25
+texture = SubResource("GradientTexture2D_spark")
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+fixed_fps = 60
+visibility_rect = Rect2(-360, -360, 720, 720)
+local_coords = true
+process_material = SubResource("ParticleProcessMaterial_sparks")

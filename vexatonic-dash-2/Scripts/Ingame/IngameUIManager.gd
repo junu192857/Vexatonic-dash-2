@@ -85,10 +85,12 @@ func _on_status_update(status: GameStatus) -> void:
 			rounded = roundi(status.possible_score)
 	score_text.text = "SCORE %07d" % rounded
 	
+	var note_position := get_judgement_text_pos(status.note)
+
 	# 판정 텍스트 표시
 	var judgement_text = JUDGEMENT_TEXT.instantiate()
 	canvasLayer.add_child(judgement_text)
-	judgement_text.global_position = get_note_position(status.note)
+	judgement_text.global_position = note_position
 	judgement_text.show_text(status.judgement, status.combo, status.fastslow, status.combo_cut)
 	
 	var tween = judgement_text.create_tween()
@@ -99,6 +101,7 @@ func _on_status_update(status: GameStatus) -> void:
 	# 강제종료 기준 스코어 표시 (랭크/최고기록 기준일 때만)
 	if status.track_skip_margin_applicable:
 		forcedStopScoreInfo.text = "앞으로 %d" % max(0, status.track_skip_margin)
+
 
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
@@ -194,7 +197,7 @@ func _on_result_confirm():
 	await TransitionOverlay.close()
 	get_tree().change_scene_to_file("res://Scenes/SelectSong.tscn")
 
-func get_note_position(note: Note):
+func get_judgement_text_pos(note: Note) -> Vector2:
 	var note_pos = get_viewport().get_canvas_transform() * note.global_position
 	if (Setting.gamemode == Setting.GAMEMODE.Suregi):
 		note_pos.y = get_viewport().get_visible_rect().size.y * 0.65

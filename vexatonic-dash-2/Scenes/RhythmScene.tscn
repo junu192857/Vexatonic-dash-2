@@ -11,10 +11,12 @@
 [ext_resource type="Script" uid="uid://shwpvgrbox8d" path="res://Scripts/Ingame/IngameDataManager.gd" id="7_wjq5j"]
 [ext_resource type="Script" uid="uid://breghgt5p5ixy" path="res://Scripts/Ingame/IngameUIManager.gd" id="8_pee8w"]
 [ext_resource type="PackedScene" uid="uid://pfmgxw12a4yj" path="res://Prefabs/Ingame/JudgementText.tscn" id="9_qa11p"]
+[ext_resource type="Script" uid="uid://hjbr2i0fuvdh" path="res://Scripts/Ingame/IngameEffectManager.gd" id="11_4q30a"]
 [ext_resource type="Texture2D" uid="uid://cwewgb07d6uwe" path="res://Textures/IngameBackgroundMirrored.jpg" id="12_63m28"]
+[ext_resource type="PackedScene" uid="uid://rftxt8kff0hx" path="res://Prefabs/Effects/HitEffect.tscn" id="12_m1qj4"]
 [ext_resource type="Texture2D" uid="uid://bg77qwagtnkvs" path="res://Textures/BlackSquare.jpg" id="12_ublex"]
 [ext_resource type="Texture2D" uid="uid://bs17oeapa4q3o" path="res://Textures/IngameBackground.jpg" id="13_g5yvx"]
-[ext_resource type="AudioStream" uid="uid://cg2p5s23yrb8h" path="res://Songs/TutorialSong.mp3" id="13_qvaf3"]
+[ext_resource type="AudioStream" uid="uid://47n4dx4gu6ca" path="res://Songs/TutorialSong.mp3" id="13_qvaf3"]
 [ext_resource type="Script" uid="uid://en0omrumjk71" path="res://Scripts/Tutorial/TutorialManager.gd" id="15_t4mny"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="16_r4r31"]
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="17_rvley"]
@@ -56,6 +58,12 @@ centerCover = NodePath("../../CanvasLayer/Control/CenterCover")
 forcedStopPanel = NodePath("../../CanvasLayer/Control/ScorePanel/ForcedStopPanel")
 forcedStopScorePanel = NodePath("../../CanvasLayer/Control/ScorePanel/ForcedStopScorePanel")
 ingameDataManager = NodePath("../IngameDataManager")
+
+[node name="IngameEffectManager" type="Node" parent="RhythmManager" unique_id=872059590]
+script = ExtResource("11_4q30a")
+hit_effect_scene = ExtResource("12_m1qj4")
+
+[node name="Effects" type="Node2D" parent="RhythmManager/IngameEffectManager" unique_id=1982806798]
 
 [node name="CharacterHolder" type="Node2D" parent="RhythmManager" unique_id=1750939579]
 
