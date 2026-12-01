@@ -1,8 +1,8 @@
 [gd_resource type="GradientTexture2D" format=3 uid="uid://bohrr1apn2kkv"]
 
 [sub_resource type="Gradient" id="Gradient_n2fq8"]
-offsets = PackedFloat32Array(0, 0.3856383, 0.5984043, 1)
-colors = PackedColorArray(0.82605994, 0.82606006, 0.8260599, 1, 0.832902, 0.83290225, 0.8329019, 1, 0.88453114, 0.88453114, 0.884531, 1, 0.90533507, 0.9053352, 0.90533507, 1)
+offsets = PackedFloat32Array(0, 0.3324468, 0.6781915, 1)
+colors = PackedColorArray(0.60284376, 0.60284275, 0.6028424, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0.5354204, 0.5354213, 0.5354204, 1)
 
 [resource]
 gradient = SubResource("Gradient_n2fq8")
