@@ -12,7 +12,7 @@ enum Fastslow { NOTHING = 0, FAST = 1, SLOW = 2 }
 signal judgement_spread(judgement: int, note: Note, is_long_end: bool, fastslow: Fastslow)
 
 @onready var sprite:Sprite2D = $Sprite2D
-@onready var line:Line2D = $Line2D
+@onready var line:Line2D = $AdjustLine
 
 var data: NoteData
 
