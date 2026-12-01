@@ -29,15 +29,15 @@ func set_data(p_data: NoteData):
 		data = p_data
 
 func select_color():
-	if (data.type == 2 and is_marker):
+	if (get_data().type == 2 and is_marker):
 		body.modulate = Color(1,1,1)
 	else:
 		body.modulate = Setting.UNPROCESSED_COLORS[get_data().color]
 
 func process_input(p_color: int, pressed_ms: float) -> int:
 	if is_hit: return Judgement.PASS
-	if data.color != p_color: return Judgement.PASS
-	var deltaTime = pressed_ms - data.time
+	if get_data().color != p_color: return Judgement.PASS
+	var deltaTime = pressed_ms - get_data().time
 	if abs(deltaTime) > WILD_MS: return Judgement.PASS
 	var raw_judgement = (
 		Judgement.VEXATONIC if abs(deltaTime) <= VEXATONIC_MS else
@@ -78,7 +78,7 @@ func get_data() -> NoteData:
 
 # 롱노트 전용 메서드 스텁 — LongNote에서 오버라이드
 func get_marker() -> Note:
-	if (data.type not in [1, 2]):
+	if (get_data().type not in [1, 2]):
 		return null
 	for child in get_children():
 		if child is Note:
@@ -86,10 +86,12 @@ func get_marker() -> Note:
 	return null
 
 func set_line():
-	if data.adjusted:
+	var note_data = get_data()
+	
+	if note_data.adjusted:
 		line.modulate = Color(0.812, 0.225, 0.0, 1.0)
 	else:
-		line.modulate = Setting.LINE_COLORS[data.color]
+		line.modulate = Setting.LINE_COLORS[note_data.color]
 	
 func set_line_scale():
 	line.points = PackedVector2Array([
