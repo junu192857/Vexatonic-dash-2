@@ -23,8 +23,17 @@
 [ext_resource type="FontFile" uid="uid://b4ulcao8amlsl" path="res://Fonts/SB_Window_Font/SB 어그로 M.ttf" id="18_qvaf3"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="18_twb25"]
 
+[sub_resource type="Environment" id="Environment_5h11f"]
+background_mode = 3
+glow_enabled = true
+glow_intensity = 0.8
+glow_hdr_scale = 1.5
+
 [node name="RhythmScene" type="Node2D" unique_id=2112385734]
 metadata/_edit_vertical_guides_ = [-111.0]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1392818902]
+environment = SubResource("Environment_5h11f")
 
 [node name="RhythmManager" type="Node2D" parent="." unique_id=912655519]
 script = ExtResource("2_wib5u")

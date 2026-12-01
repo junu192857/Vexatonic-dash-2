@@ -11,8 +11,8 @@ enum Judgement { VEXATONIC = 0, SPARKLIC = 1, WILD = 2, MISS = 3, PASS = 4 }
 enum Fastslow { NOTHING = 0, FAST = 1, SLOW = 2 }
 signal judgement_spread(judgement: int, note: Note, is_long_end: bool, fastslow: Fastslow)
 
-@onready var sprite:Sprite2D = $Sprite2D
-@onready var line:Line2D = $Line2D
+@onready var body:Sprite2D = $NoteBody2
+@onready var line:Line2D = $NoteLine
 
 var data: NoteData
 
@@ -29,15 +29,15 @@ func set_data(p_data: NoteData):
 		data = p_data
 
 func select_color():
-	if (data.type == 2 and is_marker):
-		sprite.modulate = Color(1,1,1)
+	if (get_data().type == 2 and is_marker):
+		body.modulate = Color(1,1,1)
 	else:
-		sprite.modulate = Setting.UNPROCESSED_COLORS[get_data().color]
+		body.modulate = Setting.UNPROCESSED_COLORS[get_data().color]
 
 func process_input(p_color: int, pressed_ms: float) -> int:
 	if is_hit: return Judgement.PASS
-	if data.color != p_color: return Judgement.PASS
-	var deltaTime = pressed_ms - data.time
+	if get_data().color != p_color: return Judgement.PASS
+	var deltaTime = pressed_ms - get_data().time
 	if abs(deltaTime) > WILD_MS: return Judgement.PASS
 	var raw_judgement = (
 		Judgement.VEXATONIC if abs(deltaTime) <= VEXATONIC_MS else
@@ -56,10 +56,10 @@ func process_input(p_color: int, pressed_ms: float) -> int:
 	return judgement
 
 func process_color(): 
-	sprite.modulate = Setting.PROCESSED_COLORS[get_data().color]
+	body.modulate = Setting.PROCESSED_COLORS[get_data().color]
 
 func process_missed_color():
-	sprite.modulate = Setting.MISSED_COLORS[get_data().color]
+	body.modulate = Setting.MISSED_COLORS[get_data().color]
 
 func spread_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: Fastslow = Fastslow.NOTHING):
 	judgement_spread.emit(judgement, note, is_long_end, fastslow)
@@ -78,7 +78,7 @@ func get_data() -> NoteData:
 
 # 롱노트 전용 메서드 스텁 — LongNote에서 오버라이드
 func get_marker() -> Note:
-	if (data.type not in [1, 2]):
+	if (get_data().type not in [1, 2]):
 		return null
 	for child in get_children():
 		if child is Note:
@@ -86,18 +86,24 @@ func get_marker() -> Note:
 	return null
 
 func set_line():
-	line.modulate = Color(0.812, 0.225, 0.0, 1.0)
-	line.width = 6.0
-	line.visible = true
+	var note_data = get_data()
+	
+	if note_data.adjusted:
+		line.modulate = Color(3.000, 0.500, 0.0, 1.0)
+	else:
+		line.modulate = Setting.LINE_COLORS[note_data.color]
 	
 func set_line_scale():
 	line.points = PackedVector2Array([
-		Vector2(-14.0, 30.0 * Setting.note_width_scale()),
-		Vector2(12.0, 30.0 * Setting.note_width_scale()),
-		Vector2(12.0, -30.0 * Setting.note_width_scale()),
-		Vector2(-12.0, -30.0 * Setting.note_width_scale()),
-		Vector2(-12.0, 30.0 * Setting.note_width_scale())
+		Vector2(-(0.5 * Setting.NOTE_WIDTH + 2), 30.0 * Setting.note_width_scale()),
+		Vector2(0.5 * Setting.NOTE_WIDTH, 30.0 * Setting.note_width_scale()),
+		Vector2(0.5 * Setting.NOTE_WIDTH, -30.0 * Setting.note_width_scale()),
+		Vector2(-0.5 * Setting.NOTE_WIDTH, -30.0 * Setting.note_width_scale()),
+		Vector2(-0.5 * Setting.NOTE_WIDTH, 30.0 * Setting.note_width_scale())
 	])
+
+func set_width():
+	body.scale.y = Setting.note_width_scale()
 
 func start_hold(_is_left: bool, _time: float, _start_adjust: bool) -> void: pass
 func release_hold(_is_left: bool, _time: float) -> void: pass
