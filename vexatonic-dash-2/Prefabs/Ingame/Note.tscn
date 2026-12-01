@@ -1,22 +1,16 @@
 [gd_scene format=3 uid="uid://byjtw0yjya7ia"]
 
-[ext_resource type="Texture2D" uid="uid://bwm7x5kcscs40" path="res://Textures/NoteBase.jpg" id="1_6w4eq"]
 [ext_resource type="Script" uid="uid://brm0k422e5mbt" path="res://Scripts/Note/Note.gd" id="2_cp8im"]
+[ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/NoteBase.tres" id="2_rnbm4"]
 
 [node name="Note" type="Node2D" unique_id=1307802017]
 z_index = 2
 z_as_relative = false
 script = ExtResource("2_cp8im")
 
-[node name="NoteBody" type="Sprite2D" parent="." unique_id=1729566812]
-texture = ExtResource("1_6w4eq")
+[node name="NoteBody2" type="Sprite2D" parent="." unique_id=210600917]
+texture = ExtResource("2_rnbm4")
 
 [node name="NoteLine" type="Line2D" parent="." unique_id=1557686775]
-visible = false
-points = PackedVector2Array(-14, 30, 12, 30, 12, -30, -12, -30, -12, 30)
-width = 4.0
-
-[node name="AdjustLine" type="Line2D" parent="." unique_id=384051781]
-visible = false
 points = PackedVector2Array(-14, 30, 12, 30, 12, -30, -12, -30, -12, 30)
 width = 4.0
