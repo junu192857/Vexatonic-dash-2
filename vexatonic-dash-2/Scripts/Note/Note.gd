@@ -88,8 +88,8 @@ func get_marker() -> Note:
 func set_line():
 	var note_data = get_data()
 	
-	if note_data.adjusted:
-		line.modulate = Color(3.000, 0.500, 0.0, 1.0)
+	if note_data.adjusted and not is_marker:
+		line.modulate = Setting.ADJUSTED_LINE_CONORS[note_data.color]
 	else:
 		line.modulate = Setting.LINE_COLORS[note_data.color]
 	
