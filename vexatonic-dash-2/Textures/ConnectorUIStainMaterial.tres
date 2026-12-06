@@ -6,3 +6,4 @@
 shader = ExtResource("1_shader")
 shader_parameter/stain_strength = 0.13999999687072
 shader_parameter/border_width_px = 5.0
+shader_parameter/border_color = Color(1, 1, 1, 1)

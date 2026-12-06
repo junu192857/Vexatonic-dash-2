@@ -3,6 +3,7 @@ render_mode unshaded;
 
 uniform float stain_strength : hint_range(0.0, 0.3, 0.01) = 0.14;
 uniform float border_width_px : hint_range(0.0, 8.0, 0.5) = 0.0;
+uniform vec4 border_color : source_color = vec4(1.0);
 
 varying vec2 world_position;
 varying vec4 item_modulate;
@@ -57,12 +58,6 @@ float get_border_mask(vec2 uv) {
 }
 
 
-vec3 get_vivid_border_color(vec3 tint) {
-	float maximum_component = max(max(tint.r, tint.g), tint.b);
-	return clamp(tint * 2.0 - vec3(maximum_component), vec3(0.0), vec3(1.0));
-}
-
-
 void vertex() {
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 	item_modulate = COLOR;
@@ -93,8 +88,7 @@ void fragment() {
 
 	vec4 result = base_color * item_color;
 	float border_mask = get_border_mask(UV);
-	vec3 border_color = get_vivid_border_color(item_color.rgb);
-	result.rgb = mix(result.rgb, border_color, border_mask);
-	result.a = max(result.a, item_color.a * border_mask);
+	result.rgb = mix(result.rgb, border_color.rgb, border_mask);
+	result.a = max(result.a, border_color.a * item_color.a * border_mask);
 	COLOR = result;
 }

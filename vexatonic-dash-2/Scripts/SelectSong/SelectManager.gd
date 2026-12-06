@@ -23,6 +23,12 @@ const DIFFICULTY_COLORS: Array[Color] = [
   Color(0.8, 0.4, 1.0),
 ]
 
+const DIFFICULTY_BORDER_COLORS: Array[Color] = [
+  Color(0.2, 1.0, 0.0),
+  Color(1.0, 0.3, 0.0),
+  Color(0.6, 0.0, 1.0),
+]
+
 var setting_open: bool = false
 var is_animating: bool = false
 var slide_tween: Tween
@@ -142,6 +148,15 @@ func _refresh_difficulty():
 	difficultyRect.set_gradient_texture(diff)
 	difficultyRect.get_node("Difficulty").text = Setting.DIFFICULTY_NAMES[diff]
 	songSelectionHolder.modulate = DIFFICULTY_COLORS[diff]
+	_set_song_selection_border_color(DIFFICULTY_BORDER_COLORS[diff])
+
+
+func _set_song_selection_border_color(color: Color) -> void:
+	for connector_name in ["SongConnector1", "SongConnector2", "SongConnector3", "SongConnector4"]:
+		TextureBorderHelper.set_border_color(songSelectionHolder.get_node(connector_name), color)
+
+	for holder in [leftmostSongHolder, leftSongHolder, middleSongHolder, rightSongHolder, rightmostSongHolder]:
+		holder.set_border_color(color)
 
 func _refresh_song_data():
 	var meta = _get_metadata(0)
