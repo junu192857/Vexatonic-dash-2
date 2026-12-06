@@ -8,5 +8,9 @@ z_index = 2
 z_as_relative = false
 script = ExtResource("1_3mp7d")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1729566812]
+[node name="NoteBody2" type="Sprite2D" parent="." unique_id=1126807356]
 texture = ExtResource("2_vgjc4")
+
+[node name="NoteLine" type="Line2D" parent="." unique_id=320909271]
+points = PackedVector2Array(-14, 30, 12, 30, 12, -30, -12, -30, -12, 30)
+width = 4.0
