@@ -1,0 +1,11 @@
+[gd_resource type="GradientTexture2D" format=3 uid="uid://dlq6eb3tpc5wf"]
+
+[sub_resource type="Gradient" id="Gradient_connector"]
+colors = PackedColorArray(1, 1, 1, 1, 0.55, 0.55, 0.55, 1)
+
+[resource]
+gradient = SubResource("Gradient_connector")
+width = 502
+height = 502
+fill_from = Vector2(0, 0.5)
+fill_to = Vector2(1, 0.5)
