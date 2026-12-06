@@ -3,6 +3,8 @@ render_mode unshaded;
 
 uniform float border_width_px : hint_range(0.0, 8.0, 0.5) = 3.0;
 
+varying vec4 item_modulate;
+
 
 float get_border_mask(vec2 uv) {
 	if (border_width_px <= 0.0) {
@@ -22,8 +24,13 @@ vec3 get_vivid_border_color(vec3 tint) {
 }
 
 
+void vertex() {
+	item_modulate = COLOR;
+}
+
+
 void fragment() {
-	vec4 item_color = COLOR;
+	vec4 item_color = item_modulate;
 	vec4 result = texture(TEXTURE, UV) * item_color;
 	float border_mask = get_border_mask(UV);
 	vec3 border_color = get_vivid_border_color(item_color.rgb);

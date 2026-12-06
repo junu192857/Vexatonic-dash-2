@@ -5,6 +5,7 @@ uniform float stain_strength : hint_range(0.0, 0.3, 0.01) = 0.14;
 uniform float border_width_px : hint_range(0.0, 8.0, 0.5) = 0.0;
 
 varying vec2 world_position;
+varying vec4 item_modulate;
 
 
 float random_value(vec2 position) {
@@ -64,11 +65,12 @@ vec3 get_vivid_border_color(vec3 tint) {
 
 void vertex() {
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
+	item_modulate = COLOR;
 }
 
 
 void fragment() {
-	vec4 item_color = COLOR;
+	vec4 item_color = item_modulate;
 	vec4 base_color = texture(TEXTURE, UV);
 
 	float broad_noise = layered_noise(world_position * vec2(0.012, 0.018));
