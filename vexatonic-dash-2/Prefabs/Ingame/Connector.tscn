@@ -2,10 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Connector.tres" id="1_ci68o"]
 [ext_resource type="Script" uid="uid://be2tj6sethhja" path="res://Scripts/Connector/Connector.gd" id="1_peggv"]
+[ext_resource type="Material" uid="uid://cuxv21pnhiys4" path="res://Textures/ConnectorStainMaterial.tres" id="2_stain"]
 
 [node name="Connector" type="Node2D" unique_id=691671917]
 z_as_relative = false
 script = ExtResource("1_peggv")
 
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1789340535]
+material = ExtResource("2_stain")
 texture = ExtResource("1_ci68o")

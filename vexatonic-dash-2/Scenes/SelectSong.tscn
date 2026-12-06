@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://xde8pk17yxlv" path="res://Scripts/SelectSong/SongDataHolder.gd" id="4_gjw2d"]
 [ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/NoteBase.tres" id="4_kc5mb"]
 [ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Connector.tres" id="5_2hg7p"]
+[ext_resource type="Material" uid="uid://cuxv21pnhiys4" path="res://Textures/ConnectorStainMaterial.tres" id="5_stain"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="5_7150g"]
 [ext_resource type="Script" uid="uid://c4ftuyjsig7p7" path="res://Scripts/SelectSong/SettingHolder.gd" id="5_mdyll"]
 [ext_resource type="Script" uid="uid://vu1ylxgvkxim" path="res://Scripts/SelectSong/ScrollLabel.gd" id="5_wt3iw"]
@@ -239,6 +240,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RightSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1067336742]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.75
@@ -334,6 +336,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="MiddleSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1490555348]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
@@ -429,6 +432,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="LeftSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1649229551]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.15
@@ -524,6 +528,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="LeftmostSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=2007622169]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.6
@@ -619,6 +624,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="RightmostSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1978694187]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.2

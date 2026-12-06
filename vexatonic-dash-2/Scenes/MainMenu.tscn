@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bjuvgw7yeol53" path="res://Scripts/MainMenu/MainMenuButton.gd" id="3_df05h"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="4_xim88"]
 [ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Connector.tres" id="6_koqhg"]
+[ext_resource type="Material" uid="uid://cuxv21pnhiys4" path="res://Textures/ConnectorStainMaterial.tres" id="6_stain"]
 [ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/NoteBase.tres" id="7_koqhg"]
 [ext_resource type="Script" uid="uid://bmavuels06wvq" path="res://Scripts/MainMenu/GameEndButton.gd" id="8_loo7a"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="9_cmrfp"]
@@ -84,6 +85,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="GameStartButton" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons" unique_id=997546963]
+material = ExtResource("6_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.37
@@ -142,6 +144,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SettingButton" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons" unique_id=1005545237]
+material = ExtResource("6_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.37
@@ -204,6 +207,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="GameEndButton" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons" unique_id=287439480]
+material = ExtResource("6_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.37
