@@ -2,6 +2,7 @@ extends Node2D
 class_name Connector
 
 var polygon:Polygon2D
+var connector_line: Line2D
 
 var data:ConnectorData
 var lane
@@ -34,12 +35,17 @@ func set_connector_data(p_color:int, start_time, end_time, p_lane: Lane, first: 
 
 func _ready():
 	polygon = $Polygon2D
+	connector_line = $ConnectorLine
 	var half_height = Setting.HALF_CONNECTOR_HEIGHT * Setting.note_width_scale()
-	polygon.polygon = PackedVector2Array([
+	var outline := PackedVector2Array([
 		Vector2(0,-half_height), #좌상
 		Vector2(data.length,-half_height+data.delta_y), #우상
 		Vector2(data.length,half_height+data.delta_y), #우하
 		Vector2(0,half_height) #좌하
+	])
+	polygon.polygon = outline
+	connector_line.points = PackedVector2Array([
+		outline[0], outline[1], outline[2], outline[3], outline[0]
 	])
 	polygon.uv = PackedVector2Array([
 		Vector2(0,0),
@@ -52,13 +58,16 @@ func _ready():
 func set_color():
 	if (data.color == -1):
 		polygon.modulate = Color(1,1,1)
+		connector_line.modulate = Color(1,1,1)
 	else:
 		polygon.modulate = Setting.UNPROCESSED_COLORS[data.color]
+		connector_line.modulate = Setting.LINE_COLORS[data.color]
 
 
 func make_new_polygon():
 	processed_polygon = Polygon2D.new()
 	add_child(processed_polygon)
+	processed_polygon.z_index = 1
 	processed_polygon.visible = false
 
 func paint_range(from_time: float, to_time: float) -> void:

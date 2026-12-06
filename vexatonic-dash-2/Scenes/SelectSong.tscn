@@ -5,11 +5,13 @@
 [ext_resource type="Script" uid="uid://pgxarv2aqaf0" path="res://Scripts/SelectSong/SongHolder.gd" id="2_uvoqn"]
 [ext_resource type="Texture2D" uid="uid://bg77qwagtnkvs" path="res://Textures/BlackSquare.jpg" id="3_74yen"]
 [ext_resource type="Texture2D" uid="uid://budl6ub3l3w1m" path="res://Textures/MainBackground.jpg" id="3_puwos"]
+[ext_resource type="Material" uid="uid://bi7vpjgtnoo3s" path="res://Textures/NoteBorderMaterial.tres" id="4_border"]
 [ext_resource type="Script" uid="uid://xde8pk17yxlv" path="res://Scripts/SelectSong/SongDataHolder.gd" id="4_gjw2d"]
 [ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/NoteBase.tres" id="4_kc5mb"]
-[ext_resource type="Texture2D" uid="uid://bmp7buy6slvnu" path="res://Textures/Connector.jpg" id="5_2hg7p"]
+[ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Connector.tres" id="5_2hg7p"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="5_7150g"]
 [ext_resource type="Script" uid="uid://c4ftuyjsig7p7" path="res://Scripts/SelectSong/SettingHolder.gd" id="5_mdyll"]
+[ext_resource type="Material" uid="uid://hgoyhoaodka5" path="res://Textures/ConnectorUIStainMaterial.tres" id="5_stain"]
 [ext_resource type="Script" uid="uid://vu1ylxgvkxim" path="res://Scripts/SelectSong/ScrollLabel.gd" id="5_wt3iw"]
 [ext_resource type="Texture2D" uid="uid://c182j04qnntpm" path="res://Textures/signs.jpg" id="8_hlphe"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="8_puwos"]
@@ -78,6 +80,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="SongConnector2" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=613698824]
+material = ExtResource("4_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.7
@@ -118,6 +121,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SongConnector1" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=692109525]
+material = ExtResource("4_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.25
@@ -161,6 +165,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SongConnector3" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1760271817]
+material = ExtResource("4_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.15
@@ -200,6 +205,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SongConnector4" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=845531762]
+material = ExtResource("4_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.2
@@ -239,6 +245,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RightSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1067336742]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.75
@@ -334,6 +341,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="MiddleSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1490555348]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
@@ -429,6 +437,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="LeftSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1649229551]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.15
@@ -524,6 +533,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="LeftmostSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=2007622169]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.6
@@ -619,6 +629,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="RightmostSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1978694187]
+material = ExtResource("5_stain")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.2
