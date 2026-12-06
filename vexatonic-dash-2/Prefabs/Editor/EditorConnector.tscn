@@ -11,3 +11,8 @@ script = ExtResource("1_bpkow")
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1789340535]
 material = ExtResource("3_stain")
 texture = ExtResource("2_svias")
+
+[node name="ConnectorLine" type="Line2D" parent="."]
+z_index = 2
+width = 4.0
+antialiased = true

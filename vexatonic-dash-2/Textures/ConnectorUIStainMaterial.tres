@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://hgoyhoaodka5"]
+
+[ext_resource type="Shader" uid="uid://dulaylyege5ua" path="res://Shaders/ConnectorStain.gdshader" id="1_shader"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/stain_strength = 0.14
+shader_parameter/border_width_px = 3.0

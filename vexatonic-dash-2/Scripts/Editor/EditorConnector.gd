@@ -9,6 +9,7 @@ var end_keyframe: Keyframe
 func _ready():
 	data = ConnectorData.new(-1, 24, 0)
 	polygon = $Polygon2D
+	connector_line = $ConnectorLine
 	polygon.uv = PackedVector2Array([
 		Vector2(0,0),
 		Vector2(240,0),
@@ -19,11 +20,15 @@ func _ready():
 	set_polygon_dynamically()
 
 func set_polygon_dynamically():
-	polygon.polygon = PackedVector2Array([
+	var outline := PackedVector2Array([
 		Vector2(0,-Setting.HALF_CONNECTOR_HEIGHT), #좌상
 		Vector2(data.length,-Setting.HALF_CONNECTOR_HEIGHT+data.delta_y), #우상
 		Vector2(data.length,Setting.HALF_CONNECTOR_HEIGHT+data.delta_y), #우하
 		Vector2(0,Setting.HALF_CONNECTOR_HEIGHT) #좌하
+	])
+	polygon.polygon = outline
+	connector_line.points = PackedVector2Array([
+		outline[0], outline[1], outline[2], outline[3], outline[0]
 	])
 
 func set_data_from_keyframes():
@@ -47,3 +52,4 @@ func set_editor_values(p_lane: Lane, s_keyframe: Keyframe, e_keyframe: Keyframe)
 	
 func set_editor_color(color: int):
 	polygon.modulate = Color(1,1,1) if color == -1 else Setting.PROCESSED_COLORS[color]
+	connector_line.modulate = Color(1,1,1) if color == -1 else Setting.LINE_COLORS[color]

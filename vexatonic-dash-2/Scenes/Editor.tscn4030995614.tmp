@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://br567btcie3o3" path="res://Prefabs/EditorConnector.tscn" id="3_brgpd"]
 [ext_resource type="PackedScene" uid="uid://byq2jrarp145t" path="res://Prefabs/Line.tscn" id="4_5v8xv"]
 [ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/NoteBase.tres" id="4_6ykgs"]
+[ext_resource type="Material" uid="uid://bi7vpjgtnoo3s" path="res://Textures/NoteBorderMaterial.tres" id="4_border"]
 [ext_resource type="Script" uid="uid://t0pjw10mpexc" path="res://Scripts/Editor/EditorInputHandler.gd" id="5_dfuwn"]
 [ext_resource type="PackedScene" uid="uid://bul34fxxophy1" path="res://Prefabs/MoveTrigger.tscn" id="5_qexec"]
 [ext_resource type="PackedScene" uid="uid://cq60k3h6dbxia" path="res://Prefabs/ZoomTrigger.tscn" id="6_847jc"]
@@ -26,6 +27,7 @@ ZOOM_TRIGGER_SCENE = ExtResource("6_847jc")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=736166515]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1330927414]
+material = ExtResource("4_border")
 texture = ExtResource("4_6ykgs")
 
 [node name="EditorInputHandler" type="Node2D" parent="." unique_id=1149392311]

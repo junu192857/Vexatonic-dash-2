@@ -2,6 +2,7 @@ shader_type canvas_item;
 render_mode unshaded;
 
 uniform float stain_strength : hint_range(0.0, 0.3, 0.01) = 0.14;
+uniform float border_width_px : hint_range(0.0, 8.0, 0.5) = 0.0;
 
 varying vec2 world_position;
 
@@ -43,12 +44,31 @@ float layered_noise(vec2 position) {
 }
 
 
+float get_border_mask(vec2 uv) {
+	if (border_width_px <= 0.0) {
+		return 0.0;
+	}
+
+	vec2 uv_pixel_size = max(fwidth(uv), vec2(0.000001));
+	vec2 edge_distance_px = min(uv, vec2(1.0) - uv) / uv_pixel_size;
+	float nearest_edge_px = min(edge_distance_px.x, edge_distance_px.y);
+	return 1.0 - smoothstep(border_width_px - 1.0, border_width_px, nearest_edge_px);
+}
+
+
+vec3 get_vivid_border_color(vec3 tint) {
+	float maximum_component = max(max(tint.r, tint.g), tint.b);
+	return clamp(tint * 2.0 - vec3(maximum_component), vec3(0.0), vec3(1.0));
+}
+
+
 void vertex() {
 	world_position = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy;
 }
 
 
 void fragment() {
+	vec4 item_color = COLOR;
 	vec4 base_color = texture(TEXTURE, UV);
 
 	float broad_noise = layered_noise(world_position * vec2(0.012, 0.018));
@@ -68,5 +88,11 @@ void fragment() {
 
 	vec3 stain_color = base_color.rgb * vec3(0.58, 0.52, 0.44);
 	base_color.rgb = mix(base_color.rgb, stain_color, stain_amount);
-	COLOR = base_color * COLOR;
+
+	vec4 result = base_color * item_color;
+	float border_mask = get_border_mask(UV);
+	vec3 border_color = get_vivid_border_color(item_color.rgb);
+	result.rgb = mix(result.rgb, border_color, border_mask);
+	result.a = max(result.a, item_color.a * border_mask);
+	COLOR = result;
 }

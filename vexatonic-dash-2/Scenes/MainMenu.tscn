@@ -6,8 +6,9 @@
 [ext_resource type="Script" uid="uid://bjuvgw7yeol53" path="res://Scripts/MainMenu/MainMenuButton.gd" id="3_df05h"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="4_xim88"]
 [ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Connector.tres" id="6_koqhg"]
-[ext_resource type="Material" uid="uid://cuxv21pnhiys4" path="res://Textures/ConnectorStainMaterial.tres" id="6_stain"]
+[ext_resource type="Material" uid="uid://hgoyhoaodka5" path="res://Textures/ConnectorUIStainMaterial.tres" id="6_stain"]
 [ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/NoteBase.tres" id="7_koqhg"]
+[ext_resource type="Material" uid="uid://bi7vpjgtnoo3s" path="res://Textures/NoteBorderMaterial.tres" id="7_border"]
 [ext_resource type="Script" uid="uid://bmavuels06wvq" path="res://Scripts/MainMenu/GameEndButton.gd" id="8_loo7a"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="9_cmrfp"]
 [ext_resource type="Texture2D" uid="uid://bjpp8w58w3pri" path="res://Textures/RandomConversation_image.png" id="9_rrcx7"]
@@ -97,6 +98,7 @@ expand_mode = 1
 script = ExtResource("3_df05h")
 
 [node name="LeftNoteTexture" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons/GameStartButton" unique_id=2103313793]
+material = ExtResource("7_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.1
@@ -108,6 +110,7 @@ offset_right = -1.1444092e-05
 texture = ExtResource("7_koqhg")
 
 [node name="RightNoteTexture" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons/GameStartButton" unique_id=822443628]
+material = ExtResource("7_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -159,6 +162,7 @@ expand_mode = 1
 script = ExtResource("3_df05h")
 
 [node name="LeftNoteTexture" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons/SettingButton" unique_id=1808488755]
+material = ExtResource("7_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.1
@@ -170,6 +174,7 @@ offset_right = -2.2888184e-05
 texture = ExtResource("7_koqhg")
 
 [node name="RightNoteTexture" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons/SettingButton" unique_id=1938044614]
+material = ExtResource("7_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -222,6 +227,7 @@ expand_mode = 1
 script = ExtResource("8_loo7a")
 
 [node name="LeftNoteTexture" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons/GameEndButton" unique_id=192832538]
+material = ExtResource("7_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.1
@@ -233,6 +239,7 @@ offset_right = -2.2888184e-05
 texture = ExtResource("7_koqhg")
 
 [node name="RightNoteTexture" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons/GameEndButton" unique_id=864577641]
+material = ExtResource("7_border")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
