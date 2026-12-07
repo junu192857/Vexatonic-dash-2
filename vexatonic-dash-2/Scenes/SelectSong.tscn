@@ -17,6 +17,10 @@
 [ext_resource type="Texture2D" uid="uid://cvxecgufiitxk" path="res://Textures/TextureCandidant/leg.png" id="11_vyi73"]
 [ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/UIBackground.tres" id="12_buewj"]
 [ext_resource type="Script" uid="uid://dembd4cn3s2i0" path="res://Scripts/SelectSong/DifficultyRectColor.gd" id="12_mp2i7"]
+[ext_resource type="Shader" uid="uid://bwfapl2u8ioun" path="res://Shaders/NeonPanelBorder.gdshader" id="13_neon_panel"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
+shader = ExtResource("13_neon_panel")
 
 [sub_resource type="Gradient" id="Gradient_hlphe"]
 
@@ -761,6 +765,7 @@ texture = ExtResource("11_vyi73")
 expand_mode = 1
 
 [node name="Holder" type="TextureRect" parent="CanvasLayer/Control/SongDataHolder" unique_id=1686494308]
+material = SubResource("ShaderMaterial_record_panel")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.127
