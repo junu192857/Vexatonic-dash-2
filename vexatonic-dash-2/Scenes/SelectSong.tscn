@@ -13,8 +13,9 @@
 [ext_resource type="Script" uid="uid://c4ftuyjsig7p7" path="res://Scripts/SelectSong/SettingHolder.gd" id="5_mdyll"]
 [ext_resource type="Material" uid="uid://hgoyhoaodka5" path="res://Textures/ConnectorUIStainMaterial.tres" id="5_stain"]
 [ext_resource type="Script" uid="uid://vu1ylxgvkxim" path="res://Scripts/SelectSong/ScrollLabel.gd" id="5_wt3iw"]
-[ext_resource type="Texture2D" uid="uid://c182j04qnntpm" path="res://Textures/signs.jpg" id="8_hlphe"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="8_puwos"]
+[ext_resource type="Texture2D" uid="uid://cvxecgufiitxk" path="res://Textures/TextureCandidant/leg.png" id="11_vyi73"]
+[ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/UIBackground.tres" id="12_buewj"]
 [ext_resource type="Script" uid="uid://dembd4cn3s2i0" path="res://Scripts/SelectSong/DifficultyRectColor.gd" id="12_mp2i7"]
 
 [sub_resource type="Gradient" id="Gradient_hlphe"]
@@ -744,7 +745,7 @@ offset_left = 1.5258789e-05
 offset_top = -1.1444092e-05
 offset_right = 3.0517578e-05
 offset_bottom = 6.1035156e-05
-texture = ExtResource("3_74yen")
+texture = ExtResource("11_vyi73")
 expand_mode = 1
 
 [node name="Leg2" type="TextureRect" parent="CanvasLayer/Control/SongDataHolder" unique_id=1817479889]
@@ -756,7 +757,7 @@ anchor_right = 0.8
 anchor_bottom = 1.0
 offset_top = 0.35200882
 offset_bottom = 0.3519287
-texture = ExtResource("3_74yen")
+texture = ExtResource("11_vyi73")
 expand_mode = 1
 
 [node name="Holder" type="TextureRect" parent="CanvasLayer/Control/SongDataHolder" unique_id=1686494308]
@@ -768,7 +769,7 @@ anchor_bottom = 0.70000005
 offset_left = -0.35046387
 offset_right = -0.1772461
 offset_bottom = -0.22402954
-texture = ExtResource("8_hlphe")
+texture = ExtResource("12_buewj")
 expand_mode = 1
 script = ExtResource("4_gjw2d")
 
@@ -783,7 +784,7 @@ offset_left = 0.05368042
 offset_top = -0.072769165
 offset_right = 0.082977295
 offset_bottom = 0.013092041
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 50
 text = "최고 페인트"
@@ -800,7 +801,7 @@ offset_left = -0.026794434
 offset_top = 0.0735054
 offset_right = -0.43603516
 offset_bottom = 0.1593628
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 50
 text = "최고기록"
@@ -817,7 +818,7 @@ offset_left = -0.45303345
 offset_top = 0.11349487
 offset_right = 0.34796143
 offset_bottom = -0.12158203
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 50
 text = "100.0%"
@@ -834,7 +835,7 @@ anchor_bottom = 0.38
 offset_top = -0.17004395
 offset_right = 0.1749878
 offset_bottom = -0.026885986
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 62
 text = "1,000,000"
@@ -852,7 +853,7 @@ offset_left = -0.44604492
 offset_top = -0.118457794
 offset_right = -0.56103516
 offset_bottom = -0.0042419434
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 150
 text = "S"
 horizontal_alignment = 1
@@ -869,7 +870,8 @@ offset_left = -0.16201782
 offset_top = -0.0843811
 offset_right = 0.473938
 offset_bottom = 0.020629883
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 44
 text = "Perfect Paint"
 horizontal_alignment = 1
@@ -885,7 +887,8 @@ offset_left = -0.38000488
 offset_top = -0.0843811
 offset_right = 0.25598145
 offset_bottom = 0.020629883
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 44
 text = "Full Vexatonic"
 horizontal_alignment = 1
