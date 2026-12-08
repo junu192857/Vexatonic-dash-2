@@ -20,6 +20,14 @@
 [ext_resource type="Material" uid="uid://bjisgf805340t" path="res://Textures/ChamferedNeonButtonMaterial.tres" id="16_3u0h4"]
 [ext_resource type="Texture2D" uid="uid://bo1ret2eejwrk" path="res://Textures/Gradients/ChamferedNeonButtonFill.tres" id="17_8e3r1"]
 [ext_resource type="PackedScene" uid="uid://kp7juxi45778" path="res://Prefabs/UI/StartReadyGlow.tscn" id="18_ready_glow"]
+[ext_resource type="Texture2D" path="res://Textures/Gradients/BrushedSteel.tres" id="19_steel"]
+[ext_resource type="Shader" path="res://Shaders/BrushedSteelPanel.gdshader" id="20_steel_panel"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_setting_button"]
+shader = ExtResource("20_steel_panel")
+shader_parameter/border_width_px = 2.0
+shader_parameter/border_color = Color(1, 1, 1, 1)
+shader_parameter/brush_strength = 0.045
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
@@ -918,17 +926,18 @@ text = "Full Vexatonic"
 horizontal_alignment = 1
 
 [node name="SettingButton" type="TextureRect" parent="CanvasLayer/Control" unique_id=156459136]
+material = SubResource("ShaderMaterial_setting_button")
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.80200005
+anchor_left = 0.79600006
 anchor_top = 0.029000001
-anchor_right = 1.0020001
+anchor_right = 0.99600005
 anchor_bottom = 0.12900001
-offset_left = 0.15991211
+offset_left = -0.32006836
 offset_top = -0.3200016
-offset_right = 0.15979004
+offset_right = -0.32006836
 offset_bottom = -0.3199463
-texture = SubResource("GradientTexture2D_hlphe")
+texture = ExtResource("19_steel")
 expand_mode = 1
 
 [node name="ReferenceRect" type="ReferenceRect" parent="CanvasLayer/Control/SettingButton" unique_id=730083471]
