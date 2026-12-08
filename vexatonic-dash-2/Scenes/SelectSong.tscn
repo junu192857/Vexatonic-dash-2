@@ -20,13 +20,8 @@
 [ext_resource type="Material" uid="uid://bjisgf805340t" path="res://Textures/ChamferedNeonButtonMaterial.tres" id="16_3u0h4"]
 [ext_resource type="Texture2D" uid="uid://bo1ret2eejwrk" path="res://Textures/Gradients/ChamferedNeonButtonFill.tres" id="17_8e3r1"]
 [ext_resource type="PackedScene" uid="uid://kp7juxi45778" path="res://Prefabs/UI/StartReadyGlow.tscn" id="18_ready_glow"]
-[ext_resource type="Texture2D" path="res://Textures/Gradients/BrushedSteel.tres" id="19_steel"]
+[ext_resource type="Texture2D" uid="uid://c7gt7kis8oysc" path="res://Textures/Gradients/BrushedSteel.tres" id="19_steel"]
 [ext_resource type="Shader" uid="uid://cq4yurmu8jw7n" path="res://Shaders/TextureBorder.gdshader" id="20_setting_border"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_setting_button"]
-shader = ExtResource("20_setting_border")
-shader_parameter/border_width_px = 2.0
-shader_parameter/border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
@@ -37,6 +32,11 @@ shader_parameter/neon_width_px = 7.0
 shader_parameter/neon_corner_radius_px = 21.5
 shader_parameter/glow_radius_px = 5.0
 shader_parameter/glow_strength = 0.24
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_setting_button"]
+shader = ExtResource("20_setting_border")
+shader_parameter/border_width_px = 2.0
+shader_parameter/border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vyi73"]
 shader = ExtResource("13_neon_panel")
@@ -808,13 +808,13 @@ script = ExtResource("4_gjw2d")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.055000003
-anchor_top = 0.45000002
+anchor_top = 0.40800002
 anchor_right = 0.33200002
-anchor_bottom = 0.656
+anchor_bottom = 0.614
 offset_left = 0.05368042
-offset_top = 0.039215088
+offset_top = -0.08479309
 offset_right = 0.082977295
-offset_bottom = 0.1250763
+offset_bottom = 0.0010681152
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 50
@@ -825,13 +825,13 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.055000003
-anchor_top = 0.19700001
+anchor_top = 0.15400001
 anchor_right = 0.33200002
-anchor_bottom = 0.40300003
+anchor_bottom = 0.36
 offset_left = -0.026794434
-offset_top = -0.18049622
+offset_top = 0.07350159
 offset_right = -0.43603516
-offset_bottom = -0.09465027
+offset_bottom = 0.1593628
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 50
@@ -842,13 +842,13 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.36
-anchor_top = 0.45
+anchor_top = 0.40800002
 anchor_right = 0.65
-anchor_bottom = 0.65
+anchor_bottom = 0.60700005
 offset_left = -0.45303345
-offset_top = 0.11349487
+offset_top = -0.010513306
 offset_right = 0.34796143
-offset_bottom = -0.12158203
+offset_bottom = 0.13241577
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 50
@@ -860,12 +860,12 @@ vertical_alignment = 1
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.36
-anchor_top = 0.171
+anchor_top = 0.128
 anchor_right = 0.65000004
-anchor_bottom = 0.40100002
-offset_top = -0.108047485
+anchor_bottom = 0.35900003
+offset_top = 0.14595032
 offset_right = 0.17492676
-offset_bottom = 0.035110474
+offset_bottom = -0.088897705
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 62
@@ -932,24 +932,26 @@ anchor_left = 0.79600006
 anchor_top = 0.029000001
 anchor_right = 0.99600005
 anchor_bottom = 0.12900001
-offset_left = -0.32006836
+offset_left = 131.67993
 offset_top = -0.3200016
 offset_right = -0.32006836
-offset_bottom = -0.3199463
+offset_bottom = -25.320007
 texture = ExtResource("19_steel")
 expand_mode = 1
 
 [node name="ReferenceRect" type="ReferenceRect" parent="CanvasLayer/Control/SettingButton" unique_id=730083471]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.776
-anchor_top = 0.231
+anchor_left = 0.726
+anchor_top = 0.14500001
 anchor_right = 0.96900004
 anchor_bottom = 0.859
-offset_left = 0.015930176
-offset_top = 0.051980972
-offset_right = 0.103881836
+offset_left = 0.048065186
+offset_top = -0.03500271
+offset_right = 0.10386658
 offset_bottom = 0.03791046
+grow_horizontal = 2
+grow_vertical = 2
 border_color = Color(1, 1, 1, 1)
 border_width = 3.0
 editor_only = false
