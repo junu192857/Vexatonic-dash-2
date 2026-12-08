@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/Gradients/UIBackground.tres" id="12_buewj"]
 [ext_resource type="Script" uid="uid://dembd4cn3s2i0" path="res://Scripts/SelectSong/DifficultyRectColor.gd" id="12_mp2i7"]
 [ext_resource type="Shader" uid="uid://bwfapl2u8ioun" path="res://Shaders/NeonPanelBorder.gdshader" id="13_neon_panel"]
+[ext_resource type="Material" path="res://Textures/ChamferedNeonButtonMaterial.tres" id="16_3u0h4"]
+[ext_resource type="Texture2D" path="res://Textures/Gradients/ChamferedNeonButtonFill.tres" id="17_8e3r1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
@@ -974,13 +976,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="StartButton" type="TextureRect" parent="CanvasLayer/Control" unique_id=297324074]
+material = ExtResource("16_3u0h4")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.8
 anchor_top = 0.85
 anchor_right = 1.0
 anchor_bottom = 0.95
-texture = SubResource("GradientTexture2D_hlphe")
+texture = ExtResource("17_8e3r1")
+expand_mode = 1
 
 [node name="ReferenceRect" type="ReferenceRect" parent="CanvasLayer/Control/StartButton" unique_id=1333744545]
 layout_mode = 1

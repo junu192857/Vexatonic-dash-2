@@ -1,4 +1,4 @@
-[gd_resource type="GradientTexture2D" format=3]
+[gd_resource type="GradientTexture2D" format=3 uid="uid://bo1ret2eejwrk"]
 
 [sub_resource type="Gradient" id="Gradient_fill"]
 colors = PackedColorArray(0.095, 0.14, 0.22, 1, 0.045, 0.068, 0.12, 1)
