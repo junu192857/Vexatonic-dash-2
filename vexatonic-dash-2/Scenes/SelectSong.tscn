@@ -21,6 +21,12 @@
 [ext_resource type="Texture2D" uid="uid://bo1ret2eejwrk" path="res://Textures/Gradients/ChamferedNeonButtonFill.tres" id="17_8e3r1"]
 [ext_resource type="PackedScene" uid="uid://kp7juxi45778" path="res://Prefabs/UI/StartReadyGlow.tscn" id="18_ready_glow"]
 [ext_resource type="Texture2D" path="res://Textures/Gradients/BrushedSteel.tres" id="19_steel"]
+[ext_resource type="Shader" uid="uid://cq4yurmu8jw7n" path="res://Shaders/TextureBorder.gdshader" id="20_setting_border"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_setting_button"]
+shader = ExtResource("20_setting_border")
+shader_parameter/border_width_px = 2.0
+shader_parameter/border_color = Color(1, 1, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
@@ -919,6 +925,7 @@ text = "Full Vexatonic"
 horizontal_alignment = 1
 
 [node name="SettingButton" type="TextureRect" parent="CanvasLayer/Control" unique_id=156459136]
+material = SubResource("ShaderMaterial_setting_button")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.79600006
