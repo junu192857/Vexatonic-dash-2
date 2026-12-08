@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://en0omrumjk71" path="res://Scripts/Tutorial/TutorialManager.gd" id="15_t4mny"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="16_r4r31"]
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="17_rvley"]
+[ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/Gradients/UIBackground.tres" id="18_pdrka"]
 [ext_resource type="FontFile" uid="uid://b4ulcao8amlsl" path="res://Fonts/SB_Window_Font/SB 어그로 M.ttf" id="18_qvaf3"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="18_twb25"]
 
@@ -57,7 +58,7 @@ script = ExtResource("7_wjq5j")
 [node name="IngameUIManager" type="Node" parent="RhythmManager" unique_id=971919523 node_paths=PackedStringArray("score_text", "canvasLayer", "lampTextHolder", "resultPanelHolder", "rightCover", "leftCover", "centerCover", "forcedStopPanel", "forcedStopScorePanel", "ingameDataManager")]
 script = ExtResource("8_pee8w")
 JUDGEMENT_TEXT = ExtResource("9_qa11p")
-score_text = NodePath("../../CanvasLayer/Control/ScorePanel/ScoreText")
+score_text = NodePath("../../CanvasLayer/Control/ScorePanel/ScoreTextHolder/ScoreText")
 canvasLayer = NodePath("../../CanvasLayer")
 lampTextHolder = NodePath("../../CanvasLayer/Control/LampTextHolder")
 resultPanelHolder = NodePath("../../CanvasLayer/Control/ResultPanelHolder")
@@ -173,23 +174,35 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.83137256)
 
-[node name="ScorePanel" type="Panel" parent="CanvasLayer/Control" unique_id=1427313799]
+[node name="ScorePanel" type="Control" parent="CanvasLayer/Control" unique_id=1115672815]
 z_index = 2
 layout_mode = 1
-anchors_preset = -1
 anchor_top = 0.1
 anchor_right = 0.18
-anchor_bottom = 0.194
-offset_right = 0.3199768
-offset_bottom = -54.520004
+anchor_bottom = 0.259
+offset_right = -0.6000061
+offset_bottom = 0.27999878
 
-[node name="ScoreText" type="Label" parent="CanvasLayer/Control/ScorePanel" unique_id=519592229]
+[node name="ScoreTextHolder" type="TextureRect" parent="CanvasLayer/Control/ScorePanel" unique_id=358294339]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.333
+offset_right = -0.9199829
+offset_bottom = -0.0069999695
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("18_pdrka")
+expand_mode = 1
+
+[node name="ScoreText" type="Label" parent="CanvasLayer/Control/ScorePanel/ScoreTextHolder" unique_id=519592229]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1
 anchor_right = 0.90000004
 anchor_bottom = 1.0
-offset_right = -3.0517578e-05
+offset_left = -0.008003235
+offset_right = -0.008026123
 offset_bottom = -0.055999756
 grow_horizontal = 2
 grow_vertical = 2
@@ -202,11 +215,11 @@ vertical_alignment = 1
 [node name="ForcedStopPanel" type="ColorRect" parent="CanvasLayer/Control/ScorePanel" unique_id=631450857]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 1.0
-anchor_right = 0.99700004
-anchor_bottom = 1.5960001
+anchor_top = 0.333
+anchor_right = 1.0
+anchor_bottom = 0.666
 offset_right = 0.117767334
-offset_bottom = 12.987999
+offset_bottom = 0.01599884
 color = Color(0.91227055, 4.7168137e-06, 6.738305e-07, 0.6)
 
 [node name="ForcedStopInfo" type="Label" parent="CanvasLayer/Control/ScorePanel/ForcedStopPanel" unique_id=1438789805]
@@ -225,9 +238,9 @@ vertical_alignment = 1
 [node name="ForcedStopScorePanel" type="ColorRect" parent="CanvasLayer/Control/ScorePanel" unique_id=717095095]
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 1.8720001
-anchor_right = 0.99700004
-anchor_bottom = 2.723
+anchor_top = 0.666
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_top = 0.01599884
 offset_right = 0.117767334
 offset_bottom = 0.018997192
@@ -247,6 +260,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="LampTextHolder" type="Control" parent="CanvasLayer/Control" unique_id=442854916]
+visible = false
 z_index = 4
 layout_mode = 1
 anchors_preset = 15
