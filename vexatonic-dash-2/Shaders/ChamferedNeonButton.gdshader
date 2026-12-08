@@ -14,6 +14,7 @@ uniform float glow_strength : hint_range(0.0, 1.0, 0.01) = 0.24;
 varying vec2 local_position;
 varying vec4 vertex_color;
 
+instance uniform float active_amount = 0.0;
 
 void vertex() {
 	local_position = VERTEX;
@@ -39,8 +40,12 @@ void fragment() {
 	float line_mask = clamp(line_enter - line_exit, 0.0, 1.0);
 	float distance_to_line = max(max(frame_width_px - edge_distance, edge_distance - line_end), 0.0);
 	float halo_mask = 1.0 - smoothstep(0.0, glow_radius_px, distance_to_line);
-
 	vec4 fill = texture(TEXTURE, UV);
+	float phase = fract(TIME / 1.5);
+	float center = mix(-0.35, 1.35, phase);
+	float axis = UV.x + (UV.y - 0.5) * 0.22; // 빛을 살짝 사선으로
+	float band = 1.0 - smoothstep(0.0, 0.22, abs(axis - center));
+	fill.rgb = mix(fill.rgb, vec3(0.23, 0.32, 0.45), band * 0.16 * active_amount);
 	vec4 surface = mix(frame_color, fill, line_exit);
 	surface.rgb = mix(surface.rgb, neon_color.rgb, halo_mask * glow_strength * neon_color.a);
 	surface.rgb = mix(surface.rgb, neon_color.rgb, line_mask * neon_color.a);

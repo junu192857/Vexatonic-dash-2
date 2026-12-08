@@ -243,10 +243,12 @@ func _refresh_can_start():
 	if (_can_start()):
 		can_start = true
 		startButton.modulate = Color(1,1,1)
-
 	else:
 		can_start = false
 		startButton.modulate = Color(0,0,0,0.5)
+	startButton.set_instance_shader_parameter(
+		&"active_amount", 1.0 if can_start else 0.0
+	)
 
 
 func _on_change_difficulty():
