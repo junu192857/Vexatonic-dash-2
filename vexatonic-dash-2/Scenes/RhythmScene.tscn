@@ -20,7 +20,6 @@
 [ext_resource type="Script" uid="uid://en0omrumjk71" path="res://Scripts/Tutorial/TutorialManager.gd" id="15_t4mny"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="16_r4r31"]
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="17_rvley"]
-[ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/Gradients/UIBackground.tres" id="18_pdrka"]
 [ext_resource type="FontFile" uid="uid://b4ulcao8amlsl" path="res://Fonts/SB_Window_Font/SB 어그로 M.ttf" id="18_qvaf3"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="18_twb25"]
 
@@ -29,6 +28,42 @@ background_mode = 3
 glow_enabled = true
 glow_intensity = 0.8
 glow_hdr_scale = 1.5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_score"]
+content_margin_left = 18.0
+content_margin_top = 12.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.034, 0.041, 0.065, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_left = 12
+corner_radius_bottom_right = 12
+shadow_color = Color(0.94, 0.97, 1, 0.44)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_forced_stop"]
+content_margin_left = 12.0
+content_margin_top = 9.0
+content_margin_right = 12.0
+content_margin_bottom = 9.0
+bg_color = Color(0.21, 0.027, 0.052, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.2, 0.33, 1)
+corner_radius_top_left = 11
+corner_radius_top_right = 11
+corner_radius_bottom_left = 11
+corner_radius_bottom_right = 11
+shadow_color = Color(1, 0.08, 0.22, 0.58)
+shadow_size = 8
 
 [node name="RhythmScene" type="Node2D" unique_id=2112385734]
 metadata/_edit_vertical_guides_ = [-111.0]
@@ -55,18 +90,20 @@ ignore_rotation = false
 [node name="IngameDataManager" type="Node" parent="RhythmManager" unique_id=1191127505]
 script = ExtResource("7_wjq5j")
 
-[node name="IngameUIManager" type="Node" parent="RhythmManager" unique_id=971919523 node_paths=PackedStringArray("score_text", "canvasLayer", "lampTextHolder", "resultPanelHolder", "rightCover", "leftCover", "centerCover", "forcedStopPanel", "forcedStopScorePanel", "ingameDataManager")]
+[node name="IngameUIManager" type="Node" parent="RhythmManager" unique_id=971919523 node_paths=PackedStringArray("score_panel", "score_text", "canvasLayer", "lampTextHolder", "resultPanelHolder", "rightCover", "leftCover", "centerCover", "forced_stop_section", "forcedStopPanel", "forcedStopScorePanel", "ingameDataManager")]
 script = ExtResource("8_pee8w")
 JUDGEMENT_TEXT = ExtResource("9_qa11p")
-score_text = NodePath("../../CanvasLayer/Control/ScorePanel/ScoreTextHolder/ScoreText")
+score_panel = NodePath("../../CanvasLayer/Control/ScorePanel")
+score_text = NodePath("../../CanvasLayer/Control/ScorePanel/Content/ScoreTextHolder/ScoreText")
 canvasLayer = NodePath("../../CanvasLayer")
 lampTextHolder = NodePath("../../CanvasLayer/Control/LampTextHolder")
 resultPanelHolder = NodePath("../../CanvasLayer/Control/ResultPanelHolder")
 rightCover = NodePath("../../CanvasLayer/Control/RightCover")
 leftCover = NodePath("../../CanvasLayer/Control/LeftCover")
 centerCover = NodePath("../../CanvasLayer/Control/CenterCover")
-forcedStopPanel = NodePath("../../CanvasLayer/Control/ScorePanel/ForcedStopPanel")
-forcedStopScorePanel = NodePath("../../CanvasLayer/Control/ScorePanel/ForcedStopScorePanel")
+forced_stop_section = NodePath("../../CanvasLayer/Control/ScorePanel/Content/ForcedStopSection")
+forcedStopPanel = NodePath("../../CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows/ForcedStopPanel")
+forcedStopScorePanel = NodePath("../../CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows/ForcedStopScorePanel")
 ingameDataManager = NodePath("../IngameDataManager")
 
 [node name="IngameEffectManager" type="Node" parent="RhythmManager" unique_id=872059590]
@@ -176,90 +213,76 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.83137256)
 
-[node name="ScorePanel" type="Control" parent="CanvasLayer/Control" unique_id=1115672815]
+[node name="ScorePanel" type="PanelContainer" parent="CanvasLayer/Control" unique_id=1115672815]
 z_index = 2
+custom_minimum_size = Vector2(330, 0)
 layout_mode = 1
 anchor_top = 0.1
-anchor_right = 0.18
-anchor_bottom = 0.259
-offset_right = -0.6000061
-offset_bottom = 0.27999878
+anchor_bottom = 0.1
+offset_left = 14.0
+offset_right = 344.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_score")
 
-[node name="ScoreTextHolder" type="TextureRect" parent="CanvasLayer/Control/ScorePanel" unique_id=358294339]
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 0.333
-offset_right = -0.9199829
-offset_bottom = -0.0069999695
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("18_pdrka")
-expand_mode = 1
+[node name="Content" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
 
-[node name="ScoreText" type="Label" parent="CanvasLayer/Control/ScorePanel/ScoreTextHolder" unique_id=519592229]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.1
-anchor_right = 0.90000004
-anchor_bottom = 1.0
-offset_left = -0.008003235
-offset_right = -0.008026123
-offset_bottom = -0.055999756
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ScoreTextHolder" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel/Content" unique_id=358294339]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="ScoreTitle" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ScoreTextHolder"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("16_r4r31")
-theme_override_font_sizes/font_size = 32
-text = "SCORE 0000000"
+theme_override_font_sizes/font_size = 22
+text = "SCORE"
+
+[node name="ScoreText" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ScoreTextHolder" unique_id=519592229]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("18_twb25")
+theme_override_font_sizes/font_size = 52
+text = "0000000"
+
+[node name="ForcedStopSection" type="PanelContainer" parent="CanvasLayer/Control/ScorePanel/Content"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_forced_stop")
+
+[node name="Rows" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="ForcedStopPanel" type="MarginContainer" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows" unique_id=631450857]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ForcedStopInfo" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows/ForcedStopPanel" unique_id=1438789805]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("16_r4r31")
+theme_override_font_sizes/font_size = 23
+text = "SSS 미만 시 강제종료"
 horizontal_alignment = 1
-vertical_alignment = 1
 
-[node name="ForcedStopPanel" type="ColorRect" parent="CanvasLayer/Control/ScorePanel" unique_id=631450857]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.333
-anchor_right = 1.0
-anchor_bottom = 0.666
-offset_right = 0.117767334
-offset_bottom = 0.01599884
-color = Color(0.91227055, 4.7168137e-06, 6.738305e-07, 0.6)
+[node name="ForcedStopScorePanel" type="MarginContainer" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows" unique_id=717095095]
+visible = false
+layout_mode = 2
+mouse_filter = 2
 
-[node name="ForcedStopInfo" type="Label" parent="CanvasLayer/Control/ScorePanel/ForcedStopPanel" unique_id=1438789805]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="ForcedStopInfo" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows/ForcedStopScorePanel" unique_id=1138581811]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.89, 1)
 theme_override_fonts/font = ExtResource("16_r4r31")
-theme_override_font_sizes/font_size = 32
-text = "SSS 미만 시 강제종료:"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ForcedStopScorePanel" type="ColorRect" parent="CanvasLayer/Control/ScorePanel" unique_id=717095095]
-layout_mode = 1
-anchors_preset = -1
-anchor_top = 0.666
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = 0.01599884
-offset_right = 0.117767334
-offset_bottom = 0.018997192
-color = Color(0.91227055, 4.7168137e-06, 6.738305e-07, 0.6)
-
-[node name="ForcedStopInfo" type="Label" parent="CanvasLayer/Control/ScorePanel/ForcedStopScorePanel" unique_id=1138581811]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/font = ExtResource("16_r4r31")
-theme_override_font_sizes/font_size = 32
+theme_override_font_sizes/font_size = 22
 text = "앞으로 1000000"
 horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="LampTextHolder" type="Control" parent="CanvasLayer/Control" unique_id=442854916]
 z_index = 4

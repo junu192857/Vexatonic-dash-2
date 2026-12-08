@@ -1,6 +1,7 @@
 extends Node
 
 @export var JUDGEMENT_TEXT: PackedScene
+@export var score_panel: PanelContainer
 @export var score_text: Label
 @export var canvasLayer: CanvasLayer
 @export var lampTextHolder: Control
@@ -8,6 +9,7 @@ extends Node
 @export var rightCover: TextureRect
 @export var leftCover: TextureRect
 @export var centerCover: TextureRect
+@export var forced_stop_section: PanelContainer
 @export var forcedStopPanel: Control
 @export var forcedStopScorePanel: Control
 @export var ingameDataManager: IngameDataManager
@@ -34,9 +36,9 @@ func setup():
 	
 	match Setting.score_display:
 		Setting.SCORE_DISPLAY.Increasing:
-			score_text.text = "SCORE %07d" % 0
+			score_text.text = "0000000"
 		Setting.SCORE_DISPLAY.Decreasing:
-			score_text.text = "SCORE %07d" % 1000000
+			score_text.text = "1000000"
 
 	var track_skip_active = Setting.track_skip != Setting.TRACK_SKIP.Off
 	forcedStopPanel.visible = track_skip_active
@@ -48,6 +50,8 @@ func setup():
 	if score_based:
 		forcedStopScoreInfo.text = "앞으로 %d" % (1000000 - ingameDataManager.track_skip_border)
 
+	forced_stop_section.visible = track_skip_active
+	score_panel.reset_size.call_deferred()
 	refresh_UI()
 
 func _forced_stop_text() -> String:
@@ -83,7 +87,7 @@ func _on_status_update(status: GameStatus) -> void:
 			rounded = roundi(status.score)
 		Setting.SCORE_DISPLAY.Decreasing:
 			rounded = roundi(status.possible_score)
-	score_text.text = "SCORE %07d" % rounded
+	score_text.text = "%07d" % rounded
 	
 	var note_position := get_judgement_text_pos(status.note)
 
