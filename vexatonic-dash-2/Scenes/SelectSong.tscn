@@ -38,6 +38,15 @@ shader = ExtResource("20_setting_border")
 shader_parameter/border_width_px = 2.0
 shader_parameter/border_color = Color(1, 1, 1, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_difficulty_panel"]
+resource_local_to_scene = true
+shader = ExtResource("13_neon_panel")
+shader_parameter/neon_color = Color(0.2, 1, 0, 1)
+shader_parameter/frame_width_px = 5.0
+shader_parameter/neon_width_px = 3.0
+shader_parameter/neon_corner_radius_px = 9.0
+shader_parameter/glow_radius_px = 6.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vyi73"]
 shader = ExtResource("13_neon_panel")
 shader_parameter/frame_color = Color(0.035, 0.052, 0.09, 1)
@@ -1157,6 +1166,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="DifficultyRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=821852999]
+material = SubResource("ShaderMaterial_difficulty_panel")
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.030000001
@@ -1164,7 +1174,7 @@ anchor_right = 0.15
 anchor_bottom = 0.1
 offset_top = -0.32000732
 offset_bottom = -0.2800064
-texture = SubResource("GradientTexture2D_hlphe")
+texture = SubResource("GradientTexture2D_mp2i7")
 script = ExtResource("12_mp2i7")
 easy_gradient = SubResource("GradientTexture2D_mp2i7")
 hard_gradient = SubResource("GradientTexture2D_2hg7p")

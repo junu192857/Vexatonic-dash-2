@@ -152,6 +152,7 @@ func _refresh_difficulty():
 	songSelectionHolder.modulate = DIFFICULTY_COLORS[diff]
 	var border_color := DIFFICULTY_BORDER_COLORS[diff]
 	_set_song_selection_border_color(border_color)
+	(difficultyRect.material as ShaderMaterial).set_shader_parameter(&"neon_color", border_color)
 	(startButton.material as ShaderMaterial).set_shader_parameter(&"neon_color", border_color)
 	_start_ready_glow.modulate = border_color
 
