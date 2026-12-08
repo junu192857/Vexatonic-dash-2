@@ -6,7 +6,7 @@
 resource_local_to_scene = true
 shader = ExtResource("1_border")
 shader_parameter/frame_color = Color(0.035, 0.052, 0.09, 1)
-shader_parameter/neon_color = Color(1, 0.86, 0.22, 1)
+shader_parameter/neon_color = Color(0, 0.85882354, 0.21960784, 1)
 shader_parameter/corner_cut_px = 24.0
 shader_parameter/frame_width_px = 6.0
 shader_parameter/neon_width_px = 2.5

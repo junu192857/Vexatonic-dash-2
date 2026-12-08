@@ -247,7 +247,7 @@ func _refresh_can_start():
 		startButton.modulate = Color(1,1,1)
 	else:
 		can_start = false
-		startButton.modulate = Color(0,0,0,0.5)
+		startButton.modulate = Color(1,1,1,0.1)
 	_sync_start_ready_effects()
 
 

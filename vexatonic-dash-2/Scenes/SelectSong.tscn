@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c5hopjpuog4j4" path="res://Scripts/SelectSong/SelectManager.gd" id="1_03mcv"]
 [ext_resource type="PackedScene" uid="uid://3wdau5twf7or" path="res://Prefabs/SettingRect.tscn" id="2_mdyll"]
 [ext_resource type="Script" uid="uid://pgxarv2aqaf0" path="res://Scripts/SelectSong/SongHolder.gd" id="2_uvoqn"]
-[ext_resource type="Texture2D" uid="uid://budl6ub3l3w1m" path="res://Textures/MainBackground.jpg" id="3_puwos"]
+[ext_resource type="Texture2D" uid="uid://bg77qwagtnkvs" path="res://Textures/BlackSquare.jpg" id="3_74yen"]
 [ext_resource type="Material" uid="uid://bi7vpjgtnoo3s" path="res://Textures/NoteBorderMaterial.tres" id="4_border"]
 [ext_resource type="Script" uid="uid://xde8pk17yxlv" path="res://Scripts/SelectSong/SongDataHolder.gd" id="4_gjw2d"]
 [ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/Gradients/NoteBase.tres" id="4_kc5mb"]
@@ -19,7 +19,7 @@
 [ext_resource type="Shader" uid="uid://bwfapl2u8ioun" path="res://Shaders/NeonPanelBorder.gdshader" id="13_neon_panel"]
 [ext_resource type="Material" uid="uid://bjisgf805340t" path="res://Textures/ChamferedNeonButtonMaterial.tres" id="16_3u0h4"]
 [ext_resource type="Texture2D" uid="uid://bo1ret2eejwrk" path="res://Textures/Gradients/ChamferedNeonButtonFill.tres" id="17_8e3r1"]
-[ext_resource type="PackedScene" path="res://Prefabs/UI/StartReadyGlow.tscn" id="18_ready_glow"]
+[ext_resource type="PackedScene" uid="uid://kp7juxi45778" path="res://Prefabs/UI/StartReadyGlow.tscn" id="18_ready_glow"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
@@ -91,9 +91,9 @@ grow_vertical = 2
 
 [node name="Background" type="TextureRect" parent="CanvasLayer/Control" unique_id=1170965721]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("3_puwos")
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("3_74yen")
 
 [node name="SongSelectionHolder" type="Control" parent="CanvasLayer/Control" unique_id=2007234695]
 layout_mode = 1
@@ -980,16 +980,16 @@ vertical_alignment = 1
 material = ExtResource("16_3u0h4")
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.8
+anchor_left = 0.79600006
 anchor_top = 0.85
-anchor_right = 1.0
-anchor_bottom = 0.95
-offset_left = -24.0
-offset_right = -24.0
+anchor_right = 0.99600005
+anchor_bottom = 0.95000005
+offset_left = -0.32006836
+offset_right = -0.32006836
 texture = ExtResource("17_8e3r1")
 expand_mode = 1
 
-[node name="ReadyGlow" parent="CanvasLayer/Control/StartButton" instance=ExtResource("18_ready_glow")]
+[node name="ReadyGlow" parent="CanvasLayer/Control/StartButton" unique_id=2063637428 instance=ExtResource("18_ready_glow")]
 visible = false
 layout_mode = 1
 
