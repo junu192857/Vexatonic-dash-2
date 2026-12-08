@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cw54hy54u4o3h"]
 
-[ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Connector.tres" id="1_ci68o"]
+[ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Gradients/Connector.tres" id="1_ci68o"]
 [ext_resource type="Script" uid="uid://be2tj6sethhja" path="res://Scripts/Connector/Connector.gd" id="1_peggv"]
 
 [node name="Connector" type="Node2D" unique_id=691671917]
@@ -10,7 +10,7 @@ script = ExtResource("1_peggv")
 [node name="Polygon2D" type="Polygon2D" parent="." unique_id=1789340535]
 texture = ExtResource("1_ci68o")
 
-[node name="ConnectorLine" type="Line2D" parent="."]
+[node name="ConnectorLine" type="Line2D" parent="." unique_id=875199679]
 z_index = 2
 width = 4.0
 antialiased = true

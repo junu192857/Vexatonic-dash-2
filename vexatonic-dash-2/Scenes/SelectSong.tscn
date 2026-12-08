@@ -3,29 +3,45 @@
 [ext_resource type="Script" uid="uid://c5hopjpuog4j4" path="res://Scripts/SelectSong/SelectManager.gd" id="1_03mcv"]
 [ext_resource type="PackedScene" uid="uid://3wdau5twf7or" path="res://Prefabs/SettingRect.tscn" id="2_mdyll"]
 [ext_resource type="Script" uid="uid://pgxarv2aqaf0" path="res://Scripts/SelectSong/SongHolder.gd" id="2_uvoqn"]
-[ext_resource type="Texture2D" uid="uid://bg77qwagtnkvs" path="res://Textures/BlackSquare.jpg" id="3_74yen"]
 [ext_resource type="Texture2D" uid="uid://budl6ub3l3w1m" path="res://Textures/MainBackground.jpg" id="3_puwos"]
 [ext_resource type="Material" uid="uid://bi7vpjgtnoo3s" path="res://Textures/NoteBorderMaterial.tres" id="4_border"]
 [ext_resource type="Script" uid="uid://xde8pk17yxlv" path="res://Scripts/SelectSong/SongDataHolder.gd" id="4_gjw2d"]
-[ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/NoteBase.tres" id="4_kc5mb"]
-[ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Connector.tres" id="5_2hg7p"]
+[ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/Gradients/NoteBase.tres" id="4_kc5mb"]
+[ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Gradients/Connector.tres" id="5_2hg7p"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="5_7150g"]
 [ext_resource type="Script" uid="uid://c4ftuyjsig7p7" path="res://Scripts/SelectSong/SettingHolder.gd" id="5_mdyll"]
 [ext_resource type="Material" uid="uid://hgoyhoaodka5" path="res://Textures/ConnectorUIStainMaterial.tres" id="5_stain"]
 [ext_resource type="Script" uid="uid://vu1ylxgvkxim" path="res://Scripts/SelectSong/ScrollLabel.gd" id="5_wt3iw"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="8_puwos"]
 [ext_resource type="Texture2D" uid="uid://cvxecgufiitxk" path="res://Textures/TextureCandidant/leg.png" id="11_vyi73"]
-[ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/UIBackground.tres" id="12_buewj"]
+[ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/Gradients/UIBackground.tres" id="12_buewj"]
 [ext_resource type="Script" uid="uid://dembd4cn3s2i0" path="res://Scripts/SelectSong/DifficultyRectColor.gd" id="12_mp2i7"]
 [ext_resource type="Shader" uid="uid://bwfapl2u8ioun" path="res://Shaders/NeonPanelBorder.gdshader" id="13_neon_panel"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
+shader_parameter/frame_color = Color(0.035, 0.052, 0.09, 1)
+shader_parameter/neon_color = Color(1, 0.86, 0.22, 1)
+shader_parameter/frame_width_px = 18.0
+shader_parameter/neon_width_px = 7.0
+shader_parameter/neon_corner_radius_px = 21.5
+shader_parameter/glow_radius_px = 5.0
+shader_parameter/glow_strength = 0.24
 
 [sub_resource type="Gradient" id="Gradient_hlphe"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_hlphe"]
 gradient = SubResource("Gradient_hlphe")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vyi73"]
+shader = ExtResource("13_neon_panel")
+shader_parameter/frame_color = Color(0.035, 0.052, 0.09, 1)
+shader_parameter/neon_color = Color(0, 0.9913992, 0.9523918, 1)
+shader_parameter/frame_width_px = 12.0
+shader_parameter/neon_width_px = 4.0
+shader_parameter/neon_corner_radius_px = 14.0
+shader_parameter/glow_radius_px = 7.0
+shader_parameter/glow_strength = 0.24
 
 [sub_resource type="Gradient" id="Gradient_mp2i7"]
 colors = PackedColorArray(0, 0.5545257, 9.62615e-07, 1, 0, 1, 0, 1)
@@ -1011,6 +1027,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SettingHolder" type="TextureRect" parent="CanvasLayer/Control" unique_id=350180774]
+material = SubResource("ShaderMaterial_vyi73")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.70000005
@@ -1019,7 +1036,7 @@ anchor_right = 1.0
 anchor_bottom = 0.8
 offset_left = -0.32019043
 offset_top = -0.16003418
-texture = ExtResource("3_74yen")
+texture = ExtResource("12_buewj")
 expand_mode = 1
 script = ExtResource("5_mdyll")
 
