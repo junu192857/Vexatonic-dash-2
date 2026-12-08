@@ -10,6 +10,8 @@ extends Node2D
 @export var settingHolder: SettingHolder
 @onready var difficultyRect: TextureRect = $CanvasLayer/Control/DifficultyRect
 @export var startButton : TextureRect
+@onready var _start_ready_glow: TextureRect = startButton.get_node("ReadyGlow")
+@onready var _start_ready_animation: AnimationPlayer = _start_ready_glow.get_node("AnimationPlayer")
 
 
 @export var settingRectScene: PackedScene
@@ -246,9 +248,23 @@ func _refresh_can_start():
 	else:
 		can_start = false
 		startButton.modulate = Color(0,0,0,0.5)
-	startButton.set_instance_shader_parameter(
-		&"active_amount", 1.0 if can_start else 0.0
-	)
+	_sync_start_ready_effects()
+
+
+func _is_start_ready() -> bool:
+	return can_start and not setting_open and not is_leaving
+
+
+func _sync_start_ready_effects() -> void:
+	var ready_to_start := _is_start_ready()
+	startButton.set_instance_shader_parameter(&"active_amount", 1.0 if ready_to_start else 0.0)
+	if _start_ready_glow.visible == ready_to_start:
+		return
+	_start_ready_glow.visible = ready_to_start
+	if ready_to_start:
+		_start_ready_animation.play(&"shimmer")
+	else:
+		_start_ready_animation.stop()
 
 
 func _on_change_difficulty():
@@ -257,15 +273,15 @@ func _on_change_difficulty():
 		_refresh_all()
 
 func _on_game_start():
-	if not setting_open:
-		if can_start and not is_leaving:
-			is_leaving = true
-			var meta = _get_metadata(0)
-			Setting.selected_chart_dir = CHARTS_DIR + "/" + meta.name
-			await TransitionOverlay.close()
-			get_tree().change_scene_to_file("res://Scenes/RhythmScene.tscn")
-	else:
+	if setting_open:
 		close_setting()
+	elif _is_start_ready():
+		is_leaving = true
+		_sync_start_ready_effects()
+		var meta = _get_metadata(0)
+		Setting.selected_chart_dir = CHARTS_DIR + "/" + meta.name
+		await TransitionOverlay.close()
+		get_tree().change_scene_to_file("res://Scenes/RhythmScene.tscn")
 
 
 func _can_start() -> bool:
@@ -289,16 +305,20 @@ func _on_enter_setting():
 	settingRect._initialize()
 	settingRect.visible = true
 	setting_open = true
+	_sync_start_ready_effects()
 
 func close_setting():
 	settingRect.visible = false
 	Setting.save()
 	setting_open = false
+	_sync_start_ready_effects()
 	settingHolder.refresh()
 
 func _on_return_to_main():
 	if setting_open:
 		close_setting()
-	else:
+	elif not is_leaving:
+		is_leaving = true
+		_sync_start_ready_effects()
 		await TransitionOverlay.close()
 		get_tree().change_scene_to_file("res://Scenes/MainMenu.tscn")

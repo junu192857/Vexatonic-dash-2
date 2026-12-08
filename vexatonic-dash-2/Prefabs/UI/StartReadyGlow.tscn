@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[sub_resource type="Gradient" id="Gradient_halo"]
+offsets = PackedFloat32Array(0, 0.55, 0.76, 1)
+colors = PackedColorArray(0.38, 0.8, 1, 0.8, 0.38, 0.8, 1, 0.68, 0.38, 0.8, 1, 0.24, 0.38, 0.8, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_halo"]
+gradient = SubResource("Gradient_halo")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="Animation" id="Animation_shimmer"]
+resource_name = "shimmer"
+length = 3.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:self_modulate:a")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.8, 1.6, 2.4, 3.2), "transitions": PackedFloat32Array(-2, -2, -2, -2, 1), "update": 0, "values": [0.65, 1.0, 0.65, 1.0, 0.65]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("UpperSparkle/Star:self_modulate:a")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.25, 0.53, 0.95, 3.2), "transitions": PackedFloat32Array(1, -2, -2, 1, 1), "update": 0, "values": [0.0, 0.0, 0.88, 0.0, 0.0]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("LowerSparkle/Star:self_modulate:a")
+tracks/2/keys = {"times": PackedFloat32Array(0, 1.58, 1.91, 2.35, 3.2), "transitions": PackedFloat32Array(1, -2, -2, 1, 1), "update": 0, "values": [0.0, 0.0, 0.74, 0.0, 0.0]}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_glow"]
+_data = {&"shimmer": SubResource("Animation_shimmer")}
+
+[node name="StartReadyGlow" type="TextureRect"]
+self_modulate = Color(1, 1, 1, 0.65)
+show_behind_parent = true
+material = SubResource("CanvasItemMaterial_add")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -36.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_halo")
+expand_mode = 1
+
+[node name="UpperSparkle" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.2
+anchor_right = 0.2
+offset_top = 22.0
+offset_bottom = 22.0
+mouse_filter = 2
+
+[node name="Star" type="Polygon2D" parent="UpperSparkle"]
+self_modulate = Color(1, 1, 1, 0)
+antialiased = true
+color = Color(0.72, 0.94, 1, 1)
+polygon = PackedVector2Array(0, -10, 2, -2, 8, 0, 2, 2, 0, 10, -2, 2, -8, 0, -2, -2)
+
+[node name="LowerSparkle" type="Control" parent="."]
+layout_mode = 1
+anchor_left = 0.83
+anchor_top = 1.0
+anchor_right = 0.83
+anchor_bottom = 1.0
+offset_top = -22.0
+offset_bottom = -22.0
+mouse_filter = 2
+
+[node name="Star" type="Polygon2D" parent="LowerSparkle"]
+self_modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.7, 0.7)
+antialiased = true
+color = Color(0.64, 0.9, 1, 1)
+polygon = PackedVector2Array(0, -10, 2, -2, 8, 0, 2, 2, 0, 10, -2, 2, -8, 0, -2, -2)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("AnimationLibrary_glow")}
