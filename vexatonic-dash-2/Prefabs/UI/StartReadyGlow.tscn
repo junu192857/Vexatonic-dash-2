@@ -5,7 +5,7 @@ blend_mode = 1
 
 [sub_resource type="Gradient" id="Gradient_halo"]
 offsets = PackedFloat32Array(0, 0.6151685, 0.81179774, 1)
-colors = PackedColorArray(0, 0.90149206, 0.15810555, 0.8, 0, 0.9017649, 0.14114654, 0.68, 0.48780537, 0.8610007, 0, 0.24, 0, 0.9018033, 0.13859281, 0)
+colors = PackedColorArray(1, 1, 1, 0.8, 1, 1, 1, 0.68, 1, 1, 1, 0.24, 1, 1, 1, 0)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_halo"]
 gradient = SubResource("Gradient_halo")
@@ -29,7 +29,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.8, 1.6, 2.4, 3.2),
 "transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
 "update": 0,
-"values": [0.65, 1.0, 0.65, 1.0, 0.65]
+"values": [0.3, 1.0, 0.3, 1.0, 0.3]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -62,7 +62,8 @@ _data = {
 }
 
 [node name="StartReadyGlow" type="TextureRect" unique_id=298380826]
-self_modulate = Color(1, 1, 1, 0.65)
+modulate = Color(0.2, 1, 0, 1)
+self_modulate = Color(1, 1, 1, 0.3)
 show_behind_parent = true
 material = SubResource("CanvasItemMaterial_add")
 anchors_preset = 15
@@ -88,7 +89,6 @@ mouse_filter = 2
 
 [node name="Star" type="Polygon2D" parent="UpperSparkle" unique_id=1130110433]
 self_modulate = Color(1, 1, 1, 0)
-color = Color(0.72, 0.94, 1, 1)
 antialiased = true
 polygon = PackedVector2Array(0, -10, 2, -2, 8, 0, 2, 2, 0, 10, -2, 2, -8, 0, -2, -2)
 
@@ -105,7 +105,6 @@ mouse_filter = 2
 [node name="Star" type="Polygon2D" parent="LowerSparkle" unique_id=1857982763]
 self_modulate = Color(1, 1, 1, 0)
 scale = Vector2(0.7, 0.7)
-color = Color(0.64, 0.9, 1, 1)
 antialiased = true
 polygon = PackedVector2Array(0, -10, 2, -2, 8, 0, 2, 2, 0, 10, -2, 2, -8, 0, -2, -2)
 
