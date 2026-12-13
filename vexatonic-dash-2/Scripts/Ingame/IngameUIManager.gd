@@ -24,6 +24,8 @@ extends Node
 @onready var sparklicText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/SparklicText")
 @onready var wildText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/WildText")
 @onready var missText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/MissText")
+@onready var fastText: Label = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/FastText")
+@onready var lateText: Label = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/LateText")
 @onready var rankText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/RankText")
 @onready var comboLampText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/ComboLampText")
 @onready var paintLampText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/PaintLampText")
@@ -136,6 +138,8 @@ func show_result_2(data: Dictionary) -> void:
 	sparklicText.text = "%04d" % data["sparklic"]
 	wildText.text = "%04d" % data["wild"]
 	missText.text = "%04d" % data["miss"]
+	fastText.text = "%04d" % data["fast"]
+	lateText.text = "%04d" % data["slow"]
 	if lamp == IngameDataManager.ComboLamp.FullVexatonic:
 		comboLampText.text = "FULL VEXATONIC"
 	elif lamp == IngameDataManager.ComboLamp.FullCombo:
@@ -170,7 +174,7 @@ func show_result_2(data: Dictionary) -> void:
 
 	  # 4. 세부 스탯 - 효과C: 아래에서 원래 위치로 올라옴 (순서대로)
 	var drop_offset = 30.0
-	for node in [paintText, vexatonicText, sparklicText, wildText, missText]:
+	for node in [paintText, vexatonicText, sparklicText, wildText, missText, fastText, lateText]:
 		var captured: Control = node
 		tween.tween_callback(func():
 			var sub = create_tween()

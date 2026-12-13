@@ -23,6 +23,8 @@ var vexatonic_count: int = 0
 var sparklic_count: int = 0
 var wild_count: int = 0
 var miss_count: int = 0
+var fast_count: int = 0
+var slow_count: int = 0
 var track_skip_border: int = 0
 var margin_applicable: bool = false
 var _combo_lamp: ComboLamp = ComboLamp.FullVexatonic
@@ -59,6 +61,14 @@ func catch_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: No
 			push_error("Invalid judgement")
 			return
 	
+	# Count timing offsets before notifying the UI or ending the song.
+	if judgement != Note.Judgement.MISS:
+		match fastslow:
+			Note.Fastslow.FAST:
+				fast_count += 1
+			Note.Fastslow.SLOW:
+				slow_count += 1
+
 	pressed_note_count += 1
 	
 	if (is_long_end):
@@ -200,6 +210,8 @@ func get_result_data() -> Dictionary:
 		"sparklic": sparklic_count,
 		"wild": wild_count,
 		"miss": miss_count,
+		"fast": fast_count,
+		"slow": slow_count,
 		"paint_ratio": paint_ratio,
 		"perfect_paint": roundi(calculate_longNote_score(pressed_long_length)) == 10000,
 		"combo_lamp": _combo_lamp,
