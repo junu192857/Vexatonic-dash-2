@@ -12,16 +12,19 @@
 [ext_resource type="Script" uid="uid://breghgt5p5ixy" path="res://Scripts/Ingame/IngameUIManager.gd" id="8_pee8w"]
 [ext_resource type="PackedScene" uid="uid://pfmgxw12a4yj" path="res://Prefabs/Ingame/JudgementText.tscn" id="9_qa11p"]
 [ext_resource type="Script" uid="uid://hjbr2i0fuvdh" path="res://Scripts/Ingame/IngameEffectManager.gd" id="11_4q30a"]
-[ext_resource type="Texture2D" uid="uid://cwewgb07d6uwe" path="res://Textures/IngameBackgroundMirrored.jpg" id="12_63m28"]
 [ext_resource type="PackedScene" uid="uid://rftxt8kff0hx" path="res://Prefabs/Effects/HitEffect.tscn" id="12_m1qj4"]
 [ext_resource type="Texture2D" uid="uid://bg77qwagtnkvs" path="res://Textures/BlackSquare.jpg" id="12_ublex"]
 [ext_resource type="Texture2D" uid="uid://bs17oeapa4q3o" path="res://Textures/IngameBackground.jpg" id="13_g5yvx"]
 [ext_resource type="AudioStream" uid="uid://47n4dx4gu6ca" path="res://Songs/TutorialSong.mp3" id="13_qvaf3"]
 [ext_resource type="Script" uid="uid://en0omrumjk71" path="res://Scripts/Tutorial/TutorialManager.gd" id="15_t4mny"]
+[ext_resource type="Texture2D" uid="uid://tqnkqx4su6e5" path="res://Textures/TextureCandidant/background.png" id="16_pdrka"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="16_r4r31"]
+[ext_resource type="Texture2D" uid="uid://biuq4fkwqpul1" path="res://Textures/TextureCandidant/background_mirror.png" id="17_pdrka"]
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="17_rvley"]
 [ext_resource type="FontFile" uid="uid://b4ulcao8amlsl" path="res://Fonts/SB_Window_Font/SB 어그로 M.ttf" id="18_qvaf3"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="18_twb25"]
+[ext_resource type="Shader" uid="uid://bwfapl2u8ioun" path="res://Shaders/NeonPanelBorder.gdshader" id="21_402nt"]
+[ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/Gradients/UIBackground.tres" id="22_h6uva"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -42,8 +45,8 @@ border_width_bottom = 2
 border_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 12
 corner_radius_top_right = 12
-corner_radius_bottom_left = 12
 corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
 shadow_color = Color(0.94, 0.97, 1, 0.44)
 shadow_size = 8
 
@@ -60,10 +63,20 @@ border_width_bottom = 2
 border_color = Color(1, 0.2, 0.33, 1)
 corner_radius_top_left = 11
 corner_radius_top_right = 11
-corner_radius_bottom_left = 11
 corner_radius_bottom_right = 11
+corner_radius_bottom_left = 11
 shadow_color = Color(1, 0.08, 0.22, 0.58)
 shadow_size = 8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pdrka"]
+shader = ExtResource("21_402nt")
+shader_parameter/frame_color = Color(0.035, 0.052, 0.09, 1)
+shader_parameter/neon_color = Color(1, 0.86, 0.22, 1)
+shader_parameter/frame_width_px = 12.0
+shader_parameter/neon_width_px = 4.0
+shader_parameter/neon_corner_radius_px = 14.0
+shader_parameter/glow_radius_px = 7.0
+shader_parameter/glow_strength = 0.24
 
 [node name="RhythmScene" type="Node2D" unique_id=2112385734]
 metadata/_edit_vertical_guides_ = [-111.0]
@@ -135,7 +148,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("13_g5yvx")
+texture = ExtResource("16_pdrka")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=84776136]
 
@@ -157,7 +170,7 @@ anchor_left = 0.781
 anchor_right = 1.0
 anchor_bottom = 1.0
 pivot_offset_ratio = Vector2(1, 0)
-texture = ExtResource("12_63m28")
+texture = ExtResource("17_pdrka")
 expand_mode = 1
 stretch_mode = 1
 flip_h = true
@@ -179,7 +192,7 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.21900001
 anchor_bottom = 1.0
-texture = ExtResource("13_g5yvx")
+texture = ExtResource("16_pdrka")
 expand_mode = 1
 stretch_mode = 1
 
@@ -217,24 +230,28 @@ color = Color(0, 0, 0, 0.83137256)
 z_index = 2
 custom_minimum_size = Vector2(330, 0)
 layout_mode = 1
+anchors_preset = -1
 anchor_top = 0.1
-anchor_bottom = 0.1
-offset_left = 14.0
-offset_right = 344.0
+anchor_right = 0.16800001
+anchor_bottom = 0.20600002
+offset_left = -8.0
+offset_right = -0.5600281
+offset_bottom = 0.519989
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_score")
 
-[node name="Content" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel"]
+[node name="Content" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel" unique_id=165487724]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
 [node name="ScoreTextHolder" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel/Content" unique_id=358294339]
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
 theme_override_constants/separation = 0
 
-[node name="ScoreTitle" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ScoreTextHolder"]
+[node name="ScoreTitle" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ScoreTextHolder" unique_id=1757689406]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("16_r4r31")
@@ -248,13 +265,12 @@ theme_override_fonts/font = ExtResource("18_twb25")
 theme_override_font_sizes/font_size = 52
 text = "0000000"
 
-[node name="ForcedStopSection" type="PanelContainer" parent="CanvasLayer/Control/ScorePanel/Content"]
-visible = false
+[node name="ForcedStopSection" type="PanelContainer" parent="CanvasLayer/Control/ScorePanel/Content" unique_id=1697058118]
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_forced_stop")
 
-[node name="Rows" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection"]
+[node name="Rows" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection" unique_id=1335261546]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 3
@@ -268,11 +284,10 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("16_r4r31")
 theme_override_font_sizes/font_size = 23
-text = "SSS 미만 시 강제종료"
+text = "SSS 미만 시 강제종료:"
 horizontal_alignment = 1
 
 [node name="ForcedStopScorePanel" type="MarginContainer" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows" unique_id=717095095]
-visible = false
 layout_mode = 2
 mouse_filter = 2
 
@@ -399,7 +414,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ResultPanelHolder" type="ColorRect" parent="CanvasLayer/Control" unique_id=2075620177]
-visible = false
 z_index = 4
 layout_mode = 1
 anchors_preset = 15
@@ -410,13 +424,14 @@ grow_vertical = 2
 color = Color(0.30980393, 0.30980393, 0.30980393, 0.54901963)
 
 [node name="ResultPanel" type="TextureRect" parent="CanvasLayer/Control/ResultPanelHolder" unique_id=1555465587]
+material = SubResource("ShaderMaterial_pdrka")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.2
 anchor_top = 0.2
 anchor_right = 0.8
 anchor_bottom = 0.85
-texture = ExtResource("12_ublex")
+texture = ExtResource("22_h6uva")
 
 [node name="ConstantLabelHolder" type="Control" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel" unique_id=1644102461]
 layout_mode = 1
@@ -509,7 +524,7 @@ offset_top = 0.20799255
 offset_right = -0.256073
 theme_override_fonts/font = ExtResource("18_twb25")
 theme_override_font_sizes/font_size = 36
-text = "Score_"
+text = "Score"
 
 [node name="Button" type="Button" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/ConstantLabelHolder" unique_id=211443722]
 layout_mode = 1
@@ -555,6 +570,23 @@ offset_bottom = 0.29400635
 border_color = Color(1, 1, 1, 1)
 border_width = 3.0
 editor_only = false
+
+[node name="FastLabel" type="Label" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/ConstantLabelHolder" unique_id=1805787619]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13000001
+anchor_top = 0.85200006
+anchor_right = 0.20600002
+anchor_bottom = 0.93200004
+offset_top = -0.05206299
+offset_right = -0.31201172
+offset_bottom = -0.052001953
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 27
+text = "Fast"
+vertical_alignment = 1
 
 [node name="VariableLabelHolder" type="Control" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel" unique_id=1882443207]
 layout_mode = 1
@@ -710,6 +742,24 @@ offset_bottom = 0.29400635
 theme_override_font_sizes/font_size = 42
 text = "PERFECT PAINT"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FastText" type="Label" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=1083362478]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.21300001
+anchor_top = 0.85200006
+anchor_right = 0.289
+anchor_bottom = 0.93200004
+offset_left = 0.38398743
+offset_top = -0.05206299
+offset_right = 0.07199097
+offset_bottom = -0.052001953
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 27
+text = "1000"
 vertical_alignment = 1
 
 [node name="PausedPanelHolder" type="ColorRect" parent="CanvasLayer/Control" unique_id=1124295436]
