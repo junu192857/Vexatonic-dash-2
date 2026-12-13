@@ -172,9 +172,11 @@ func show_result_2(data: Dictionary) -> void:
 		.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	tween.parallel().tween_property(rankText, "modulate:a", 1.0, 1.0).from(0.0)
 
-	  # 4. 세부 스탯 - 효과C: 아래에서 원래 위치로 올라옴 (순서대로)
+	  # 4. 세부 스탯 - 효과C: 아래에서 원래 위치로 올라옴 (순서대로).
 	var drop_offset = 30.0
-	for node in [paintText, vexatonicText, sparklicText, wildText, missText, fastText, lateText]:
+	for node in [fastText, lateText]:
+		node.modulate.a = 1.0
+	for node in [paintText, vexatonicText, sparklicText, wildText, missText]:
 		var captured: Control = node
 		tween.tween_callback(func():
 			var sub = create_tween()
