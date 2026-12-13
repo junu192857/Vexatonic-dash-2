@@ -581,11 +581,32 @@ anchor_bottom = 0.93200004
 offset_top = -0.05206299
 offset_right = -0.31201172
 offset_bottom = -0.052001953
+theme_override_colors/font_color = Color(0, 0.5686275, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("18_qvaf3")
 theme_override_font_sizes/font_size = 27
 text = "Fast"
+vertical_alignment = 1
+
+[node name="LateLabel" type="Label" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/ConstantLabelHolder" unique_id=1586843206]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.38000003
+anchor_top = 0.86100006
+anchor_right = 0.45600003
+anchor_bottom = 0.93200004
+offset_left = -3.0517578e-05
+offset_top = -6.370056
+offset_right = -0.31201172
+offset_bottom = -0.052001953
+theme_override_colors/font_color = Color(1, 0.14117648, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 27
+text = "Late"
+horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="VariableLabelHolder" type="Control" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel" unique_id=1882443207]
@@ -755,11 +776,33 @@ offset_left = 0.38398743
 offset_top = -0.05206299
 offset_right = 0.07199097
 offset_bottom = -0.052001953
+theme_override_colors/font_color = Color(0, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 6
 theme_override_fonts/font = ExtResource("18_qvaf3")
 theme_override_font_sizes/font_size = 27
 text = "1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LateText" type="Label" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=1810962977]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.29000002
+anchor_top = 0.85200006
+anchor_right = 0.365
+anchor_bottom = 0.93200004
+offset_left = -0.32000732
+offset_top = -0.05206299
+offset_right = 0.519989
+offset_bottom = -0.052001953
+theme_override_colors/font_color = Color(1, 0.49100447, 0.42370492, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 27
+text = "1000"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="PausedPanelHolder" type="ColorRect" parent="CanvasLayer/Control" unique_id=1124295436]
