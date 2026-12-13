@@ -1,6 +1,7 @@
 extends Node
 
 @export var JUDGEMENT_TEXT: PackedScene
+@export var score_panel: PanelContainer
 @export var score_text: Label
 @export var canvasLayer: CanvasLayer
 @export var lampTextHolder: Control
@@ -8,6 +9,7 @@ extends Node
 @export var rightCover: TextureRect
 @export var leftCover: TextureRect
 @export var centerCover: TextureRect
+@export var forced_stop_section: PanelContainer
 @export var forcedStopPanel: Control
 @export var forcedStopScorePanel: Control
 @export var ingameDataManager: IngameDataManager
@@ -22,6 +24,8 @@ extends Node
 @onready var sparklicText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/SparklicText")
 @onready var wildText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/WildText")
 @onready var missText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/MissText")
+@onready var fastText: Label = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/FastText")
+@onready var lateText: Label = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/LateText")
 @onready var rankText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/RankText")
 @onready var comboLampText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/ComboLampText")
 @onready var paintLampText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/PaintLampText")
@@ -34,9 +38,9 @@ func setup():
 	
 	match Setting.score_display:
 		Setting.SCORE_DISPLAY.Increasing:
-			score_text.text = "SCORE %07d" % 0
+			score_text.text = "0000000"
 		Setting.SCORE_DISPLAY.Decreasing:
-			score_text.text = "SCORE %07d" % 1000000
+			score_text.text = "1000000"
 
 	var track_skip_active = Setting.track_skip != Setting.TRACK_SKIP.Off
 	forcedStopPanel.visible = track_skip_active
@@ -48,6 +52,8 @@ func setup():
 	if score_based:
 		forcedStopScoreInfo.text = "앞으로 %d" % (1000000 - ingameDataManager.track_skip_border)
 
+	forced_stop_section.visible = track_skip_active
+	score_panel.reset_size.call_deferred()
 	refresh_UI()
 
 func _forced_stop_text() -> String:
@@ -83,7 +89,7 @@ func _on_status_update(status: GameStatus) -> void:
 			rounded = roundi(status.score)
 		Setting.SCORE_DISPLAY.Decreasing:
 			rounded = roundi(status.possible_score)
-	score_text.text = "SCORE %07d" % rounded
+	score_text.text = "%07d" % rounded
 	
 	var note_position := get_judgement_text_pos(status.note)
 
@@ -132,6 +138,8 @@ func show_result_2(data: Dictionary) -> void:
 	sparklicText.text = "%04d" % data["sparklic"]
 	wildText.text = "%04d" % data["wild"]
 	missText.text = "%04d" % data["miss"]
+	fastText.text = "%04d" % data["fast"]
+	lateText.text = "%04d" % data["slow"]
 	if lamp == IngameDataManager.ComboLamp.FullVexatonic:
 		comboLampText.text = "FULL VEXATONIC"
 	elif lamp == IngameDataManager.ComboLamp.FullCombo:
@@ -164,8 +172,10 @@ func show_result_2(data: Dictionary) -> void:
 		.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	tween.parallel().tween_property(rankText, "modulate:a", 1.0, 1.0).from(0.0)
 
-	  # 4. 세부 스탯 - 효과C: 아래에서 원래 위치로 올라옴 (순서대로)
+	  # 4. 세부 스탯 - 효과C: 아래에서 원래 위치로 올라옴 (순서대로).
 	var drop_offset = 30.0
+	for node in [fastText, lateText]:
+		node.modulate.a = 1.0
 	for node in [paintText, vexatonicText, sparklicText, wildText, missText]:
 		var captured: Control = node
 		tween.tween_callback(func():

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d0y0ul7d65y02"]
 
 [ext_resource type="Script" uid="uid://brkwgyts3o65g" path="res://Scripts/Note/LongNote.gd" id="1_d5cgi"]
-[ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/NoteBase.tres" id="2_lgrp6"]
+[ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/Gradients/NoteBase.tres" id="2_lgrp6"]
 
 [node name="Note" type="Node2D" unique_id=1307802017]
 z_index = 2
