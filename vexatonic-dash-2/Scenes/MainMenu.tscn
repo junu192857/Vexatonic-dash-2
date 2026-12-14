@@ -17,16 +17,17 @@
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="11_if7li"]
 [ext_resource type="Texture2D" uid="uid://bltpfo14bmuhu" path="res://Textures/TextureCandidant/ProfileButton.png" id="15_2x1g0"]
 [ext_resource type="FontFile" uid="uid://bghoflqe8m3f" path="res://Fonts/Paperlogy-1.001/Paperlogy-3Light.ttf" id="16_riqfo"]
-
 [ext_resource type="Shader" uid="uid://dykns3p3s181w" path="res://Shaders/AlphaNeonBorder.gdshader" id="17_profile_neon"]
 [ext_resource type="PackedScene" uid="uid://kp7juxi45778" path="res://Prefabs/UI/StartReadyGlow.tscn" id="18_profile_glow"]
 [ext_resource type="Script" uid="uid://bd06dog6f80he" path="res://Scripts/MainMenu/ProfileButton.gd" id="19_profile_button"]
+[ext_resource type="Texture2D" uid="uid://pospungfudvw" path="res://Textures/TextureCandidant/StaticticsButton.png..png" id="20_m7n2d"]
+[ext_resource type="Script" uid="uid://dnx27ep8dgqmm" path="res://Scripts/MainMenu/StatisticsButton.gd" id="21_65hh5"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_profile_neon"]
 shader = ExtResource("17_profile_neon")
 shader_parameter/neon_color = Color(1, 0.86, 0.16, 1)
-shader_parameter/frame_width_px = 2.0
-shader_parameter/neon_width_px = 3.0
+shader_parameter/frame_width_px = 8.0
+shader_parameter/neon_width_px = 5.0
 shader_parameter/glow_radius_px = 7.0
 shader_parameter/glow_strength = 0.22
 
@@ -308,19 +309,20 @@ vertical_alignment = 1
 material = SubResource("ShaderMaterial_profile_neon")
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.02
-anchor_top = 0.305
-anchor_right = 0.246
-anchor_bottom = 0.68100005
-offset_left = -0.03999901
-offset_top = -0.3999939
-offset_right = 0.039978027
-offset_bottom = 0.5199585
+anchor_left = -0.012
+anchor_top = 0.36400002
+anchor_right = 0.209
+anchor_bottom = 0.73600006
+offset_left = -0.59999466
+offset_top = -0.120025635
+offset_right = 0.7200012
+offset_bottom = 0.11993408
+pivot_offset_ratio = Vector2(0, 0.5)
 texture = ExtResource("15_2x1g0")
 expand_mode = 1
 script = ExtResource("19_profile_button")
 
-[node name="ReadyGlow" parent="CanvasLayer/Control/MainMenuButtons/ProfileButton" instance=ExtResource("18_profile_glow")]
+[node name="ReadyGlow" parent="CanvasLayer/Control/MainMenuButtons/ProfileButton" unique_id=2104460064 instance=ExtResource("18_profile_glow")]
 visible = false
 modulate = Color(1, 0.86, 0.16, 1)
 layout_mode = 1
@@ -343,6 +345,49 @@ offset_bottom = -0.12701416
 theme_override_fonts/font = ExtResource("16_riqfo")
 theme_override_font_sizes/font_size = 67
 text = "PROFILE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatisticsButton" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons" unique_id=429418119]
+material = SubResource("ShaderMaterial_profile_neon")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78700006
+anchor_top = 0.36400002
+anchor_right = 1.0090001
+anchor_bottom = 0.73600006
+offset_left = -0.040161133
+offset_top = -0.120025635
+offset_right = -0.6401367
+offset_bottom = 0.11993408
+pivot_offset_ratio = Vector2(1, 0.5)
+texture = ExtResource("20_m7n2d")
+expand_mode = 1
+script = ExtResource("21_65hh5")
+
+[node name="ReadyGlow" parent="CanvasLayer/Control/MainMenuButtons/StatisticsButton" unique_id=298380826 instance=ExtResource("18_profile_glow")]
+visible = false
+modulate = Color(1, 0.86, 0.16, 1)
+layout_mode = 1
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MainMenuButtons/StatisticsButton" unique_id=15770611]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13800001
+anchor_top = 0.78900003
+anchor_right = 0.89500004
+anchor_bottom = 0.961
+offset_left = 0.10799408
+offset_top = -0.17797852
+offset_right = 0.05215454
+offset_bottom = -0.12701416
+theme_override_fonts/font = ExtResource("16_riqfo")
+theme_override_font_sizes/font_size = 49
+text = "STATISTICS"
 horizontal_alignment = 1
 vertical_alignment = 1
 

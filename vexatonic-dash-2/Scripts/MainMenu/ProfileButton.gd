@@ -9,8 +9,10 @@ func activate() -> void:
 		return
 	_ready_glow.visible = true
 	_ready_animation.play(&"shimmer")
+	scale = Vector2.ONE
 
 
 func deactivate() -> void:
 	_ready_animation.stop()
 	_ready_glow.visible = false
+	scale = 0.75 * Vector2.ONE

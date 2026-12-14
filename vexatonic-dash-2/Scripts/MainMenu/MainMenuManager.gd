@@ -64,6 +64,10 @@ func _on_pressed_enter():
 				open_random_conversation()
 			4:
 				open_profile()
+			5:
+				open_statistics()
+			_:
+				printerr("Main menu Button index not found")
 
 func _on_pressed_esc():
 	if state == MainMenuState.SettingOpen:
@@ -118,4 +122,7 @@ func open_random_conversation():
 	storyManager.start_story("res://Scripts/MainMenu/RandomConversation/%d.txt" % random_int, true)
 
 func open_profile():
+	pass
+	
+func open_statistics():
 	pass
