@@ -6,12 +6,12 @@ enum SettingItem {
 	Speed, SoundOffset, JudgeOffset, Gamemode, MirrorMode, TrackSkip,
 	MasterVolume, TapSound, GuideSound, GuideSoundOffset, JudgementSFX,
 	ScoreDisplay, VexatonicDisplay, SparklicDisplay, WildDisplay, ComboDisplay, Cover1, Cover2, SameTimeNoteLine, NoteWidth,
-	AlwaysShowTutorialPrompt, SuregiConnectorDisplay,
+	AlwaysShowTutorialPrompt, SuregiConnectorDisplay, NewbieMode,
 }
 enum Category { Gameplay, Sound, IngameDisplay, Etc }
 
 const CATEGORY_ITEMS = [
-	[SettingItem.Speed, SettingItem.SoundOffset, SettingItem.JudgeOffset, SettingItem.Gamemode, SettingItem.MirrorMode, SettingItem.TrackSkip],
+	[SettingItem.Speed, SettingItem.SoundOffset, SettingItem.JudgeOffset, SettingItem.Gamemode, SettingItem.MirrorMode, SettingItem.TrackSkip, SettingItem.NewbieMode],
 	[SettingItem.MasterVolume, SettingItem.TapSound, SettingItem.GuideSound, SettingItem.GuideSoundOffset, SettingItem.JudgementSFX],
 	[SettingItem.ScoreDisplay, SettingItem.VexatonicDisplay, SettingItem.SparklicDisplay, SettingItem.WildDisplay, SettingItem.ComboDisplay, SettingItem.Cover1, SettingItem.Cover2, SettingItem.SameTimeNoteLine, SettingItem.SuregiConnectorDisplay, SettingItem.NoteWidth],
 	[SettingItem.AlwaysShowTutorialPrompt],
@@ -186,6 +186,13 @@ func _build_item_specs():
 			"labels": TRACK_SKIP_LABELS,
 			"get": func(): return Setting.track_skip,
 			"set": func(v): Setting.track_skip = v,
+		},
+		SettingItem.NewbieMode: {
+			"name": "초보자 모드",
+			"info": "일반 노트의 입력 색상을 구분하지 않고 모든 노트에 판정 보정을 적용합니다.\n점수는 90%로 감소하며 트랙 스킵은 비활성화됩니다. Vex에서는 사용할 수 없습니다.",
+			"type": "enum", "values": [false, true], "labels": ON_OFF_LABELS,
+			"get": func(): return Setting.newbie_mode,
+			"set": func(v): Setting.newbie_mode = v,
 		},
 		SettingItem.MasterVolume: {
 			"name": "마스터 볼륨",

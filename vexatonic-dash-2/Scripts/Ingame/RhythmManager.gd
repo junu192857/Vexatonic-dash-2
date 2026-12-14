@@ -32,6 +32,9 @@ var previous_use_accumulated_input: bool
 var lane_index: int
 
 var noteHolders: Array[NoteHolder]
+var newbie_active: bool = false
+# 3색 x 좌우의 실제 키 상태(중복 입력 방지용). 홀드 참여 상태는 롱노트별로 관리한다.
+var _newbie_held_keys: Array[bool] = [false, false, false, false, false, false]
 
 const COUNTDOWN_TIME = 3000
 var level_path: String
@@ -77,14 +80,14 @@ func _ready() -> void:
 	level_path = "res://Charts/Tutorial" if Setting.is_tutorial else Setting.selected_chart_dir 
 	
 	#noteHolder 생성
-	for i in range(4):
-		noteHolders.append(NoteHolder.new(i))
+	_setup_note_holders()
 	
 	#채보 파싱
 	levelData = ChartParser.parse(level_path, 0 if Setting.is_tutorial else Setting.selected_difficulty)
+	_apply_newbie_adjustments()
 	
 	#IngameDataManager 설정
-	$IngameDataManager.set_total_notes(levelData.noteDatas)
+	$IngameDataManager.set_total_notes(levelData.noteDatas, newbie_active)
 	$IngameDataManager.all_notes_cleared.connect(end_game, CONNECT_ONE_SHOT)
 	$IngameDataManager.game_over_triggered.connect(game_over, CONNECT_ONE_SHOT)
 	$IngameDataManager._setup_track_skip(level_path)
@@ -226,6 +229,20 @@ func _physics_process(_delta: float) -> void:
 
 		cameraManager.move(time)
 	
+
+func _setup_note_holders() -> void:
+	newbie_active = Setting.is_newbie_mode_active()
+	_newbie_held_keys.fill(false)
+	noteHolders.clear()
+	for i in range(4):
+		noteHolders.append(NoteHolder.new(i, newbie_active and i == 0))
+
+
+func _apply_newbie_adjustments() -> void:
+	if newbie_active:
+		for note_data in levelData.noteDatas:
+			note_data.adjusted = 1
+
 
 func sort_note_holders():
 	for holder in noteHolders:
@@ -423,7 +440,10 @@ func place_final_connector(lane: Lane):
 func assign_note(note: Note):
 	var lane = Lane.find_lane(levelData.lanes, note.get_data().lane)
 	lane.add_note(note)
-	noteHolders[note.get_data().color].notes.append(note)
+	var holder_index: int = note.get_data().color
+	if newbie_active:
+		holder_index = 3 if note.get_data().type == 2 else 0
+	noteHolders[holder_index].notes.append(note)
 	note.judgement_spread.connect($IngameDataManager.catch_judgement)
 	note.judgement_spread.connect($IngameEffectManager.catch_judgement)
 	if (note.get_data().type == 2):
@@ -448,11 +468,29 @@ func game_over():
 #================================== Input Reading =================================
 
 func _on_pressed(p_color:int, is_left: bool):
-	if not game_finished:
+	if game_finished:
+		return
+	if newbie_active and p_color < 3:
+		var key_index := p_color * 2 + (0 if is_left else 1)
+		if _newbie_held_keys[key_index]:
+			return
+		_newbie_held_keys[key_index] = true
+		# 색에 상관없이 시각순으로 정렬된 일반 노트 큐를 사용한다.
+		noteHolders[0].process_input(get_chart_time_ms(), is_left, key_index)
+	else:
 		noteHolders[p_color].process_input(get_chart_time_ms(), is_left)
 
+
 func _on_released(p_color:int, is_left: bool):
-	if not game_finished:
+	if game_finished:
+		return
+	if newbie_active and p_color < 3:
+		var key_index := p_color * 2 + (0 if is_left else 1)
+		if not _newbie_held_keys[key_index]:
+			return
+		_newbie_held_keys[key_index] = false
+		noteHolders[0].process_release(get_chart_time_ms(), is_left, key_index)
+	else:
 		noteHolders[p_color].process_release(get_chart_time_ms(), is_left)
 
 #================================== 일시정지 =================================
@@ -470,6 +508,7 @@ func _pause_game(at_time: float):
 	$IngameDataManager.record_disabled = true
 	for holder in noteHolders:
 		holder.force_pause(paused_time)
+	_newbie_held_keys.fill(false)
 	pre_pause_volume_db = musicPlayer.volume_db
 	musicPlayer.stop()
 	pausedPanelHolder.visible = true

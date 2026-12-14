@@ -52,6 +52,7 @@ static var always_show_tutorial_prompt: bool = false
 
 static var mirror_mode: bool = false
 static var track_skip: TRACK_SKIP = TRACK_SKIP.Off
+static var newbie_mode: bool = false
 
 # ==================== 사운드 설정 =====================
 
@@ -95,6 +96,7 @@ static func save() -> void:
 	cfg.set_value(SECTION, "tutorial_played", tutorial_played)
 	cfg.set_value(SECTION, "mirror_mode", mirror_mode)
 	cfg.set_value(SECTION, "track_skip", track_skip)
+	cfg.set_value(SECTION, "newbie_mode", newbie_mode)
 	cfg.set_value(SECTION, "master_volume", master_volume)
 	cfg.set_value(SECTION, "tap_sound", tap_sound)
 	cfg.set_value(SECTION, "guide_sound", guide_sound)
@@ -125,6 +127,7 @@ static func load() -> void:
 	tutorial_played = cfg.get_value(SECTION, "tutorial_played", false)
 	mirror_mode = cfg.get_value(SECTION, "mirror_mode", false)
 	track_skip = cfg.get_value(SECTION, "track_skip", TRACK_SKIP.BestScore)
+	newbie_mode = cfg.get_value(SECTION, "newbie_mode", false)
 	master_volume = cfg.get_value(SECTION, "master_volume", 100.0)
 	tap_sound = cfg.get_value(SECTION, "tap_sound", true)
 	guide_sound = cfg.get_value(SECTION, "guide_sound", true)
@@ -141,6 +144,11 @@ static func load() -> void:
 	suregi_connector_display = connector_display if connector_display in SUREGI_CONNECTOR_DISPLAY.values() else SUREGI_CONNECTOR_DISPLAY.Previous
 	always_show_tutorial_prompt = cfg.get_value(SECTION, "always_show_tutorial_prompt", false)
 	note_width = cfg.get_value(SECTION, "note_width", 1)
+
+# Vex 및 실제 튜토리얼에서는 초보자 모드 설정을 적용하지 않는다.
+static func is_newbie_mode_active() -> bool:
+	return newbie_mode and not is_tutorial and selected_difficulty in [0, 1]
+
 
 static func change_difficulty():
 	selected_difficulty = (selected_difficulty + 1) % 3

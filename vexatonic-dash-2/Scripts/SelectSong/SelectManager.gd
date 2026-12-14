@@ -18,6 +18,12 @@ extends Node2D
 var settingRect
 
 @onready var musicPlayer: AudioStreamPlayer = $MusicPlayer
+@onready var newbie_story: Control = $CanvasLayer/StoryControl
+
+enum NewbieWarning { None, Vex, TrackSkip }
+const NEWBIE_VEX_STORY = "res://Scripts/SelectSong/NewbieVexWarning.txt"
+const NEWBIE_TRACK_SKIP_STORY = "res://Scripts/SelectSong/NewbieTrackSkipWarning.txt"
+var newbie_warning: NewbieWarning = NewbieWarning.None
 
 const DIFFICULTY_COLORS: Array[Color] = [
   Color(0.6, 1.0, 0.4),
@@ -58,6 +64,8 @@ func _ready() -> void:
 	InputManager.pressed_esc.connect(_on_return_to_main)
 
 	Setting.is_tutorial = false
+	newbie_story._on_select_left.connect(_on_newbie_warning_cancel)
+	newbie_story._on_select_right.connect(_on_newbie_warning_confirm)
 
 	settingRect = settingRectScene.instantiate()
 	$CanvasLayer/Control.add_child(settingRect)
@@ -256,7 +264,7 @@ func _refresh_can_start():
 
 
 func _is_start_ready() -> bool:
-	return can_start and not setting_open and not is_leaving
+	return can_start and not setting_open and not is_leaving and newbie_warning == NewbieWarning.None
 
 
 func _sync_start_ready_effects() -> void:
@@ -279,13 +287,58 @@ func _on_change_difficulty():
 func _on_game_start():
 	if setting_open:
 		close_setting()
-	elif _is_start_ready():
-		is_leaving = true
-		_sync_start_ready_effects()
-		var meta = _get_metadata(0)
-		Setting.selected_chart_dir = CHARTS_DIR + "/" + meta.name
-		await TransitionOverlay.close()
-		get_tree().change_scene_to_file("res://Scenes/RhythmScene.tscn")
+		return
+	if not _is_start_ready():
+		return
+	# 초보자 모드의 컷씬이 열리는 시점에 현재 선택곡을 확정한다.
+	if Setting.newbie_mode and is_animating:
+		_force_finish_slide()
+		if not _is_start_ready():
+			return
+	if Setting.newbie_mode and Setting.selected_difficulty == 2:
+		_show_newbie_warning(NewbieWarning.Vex, NEWBIE_VEX_STORY)
+	elif Setting.is_newbie_mode_active() and Setting.track_skip != Setting.TRACK_SKIP.Off:
+		_show_newbie_warning(NewbieWarning.TrackSkip, NEWBIE_TRACK_SKIP_STORY)
+	else:
+		_start_selected_chart()
+
+
+func _show_newbie_warning(warning: NewbieWarning, path: String) -> void:
+	newbie_warning = warning
+	_sync_start_ready_effects()
+	# 선택지를 반드시 처리하도록 Esc 건너뛰기는 비활성화한다.
+	newbie_story.start_story(path, false)
+
+
+func _on_newbie_warning_cancel() -> void:
+	if newbie_warning == NewbieWarning.None:
+		return
+	newbie_warning = NewbieWarning.None
+	newbie_story.visible = false
+	_sync_start_ready_effects()
+
+
+func _on_newbie_warning_confirm() -> void:
+	if newbie_warning == NewbieWarning.None:
+		return
+	if newbie_warning == NewbieWarning.Vex:
+		Setting.newbie_mode = false
+		Setting.save()
+	# 트랙 스킵은 실제 플레이에서만 무시하고 설정값을 변경하지 않는다.
+	newbie_warning = NewbieWarning.None
+	newbie_story.visible = false
+	_start_selected_chart()
+
+
+func _start_selected_chart() -> void:
+	if is_leaving:
+		return
+	is_leaving = true
+	_sync_start_ready_effects()
+	var meta = _get_metadata(0)
+	Setting.selected_chart_dir = CHARTS_DIR + "/" + meta.name
+	await TransitionOverlay.close()
+	get_tree().change_scene_to_file("res://Scenes/RhythmScene.tscn")
 
 
 func _can_start() -> bool:

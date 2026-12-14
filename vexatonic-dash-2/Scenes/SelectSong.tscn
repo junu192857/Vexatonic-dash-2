@@ -23,6 +23,8 @@
 [ext_resource type="Texture2D" uid="uid://c7gt7kis8oysc" path="res://Textures/Gradients/BrushedSteel.tres" id="19_steel"]
 [ext_resource type="Shader" uid="uid://cq4yurmu8jw7n" path="res://Shaders/TextureBorder.gdshader" id="20_setting_border"]
 
+[ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="21_newbie_story"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
 shader_parameter/frame_color = Color(0.035, 0.052, 0.09, 1)
@@ -1260,3 +1262,6 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "Tab"
 horizontal_alignment = 1
+
+[node name="StoryControl" parent="CanvasLayer" instance=ExtResource("21_newbie_story")]
+visible = false

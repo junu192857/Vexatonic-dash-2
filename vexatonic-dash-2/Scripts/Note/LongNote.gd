@@ -3,6 +3,8 @@ class_name LongNote
 
 var is_holding_left := false
 var is_holding_right := false
+# 초보자 모드: A/L/S/K/D/J 각 키의 홀드 참여 여부를 6비트로 독립 관리.
+var holding_keys: int = 0
 var hold_paint_from: float = 0.0
 var hold_paint_until: float = 0.0
 var last_press_start: float = 0.0
@@ -10,7 +12,8 @@ var total_pressed_time: float = 0.0
 var visual_finalized: bool = false
 var target_visual_connector: Connector = null
 
-# 동타 보정을 위한 값. 0: 클릭 없음, 1: 왼쪽, 2: 오른쪽
+# 동타 보정용 입력 비트마스크. 일반 모드: 좌/우, 초보자 모드: A/L/S/K/D/J.
+# 시작 판정 전까지 누르고 있는 키만 저장한다.
 var previously_clicked: int = 0
 
 
@@ -18,9 +21,11 @@ var previously_clicked: int = 0
 func set_target_connector(connector: Connector):
 	target_visual_connector = connector
 
-func start_hold(is_left: bool, time: float, start_adjust: bool) -> void:
+func start_hold(is_left: bool, time: float, start_adjust: bool, key_index: int = -1) -> void:
 	var before = is_holding_anyway()
-	if is_left:
+	if key_index >= 0:
+		holding_keys |= 1 << key_index
+	elif is_left:
 		is_holding_left = true
 	else:
 		is_holding_right = true
@@ -28,11 +33,21 @@ func start_hold(is_left: bool, time: float, start_adjust: bool) -> void:
 		last_press_start = get_data().time if start_adjust else time
 		hold_paint_from = target_visual_connector.c_start_time if start_adjust else time
 		update_visual_polygon(time)
-		
 
-func release_hold(is_left: bool, time: float) -> void:
+
+func apply_previous_clicks(key_index: int = -1) -> void:
+	if key_index >= 0:
+		holding_keys |= previously_clicked
+	else:
+		is_holding_left = is_holding_left or (previously_clicked & 1) != 0
+		is_holding_right = is_holding_right or (previously_clicked & 2) != 0
+	previously_clicked = 0
+
+func release_hold(is_left: bool, time: float, key_index: int = -1) -> void:
 	var before = is_holding_anyway()
-	if is_left:
+	if key_index >= 0:
+		holding_keys &= ~(1 << key_index)
+	elif is_left:
 		is_holding_left = false
 	else:
 		is_holding_right = false
@@ -48,11 +63,13 @@ func finalize_hold_time(end_time: float) -> void:
 		total_pressed_time += end_time - last_press_start
 		
 
-func get_is_holding(is_left: bool) -> bool:
+func get_is_holding(is_left: bool, key_index: int = -1) -> bool:
+	if key_index >= 0:
+		return (holding_keys & (1 << key_index)) != 0
 	return is_holding_left if is_left else is_holding_right
 
 func is_holding_anyway() -> bool:
-	return is_holding_left or is_holding_right
+	return is_holding_left or is_holding_right or holding_keys != 0
 
 func update_visual_polygon(time: float):
 	while (target_visual_connector != null and target_visual_connector.c_end_time < time):
