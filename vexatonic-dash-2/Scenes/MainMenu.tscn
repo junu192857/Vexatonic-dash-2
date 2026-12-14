@@ -33,7 +33,7 @@ shader_parameter/glow_strength = 0.22
 
 [node name="MainMenu" type="Node2D" unique_id=1665967289 node_paths=PackedStringArray("storyManager")]
 script = ExtResource("1_8saeu")
-settingRectScene = ExtResource("2_65hh5")
+settingPanelScene = ExtResource("2_65hh5")
 storyManager = NodePath("CanvasLayer/StoryControl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2013899153]

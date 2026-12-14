@@ -24,6 +24,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("2_0q7b8")
+unselected_category_texture = ExtResource("3_f5yes")
+selected_category_texture = ExtResource("4_ussgb")
+item_font = ExtResource("5_i5crg")
+content_root_path = NodePath("SettingRect")
 
 [node name="SettingRect" type="TextureRect" parent="." unique_id=1770777012]
 material = SubResource("ShaderMaterial_v8rx4")
@@ -35,10 +40,6 @@ anchor_bottom = 0.809
 offset_top = -0.480011
 offset_bottom = 0.27996826
 texture = ExtResource("1_3vasi")
-script = ExtResource("2_0q7b8")
-unselected_category_texture = ExtResource("3_f5yes")
-selected_category_texture = ExtResource("4_ussgb")
-item_font = ExtResource("5_i5crg")
 
 [node name="CategoryLabels" type="Control" parent="SettingRect" unique_id=534727636]
 layout_mode = 1

@@ -1,4 +1,4 @@
-extends TextureRect
+extends Control
 
 signal close_setting
 
@@ -55,17 +55,29 @@ var setting_index: int = 0
 @export var unselected_category_texture: Texture2D
 @export var selected_category_texture: Texture2D
 @export var item_font: FontFile
+# SettingPanel은 자식 SettingRect를, 기존 SettingRect 씬은 자신을 콘텐츠 루트로 사용한다.
+@export var content_root_path: NodePath = ^"."
 
-@onready var information: Label = $CategoryLabels/Information
+@onready var content_root: Control = get_node(content_root_path)
+@onready var information: Label = content_root.get_node("CategoryLabels/Information")
 
 @onready var category_scrolls: Array = [
-	$CategoryLabels/Gameplay, $CategoryLabels/Sound, $CategoryLabels/IngameDisplay, $CategoryLabels/Etc
+	content_root.get_node("CategoryLabels/Gameplay"),
+	content_root.get_node("CategoryLabels/Sound"),
+	content_root.get_node("CategoryLabels/IngameDisplay"),
+	content_root.get_node("CategoryLabels/Etc"),
 ]
 @onready var category_vboxes: Array = [
-	$CategoryLabels/Gameplay/VBox, $CategoryLabels/Sound/VBox, $CategoryLabels/IngameDisplay/VBox, $CategoryLabels/Etc/VBox
+	content_root.get_node("CategoryLabels/Gameplay/VBox"),
+	content_root.get_node("CategoryLabels/Sound/VBox"),
+	content_root.get_node("CategoryLabels/IngameDisplay/VBox"),
+	content_root.get_node("CategoryLabels/Etc/VBox"),
 ]
 @onready var category_buttons: Array = [
-	$GameplayButton, $SoundButton, $IngameDisplayButton, $EtcButton
+	content_root.get_node("GameplayButton"),
+	content_root.get_node("SoundButton"),
+	content_root.get_node("IngameDisplayButton"),
+	content_root.get_node("EtcButton"),
 ]
 
 var item_specs: Dictionary = {}
@@ -93,33 +105,33 @@ func _initialize():
 #============================== Input =====================================
 
 func _on_pressed_up():
-	if visible:
+	if is_visible_in_tree():
 		var count = CATEGORY_ITEMS[category_index].size()
 		if count > 0:
 			setting_index = (setting_index - 1 + count) % count
 			_refresh_setting_selection()
 
 func _on_pressed_down():
-	if visible:
+	if is_visible_in_tree():
 		var count = CATEGORY_ITEMS[category_index].size()
 		if count > 0:
 			setting_index = (setting_index + 1) % count
 			_refresh_setting_selection()
 
 func _on_pressed_left():
-	if visible:
+	if is_visible_in_tree():
 		_apply_value_change(false)
 
 func _on_pressed_right():
-	if visible:
+	if is_visible_in_tree():
 		_apply_value_change(true)
 
 func _on_pressed_category_left():
-	if visible:
+	if is_visible_in_tree():
 		_change_category(-1)
 
 func _on_pressed_category_right():
-	if visible:
+	if is_visible_in_tree():
 		_change_category(1)
 
 func _change_category(delta: int):
