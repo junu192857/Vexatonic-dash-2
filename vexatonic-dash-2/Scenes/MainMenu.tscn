@@ -18,6 +18,18 @@
 [ext_resource type="Texture2D" uid="uid://bltpfo14bmuhu" path="res://Textures/TextureCandidant/ProfileButton.png" id="15_2x1g0"]
 [ext_resource type="FontFile" uid="uid://bghoflqe8m3f" path="res://Fonts/Paperlogy-1.001/Paperlogy-3Light.ttf" id="16_riqfo"]
 
+[ext_resource type="Shader" uid="uid://dykns3p3s181w" path="res://Shaders/AlphaNeonBorder.gdshader" id="17_profile_neon"]
+[ext_resource type="PackedScene" uid="uid://kp7juxi45778" path="res://Prefabs/UI/StartReadyGlow.tscn" id="18_profile_glow"]
+[ext_resource type="Script" uid="uid://bd06dog6f80he" path="res://Scripts/MainMenu/ProfileButton.gd" id="19_profile_button"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_profile_neon"]
+shader = ExtResource("17_profile_neon")
+shader_parameter/neon_color = Color(1, 0.86, 0.16, 1)
+shader_parameter/frame_width_px = 2.0
+shader_parameter/neon_width_px = 3.0
+shader_parameter/glow_radius_px = 7.0
+shader_parameter/glow_strength = 0.22
+
 [node name="MainMenu" type="Node2D" unique_id=1665967289 node_paths=PackedStringArray("storyManager")]
 script = ExtResource("1_8saeu")
 settingRectScene = ExtResource("2_ghw46")
@@ -293,11 +305,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ProfileButton" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons" unique_id=916916651]
+material = SubResource("ShaderMaterial_profile_neon")
 layout_mode = 1
 anchors_preset = -1
-anchor_left = -0.013
+anchor_left = 0.02
 anchor_top = 0.305
-anchor_right = 0.21300001
+anchor_right = 0.246
 anchor_bottom = 0.68100005
 offset_left = -0.03999901
 offset_top = -0.3999939
@@ -305,6 +318,16 @@ offset_right = 0.039978027
 offset_bottom = 0.5199585
 texture = ExtResource("15_2x1g0")
 expand_mode = 1
+script = ExtResource("19_profile_button")
+
+[node name="ReadyGlow" parent="CanvasLayer/Control/MainMenuButtons/ProfileButton" instance=ExtResource("18_profile_glow")]
+visible = false
+modulate = Color(1, 0.86, 0.16, 1)
+layout_mode = 1
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
 
 [node name="Label" type="Label" parent="CanvasLayer/Control/MainMenuButtons/ProfileButton" unique_id=747678654]
 layout_mode = 1
