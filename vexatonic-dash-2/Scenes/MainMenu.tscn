@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://80v8425q4jhq" path="res://Scripts/MainMenu/MainMenuManager.gd" id="1_8saeu"]
 [ext_resource type="PackedScene" uid="uid://3wdau5twf7or" path="res://Prefabs/SettingRect.tscn" id="2_ghw46"]
-[ext_resource type="Texture2D" uid="uid://budl6ub3l3w1m" path="res://Textures/MainBackground.jpg" id="3_8um5k"]
+[ext_resource type="Texture2D" uid="uid://vh5c1f28vmj4" path="res://Textures/TextureCandidant/MainMenuBackground.png" id="3_7467j"]
 [ext_resource type="Script" uid="uid://bjuvgw7yeol53" path="res://Scripts/MainMenu/MainMenuButton.gd" id="3_df05h"]
+[ext_resource type="Texture2D" uid="uid://b01ylxq5yoy1w" path="res://Textures/TextureCandidant/GameTitle.png" id="4_7467j"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="4_xim88"]
 [ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Gradients/Connector.tres" id="6_koqhg"]
 [ext_resource type="Material" uid="uid://hgoyhoaodka5" path="res://Textures/ConnectorUIStainMaterial.tres" id="6_stain"]
@@ -42,40 +43,22 @@ offset_right = 1.0
 offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_8um5k")
+texture = ExtResource("3_7467j")
 
-[node name="NameLabel2" type="Label" parent="CanvasLayer/Control" unique_id=983177614]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=1851744040]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.42900002
-anchor_top = 0.25500003
-anchor_right = 0.68200004
-anchor_bottom = 0.425
-offset_left = -0.6800537
-offset_top = -0.4000244
-offset_right = -0.44006348
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 120
-text = "Dash 2"
-horizontal_alignment = 1
-
-[node name="NameLabel1" type="Label" parent="CanvasLayer/Control" unique_id=23012843]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.33
-anchor_top = 0.119
-anchor_right = 0.68
-anchor_bottom = 0.273
-offset_left = 0.39996338
-offset_top = -0.5200043
-offset_right = -0.5999756
-offset_bottom = 0.16000366
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 120
-text = "Vexatonic"
-horizontal_alignment = 1
+anchor_left = 0.263
+anchor_top = 0.096
+anchor_right = 0.75000006
+anchor_bottom = 0.36900002
+offset_left = 0.67993164
+offset_top = 0.3199997
+offset_right = -0.2401123
+offset_bottom = 0.47998047
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("4_7467j")
+expand_mode = 1
 
 [node name="MainMenuButtons" type="Control" parent="CanvasLayer/Control" unique_id=1351467104]
 layout_mode = 1
