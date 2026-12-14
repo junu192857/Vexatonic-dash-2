@@ -1,4 +1,4 @@
-extends Control
+extends Panel
 
 signal close_setting
 
@@ -55,29 +55,26 @@ var setting_index: int = 0
 @export var unselected_category_texture: Texture2D
 @export var selected_category_texture: Texture2D
 @export var item_font: FontFile
-# SettingPanel은 자식 SettingRect를, 기존 SettingRect 씬은 자신을 콘텐츠 루트로 사용한다.
-@export var content_root_path: NodePath = ^"."
 
-@onready var content_root: Control = get_node(content_root_path)
-@onready var information: Label = content_root.get_node("CategoryLabels/Information")
+@onready var information: Label = $SettingRect/CategoryLabels/Information
 
 @onready var category_scrolls: Array = [
-	content_root.get_node("CategoryLabels/Gameplay"),
-	content_root.get_node("CategoryLabels/Sound"),
-	content_root.get_node("CategoryLabels/IngameDisplay"),
-	content_root.get_node("CategoryLabels/Etc"),
+	$SettingRect/CategoryLabels/Gameplay,
+	$SettingRect/CategoryLabels/Sound,
+	$SettingRect/CategoryLabels/IngameDisplay,
+	$SettingRect/CategoryLabels/Etc,
 ]
 @onready var category_vboxes: Array = [
-	content_root.get_node("CategoryLabels/Gameplay/VBox"),
-	content_root.get_node("CategoryLabels/Sound/VBox"),
-	content_root.get_node("CategoryLabels/IngameDisplay/VBox"),
-	content_root.get_node("CategoryLabels/Etc/VBox"),
+	$SettingRect/CategoryLabels/Gameplay/VBox,
+	$SettingRect/CategoryLabels/Sound/VBox,
+	$SettingRect/CategoryLabels/IngameDisplay/VBox,
+	$SettingRect/CategoryLabels/Etc/VBox,
 ]
 @onready var category_buttons: Array = [
-	content_root.get_node("GameplayButton"),
-	content_root.get_node("SoundButton"),
-	content_root.get_node("IngameDisplayButton"),
-	content_root.get_node("EtcButton"),
+	$SettingRect/GameplayButton,
+	$SettingRect/SoundButton,
+	$SettingRect/IngameDisplayButton,
+	$SettingRect/EtcButton,
 ]
 
 var item_specs: Dictionary = {}
