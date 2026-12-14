@@ -8,6 +8,13 @@
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="5_i5crg"]
 [ext_resource type="Texture2D" uid="uid://bg77qwagtnkvs" path="res://Textures/BlackSquare.jpg" id="6_slqlw"]
 
+[sub_resource type="Gradient" id="Gradient_0q7b8"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.89411765)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bx8n8"]
+gradient = SubResource("Gradient_0q7b8")
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v8rx4"]
 shader = ExtResource("1_0q7b8")
 shader_parameter/frame_color = Color(0.035, 0.052, 0.09, 1)
@@ -18,12 +25,13 @@ shader_parameter/neon_corner_radius_px = 14.0
 shader_parameter/glow_radius_px = 7.0
 shader_parameter/glow_strength = 0.24
 
-[node name="SettingPanel" type="Panel" unique_id=820408888]
+[node name="SettingPanel" type="TextureRect" unique_id=1601543021]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = SubResource("GradientTexture2D_bx8n8")
 script = ExtResource("2_0q7b8")
 unselected_category_texture = ExtResource("3_f5yes")
 selected_category_texture = ExtResource("4_ussgb")

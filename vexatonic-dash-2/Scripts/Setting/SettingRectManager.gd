@@ -1,4 +1,4 @@
-extends Panel
+extends TextureRect
 
 signal close_setting
 
