@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://bjpp8w58w3pri" path="res://Textures/RandomConversation_image.png" id="9_rrcx7"]
 [ext_resource type="Script" uid="uid://cy352h4c1btsb" path="res://Scripts/MainMenu/ConversationButton.gd" id="10_rrcx7"]
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="11_if7li"]
+[ext_resource type="Texture2D" uid="uid://bltpfo14bmuhu" path="res://Textures/TextureCandidant/ProfileButton.png" id="15_2x1g0"]
+[ext_resource type="FontFile" uid="uid://bghoflqe8m3f" path="res://Fonts/Paperlogy-1.001/Paperlogy-3Light.ttf" id="16_riqfo"]
 
 [node name="MainMenu" type="Node2D" unique_id=1665967289 node_paths=PackedStringArray("storyManager")]
 script = ExtResource("1_8saeu")
@@ -287,6 +289,37 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("9_cmrfp")
 theme_override_font_sizes/font_size = 19
 text = "사야네와 랜덤대화 [A]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProfileButton" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons" unique_id=916916651]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.013
+anchor_top = 0.305
+anchor_right = 0.21300001
+anchor_bottom = 0.68100005
+offset_left = -0.03999901
+offset_top = -0.3999939
+offset_right = 0.039978027
+offset_bottom = 0.5199585
+texture = ExtResource("15_2x1g0")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MainMenuButtons/ProfileButton" unique_id=747678654]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13800001
+anchor_top = 0.735
+anchor_right = 0.85300004
+anchor_bottom = 0.961
+offset_left = 0.10799408
+offset_top = -0.14501953
+offset_right = -0.20202637
+offset_bottom = -0.12701416
+theme_override_fonts/font = ExtResource("16_riqfo")
+theme_override_font_sizes/font_size = 67
+text = "PROFILE"
 horizontal_alignment = 1
 vertical_alignment = 1
 
