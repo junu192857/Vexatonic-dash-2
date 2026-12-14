@@ -40,9 +40,9 @@ func setup():
 		Setting.SCORE_DISPLAY.Increasing:
 			score_text.text = "0000000"
 		Setting.SCORE_DISPLAY.Decreasing:
-			score_text.text = "1000000"
+			score_text.text = "%07d" % ingameDataManager.get_max_score()
 
-	var track_skip_active = Setting.track_skip != Setting.TRACK_SKIP.Off
+	var track_skip_active = ingameDataManager.get_effective_track_skip() != Setting.TRACK_SKIP.Off
 	forcedStopPanel.visible = track_skip_active
 	if track_skip_active:
 		forcedStopInfo.text = _forced_stop_text()
@@ -50,14 +50,14 @@ func setup():
 	var score_based = track_skip_active and ingameDataManager.margin_applicable
 	forcedStopScorePanel.visible = score_based
 	if score_based:
-		forcedStopScoreInfo.text = "앞으로 %d" % (1000000 - ingameDataManager.track_skip_border)
+		forcedStopScoreInfo.text = "앞으로 %d" % (ingameDataManager.get_max_score() - ingameDataManager.track_skip_border)
 
 	forced_stop_section.visible = track_skip_active
 	score_panel.reset_size.call_deferred()
 	refresh_UI()
 
 func _forced_stop_text() -> String:
-	match Setting.track_skip:
+	match ingameDataManager.get_effective_track_skip():
 		Setting.TRACK_SKIP.FVPP: return "FVPP 실패 시 강제종료"
 		Setting.TRACK_SKIP.FV: return "FV 실패 시 강제종료"
 		Setting.TRACK_SKIP.FC: return "FC 실패 시 강제종료"

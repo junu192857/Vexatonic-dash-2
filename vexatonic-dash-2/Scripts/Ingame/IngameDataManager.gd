@@ -3,6 +3,7 @@ class_name IngameDataManager
 
 const MAX_NOTE_SCORE = 990000.0
 const MAX_LONG_BONUS = 10000.0
+const NEWBIE_SCORE_MULTIPLIER = 0.9
 const PLAY_DATA_PATH = "user://play_data.cfg"
 
 enum ComboLamp { GameOver = 0, None = 1, FullCombo = 2, FullVexatonic = 3 }
@@ -11,6 +12,7 @@ enum RankBorder { D = 0, C = 500000, B = 750000, A = 850000, AA = 900000, AAA = 
 
 
 
+var newbie_active: bool = false
 var score: float = 0
 var score_per_note: float = 0
 var combo: int
@@ -73,9 +75,12 @@ func catch_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: No
 	
 	if (is_long_end):
 		pressed_long_length += note.get_parent().total_pressed_time
+	# 초보자 모드의 감소 점수에서는 종료된 롱노트만 계산에 반영한다.
+	# 시작/끝 중복 차감 또는 점프 지속시간 때문에 감소 점수가 틀어지지 않도록 한다.
+	if not newbie_active or is_long_end:
 		total_long_length_current += note.get_data().end_time - note.get_data().time
 	
-	var current_score = score + calculate_longNote_score(pressed_long_length)
+	var current_score = (score + calculate_longNote_score(pressed_long_length)) * _score_multiplier()
 	var possible_score = get_possible_max(score, pressed_long_length)
 	var margin = roundi(possible_score) - track_skip_border if margin_applicable else 0
 	var status = GameStatus.new(judgement, current_score, possible_score, combo, note, fastslow, _combo_lamp == ComboLamp.None, margin_applicable, margin)
@@ -93,8 +98,13 @@ func catch_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: No
 
 # 트랙 스킵 관련 값들을 미리 계산. RhythmManager가 아니라 여기서 자체적으로 chart_path를 구해야
 # _ready() 시점(= IngameUIManager._ready()보다 먼저)에 best_score_border까지 확정할 수 있음
+func get_effective_track_skip() -> Setting.TRACK_SKIP:
+	return Setting.TRACK_SKIP.Off if newbie_active else Setting.track_skip
+
+
 func _setup_track_skip(path: String) -> void:
-	if Setting.track_skip == Setting.TRACK_SKIP.BestScore:
+	best_score_border = 0
+	if get_effective_track_skip() == Setting.TRACK_SKIP.BestScore:
 		var cfg = ConfigFile.new()
 		if cfg.load(PLAY_DATA_PATH) == OK:
 			var s = "%s|%d" % [path, Setting.selected_difficulty]
@@ -103,10 +113,10 @@ func _setup_track_skip(path: String) -> void:
 	margin_applicable = _is_score_based_track_skip()
 
 func _is_score_based_track_skip() -> bool:
-	return Setting.track_skip in [Setting.TRACK_SKIP.SSS, Setting.TRACK_SKIP.SS, Setting.TRACK_SKIP.S, Setting.TRACK_SKIP.BestScore]
+	return get_effective_track_skip() in [Setting.TRACK_SKIP.SSS, Setting.TRACK_SKIP.SS, Setting.TRACK_SKIP.S, Setting.TRACK_SKIP.BestScore]
 
 func _track_skip_border() -> int:
-	match Setting.track_skip:
+	match get_effective_track_skip():
 		Setting.TRACK_SKIP.SSS: return RankBorder.SSS
 		Setting.TRACK_SKIP.SS: return RankBorder.SS
 		Setting.TRACK_SKIP.S: return RankBorder.S
@@ -115,7 +125,7 @@ func _track_skip_border() -> int:
 
 # 현재 상태로 트랙 스킵 조건에 해당하는지 체크. FVPP/FV/FC는 콤보 램프 기준, 나머지는 possible_score 기준
 func _check_track_skip(possible_score: float) -> bool:
-	match Setting.track_skip:
+	match get_effective_track_skip():
 		Setting.TRACK_SKIP.Off:
 			return false
 		Setting.TRACK_SKIP.FVPP:
@@ -132,7 +142,8 @@ func _check_track_skip(possible_score: float) -> bool:
 			return roundi(possible_score) < _track_skip_border()
 	return false
 
-func set_total_notes(noteDatas: Array[NoteData]):
+func set_total_notes(noteDatas: Array[NoteData], p_newbie_active: bool = false):
+	newbie_active = p_newbie_active
 	var single_count = noteDatas.filter(func(n): return n.type != 1).size()
 	var long_notes = noteDatas.filter(func(n): return n.type == 1)
 	var long_count = long_notes.size()
@@ -143,9 +154,21 @@ func set_total_notes(noteDatas: Array[NoteData]):
 	total_note_calls = single_count + 2 * long_count
 	score_per_note = (MAX_NOTE_SCORE + MAX_LONG_BONUS) / total_note_calls if long_count == 0 else MAX_NOTE_SCORE / total_note_calls
 	
+func _score_multiplier() -> float:
+	return NEWBIE_SCORE_MULTIPLIER if newbie_active else 1.0
+
+
+func get_max_score() -> int:
+	return roundi((MAX_NOTE_SCORE + MAX_LONG_BONUS) * _score_multiplier())
+
+
 func get_possible_max(note_score: float, pressed: float):
-	return note_score + score_per_note * (total_note_calls - pressed_note_count) + \
-		   calculate_longNote_score(total_long_length - total_long_length_current + pressed)
+	return (note_score + score_per_note * (total_note_calls - pressed_note_count) + \
+		   calculate_longNote_score(total_long_length - total_long_length_current + pressed)) * _score_multiplier()
+
+
+func get_final_score() -> int:
+	return roundi((score + calculate_longNote_score(pressed_long_length)) * _score_multiplier())
 
 func calculate_longNote_score(pressed: float):
 	if (total_long_length == 0): return 0
@@ -170,7 +193,7 @@ func _get_rank(final_score_int: int) -> Rank:
 func on_song_end(chart_path: String) -> void:
 	if record_disabled:
 		return
-	var final_score = roundi(score + calculate_longNote_score(pressed_long_length))
+	var final_score = get_final_score()
 	var paint = roundi(calculate_longNote_score(pressed_long_length)) == 10000
 	var paint_ratio = pressed_long_length / total_long_length if total_long_length > 0 else 1.0
 	var rank = _get_rank(final_score)
@@ -180,6 +203,12 @@ func on_song_end(chart_path: String) -> void:
 	var s = "%s|%d" % [chart_path, Setting.selected_difficulty]
 
 	var old_score = cfg.get_value(s, "best_score", 0)
+	if newbie_active:
+		# 보정된 기록은 점수만 갱신하고 기존 램프/판정/랭크/Paint 기록은 보존한다.
+		if final_score > old_score:
+			cfg.set_value(s, "best_score", final_score)
+			cfg.save(PLAY_DATA_PATH)
+		return
 	var old_judge = cfg.get_value(s, "best_judge", 0)
 	var old_lamp  = cfg.get_value(s, "combo_lamp", ComboLamp.None)
 	var old_paint = cfg.get_value(s, "paint_lamp", false)
@@ -202,7 +231,7 @@ func on_song_end(chart_path: String) -> void:
 	cfg.save(PLAY_DATA_PATH)
 
 func get_result_data() -> Dictionary:
-	var final_score = roundi(score + calculate_longNote_score(pressed_long_length))
+	var final_score = get_final_score()
 	var paint_ratio = pressed_long_length / total_long_length if total_long_length > 0 else 1.0
 	return {
 		"score": final_score,

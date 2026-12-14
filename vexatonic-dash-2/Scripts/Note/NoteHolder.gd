@@ -2,15 +2,17 @@ class_name NoteHolder
 
 var notes: Array[Note]
 var color: int
+var accepts_any_color: bool = false
 var current_index: int
 var earliest_unprocessed_index: int
 var current_note: Note
 
-func _init(p_color: int):
+func _init(p_color: int, p_accepts_any_color: bool = false):
 	notes = []
 	current_index = 0
 	earliest_unprocessed_index = 0
 	color = p_color
+	accepts_any_color = p_accepts_any_color
 
 func sort_notes():
 	notes.sort_custom(func(a: Note, b: Note):
@@ -94,7 +96,9 @@ func process_input(time: float, is_left: bool):
 	if notes.size() - 1 < current_index:
 		return
 	
-	var judgement = current_note.process_input(color, time)
+	# 초보자 모드에서도 점프 노트는 전용 큐에 남는다.
+	var input_color = current_note.get_data().color if accepts_any_color else color
+	var judgement = current_note.process_input(input_color, time)
 	
 	if judgement != Note.Judgement.PASS:
 		if current_note.get_data().type == 1:
@@ -121,6 +125,8 @@ func process_release(time: float, is_left: bool):
 		var note = notes[i]
 		if note.get_data().type != 1 or note.end_judged:
 			continue
+		if accepts_any_color and not note.is_hit and note.previously_clicked == (1 if is_left else 2):
+			note.previously_clicked = 0
 		if note.get_is_holding(is_left):
 			if time >= note.get_data().end_time - Note.WILD_MS and time <= note.get_data().end_time + Note.WILD_MS:
 				note.end_judged = true
@@ -136,7 +142,12 @@ func process_release(time: float, is_left: bool):
 # (홀드 중이었다면 그 시점까지 Paint를 finalize한 뒤 Miss 처리)
 func force_pause(time: float) -> void:
 	for note in notes:
-		if note.get_data().type == 1 and note.is_hit and not note.end_judged:
+		if note.get_data().type != 1:
+			continue
+		if accepts_any_color and not note.is_hit:
+			# 정지 중에는 입력 해제가 전달되지 않으므로 미처리 롱노트의 이전 클릭을 초기화한다.
+			(note as LongNote).previously_clicked = 0
+		if note.is_hit and not note.end_judged:
 			_force_pause_miss(note, time)
 	_advance_earliest_unprocessed(time)
 
