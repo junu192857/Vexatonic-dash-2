@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dhh0rmb85vmni"]
 
 [ext_resource type="Script" uid="uid://80v8425q4jhq" path="res://Scripts/MainMenu/MainMenuManager.gd" id="1_8saeu"]
-[ext_resource type="PackedScene" uid="uid://3wdau5twf7or" path="res://Prefabs/SettingRect.tscn" id="2_ghw46"]
+[ext_resource type="PackedScene" uid="uid://cendavv5fwcpu" path="res://Prefabs/SettingPanel.tscn" id="2_65hh5"]
 [ext_resource type="Texture2D" uid="uid://vh5c1f28vmj4" path="res://Textures/TextureCandidant/MainMenuBackground.png" id="3_7467j"]
 [ext_resource type="Script" uid="uid://bjuvgw7yeol53" path="res://Scripts/MainMenu/MainMenuButton.gd" id="3_df05h"]
 [ext_resource type="Texture2D" uid="uid://b01ylxq5yoy1w" path="res://Textures/TextureCandidant/GameTitle.png" id="4_7467j"]
@@ -33,7 +33,7 @@ shader_parameter/glow_strength = 0.22
 
 [node name="MainMenu" type="Node2D" unique_id=1665967289 node_paths=PackedStringArray("storyManager")]
 script = ExtResource("1_8saeu")
-settingRectScene = ExtResource("2_ghw46")
+settingRectScene = ExtResource("2_65hh5")
 storyManager = NodePath("CanvasLayer/StoryControl")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2013899153]
