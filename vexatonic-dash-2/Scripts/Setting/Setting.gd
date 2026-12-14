@@ -38,6 +38,7 @@ enum GAMEMODE {Normal_Character, Normal_Line, Suregi}
 enum TRACK_SKIP {Off, FVPP, FV, FC, SSS, SS, S, BestScore}
 enum JUDGEMENT_SFX {SparklicBelow, WildBelow, Miss, Off}
 enum JUDGEMENT_DISPLAY {FastSlowOnly, JudgeOnly, All, Off}
+enum SUREGI_CONNECTOR_DISPLAY {Off, White, Previous, Next, Blend}
 
 static var score_display = SCORE_DISPLAY.Decreasing
 static var gamemode = GAMEMODE.Suregi
@@ -69,6 +70,7 @@ static var combo_display: bool = true
 static var cover1: int = 0
 static var cover2: int = 0
 static var same_time_note_line: bool = false
+static var suregi_connector_display: SUREGI_CONNECTOR_DISPLAY = SUREGI_CONNECTOR_DISPLAY.Previous
 static var note_width: int = 1
 
 # ==================== 싱글톤 목적 변수 =====================
@@ -105,6 +107,7 @@ static func save() -> void:
 	cfg.set_value(SECTION, "cover1", cover1)
 	cfg.set_value(SECTION, "cover2", cover2)
 	cfg.set_value(SECTION, "same_time_note_line", same_time_note_line)
+	cfg.set_value(SECTION, "suregi_connector_display", suregi_connector_display)
 	cfg.set_value(SECTION, "always_show_tutorial_prompt", always_show_tutorial_prompt)
 	cfg.set_value(SECTION, "note_width", note_width)
 	cfg.save(SETTINGS_PATH)
@@ -134,6 +137,8 @@ static func load() -> void:
 	cover1 = cfg.get_value(SECTION, "cover1", 0)
 	cover2 = cfg.get_value(SECTION, "cover2", 0)
 	same_time_note_line = cfg.get_value(SECTION, "same_time_note_line", false)
+	var connector_display = cfg.get_value(SECTION, "suregi_connector_display", SUREGI_CONNECTOR_DISPLAY.Previous)
+	suregi_connector_display = connector_display if connector_display in SUREGI_CONNECTOR_DISPLAY.values() else SUREGI_CONNECTOR_DISPLAY.Previous
 	always_show_tutorial_prompt = cfg.get_value(SECTION, "always_show_tutorial_prompt", false)
 	note_width = cfg.get_value(SECTION, "note_width", 1)
 
