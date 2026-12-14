@@ -2,8 +2,9 @@
 
 [ext_resource type="Script" uid="uid://80v8425q4jhq" path="res://Scripts/MainMenu/MainMenuManager.gd" id="1_8saeu"]
 [ext_resource type="PackedScene" uid="uid://3wdau5twf7or" path="res://Prefabs/SettingRect.tscn" id="2_ghw46"]
-[ext_resource type="Texture2D" uid="uid://budl6ub3l3w1m" path="res://Textures/MainBackground.jpg" id="3_8um5k"]
+[ext_resource type="Texture2D" uid="uid://vh5c1f28vmj4" path="res://Textures/TextureCandidant/MainMenuBackground.png" id="3_7467j"]
 [ext_resource type="Script" uid="uid://bjuvgw7yeol53" path="res://Scripts/MainMenu/MainMenuButton.gd" id="3_df05h"]
+[ext_resource type="Texture2D" uid="uid://b01ylxq5yoy1w" path="res://Textures/TextureCandidant/GameTitle.png" id="4_7467j"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="4_xim88"]
 [ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Gradients/Connector.tres" id="6_koqhg"]
 [ext_resource type="Material" uid="uid://hgoyhoaodka5" path="res://Textures/ConnectorUIStainMaterial.tres" id="6_stain"]
@@ -14,6 +15,21 @@
 [ext_resource type="Texture2D" uid="uid://bjpp8w58w3pri" path="res://Textures/RandomConversation_image.png" id="9_rrcx7"]
 [ext_resource type="Script" uid="uid://cy352h4c1btsb" path="res://Scripts/MainMenu/ConversationButton.gd" id="10_rrcx7"]
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="11_if7li"]
+[ext_resource type="Texture2D" uid="uid://bltpfo14bmuhu" path="res://Textures/TextureCandidant/ProfileButton.png" id="15_2x1g0"]
+[ext_resource type="FontFile" uid="uid://bghoflqe8m3f" path="res://Fonts/Paperlogy-1.001/Paperlogy-3Light.ttf" id="16_riqfo"]
+[ext_resource type="Shader" uid="uid://dykns3p3s181w" path="res://Shaders/AlphaNeonBorder.gdshader" id="17_profile_neon"]
+[ext_resource type="PackedScene" uid="uid://kp7juxi45778" path="res://Prefabs/UI/StartReadyGlow.tscn" id="18_profile_glow"]
+[ext_resource type="Script" uid="uid://bd06dog6f80he" path="res://Scripts/MainMenu/ProfileButton.gd" id="19_profile_button"]
+[ext_resource type="Texture2D" uid="uid://pospungfudvw" path="res://Textures/TextureCandidant/StaticticsButton.png..png" id="20_m7n2d"]
+[ext_resource type="Script" uid="uid://dnx27ep8dgqmm" path="res://Scripts/MainMenu/StatisticsButton.gd" id="21_65hh5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_profile_neon"]
+shader = ExtResource("17_profile_neon")
+shader_parameter/neon_color = Color(1, 0.86, 0.16, 1)
+shader_parameter/frame_width_px = 8.0
+shader_parameter/neon_width_px = 5.0
+shader_parameter/glow_radius_px = 7.0
+shader_parameter/glow_strength = 0.22
 
 [node name="MainMenu" type="Node2D" unique_id=1665967289 node_paths=PackedStringArray("storyManager")]
 script = ExtResource("1_8saeu")
@@ -42,40 +58,22 @@ offset_right = 1.0
 offset_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_8um5k")
+texture = ExtResource("3_7467j")
 
-[node name="NameLabel2" type="Label" parent="CanvasLayer/Control" unique_id=983177614]
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=1851744040]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.42900002
-anchor_top = 0.25500003
-anchor_right = 0.68200004
-anchor_bottom = 0.425
-offset_left = -0.6800537
-offset_top = -0.4000244
-offset_right = -0.44006348
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 120
-text = "Dash 2"
-horizontal_alignment = 1
-
-[node name="NameLabel1" type="Label" parent="CanvasLayer/Control" unique_id=23012843]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.33
-anchor_top = 0.119
-anchor_right = 0.68
-anchor_bottom = 0.273
-offset_left = 0.39996338
-offset_top = -0.5200043
-offset_right = -0.5999756
-offset_bottom = 0.16000366
-grow_horizontal = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 120
-text = "Vexatonic"
-horizontal_alignment = 1
+anchor_left = 0.263
+anchor_top = 0.096
+anchor_right = 0.75000006
+anchor_bottom = 0.36900002
+offset_left = 0.67993164
+offset_top = 0.3199997
+offset_right = -0.2401123
+offset_bottom = 0.47998047
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("4_7467j")
+expand_mode = 1
 
 [node name="MainMenuButtons" type="Control" parent="CanvasLayer/Control" unique_id=1351467104]
 layout_mode = 1
@@ -304,6 +302,92 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("9_cmrfp")
 theme_override_font_sizes/font_size = 19
 text = "사야네와 랜덤대화 [A]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProfileButton" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons" unique_id=916916651]
+material = SubResource("ShaderMaterial_profile_neon")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.012
+anchor_top = 0.36400002
+anchor_right = 0.209
+anchor_bottom = 0.73600006
+offset_left = -0.59999466
+offset_top = -0.120025635
+offset_right = 0.7200012
+offset_bottom = 0.11993408
+pivot_offset_ratio = Vector2(0, 0.5)
+texture = ExtResource("15_2x1g0")
+expand_mode = 1
+script = ExtResource("19_profile_button")
+
+[node name="ReadyGlow" parent="CanvasLayer/Control/MainMenuButtons/ProfileButton" unique_id=2104460064 instance=ExtResource("18_profile_glow")]
+visible = false
+modulate = Color(1, 0.86, 0.16, 1)
+layout_mode = 1
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MainMenuButtons/ProfileButton" unique_id=747678654]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13800001
+anchor_top = 0.735
+anchor_right = 0.85300004
+anchor_bottom = 0.961
+offset_left = 0.10799408
+offset_top = -0.14501953
+offset_right = -0.20202637
+offset_bottom = -0.12701416
+theme_override_fonts/font = ExtResource("16_riqfo")
+theme_override_font_sizes/font_size = 67
+text = "PROFILE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatisticsButton" type="TextureRect" parent="CanvasLayer/Control/MainMenuButtons" unique_id=429418119]
+material = SubResource("ShaderMaterial_profile_neon")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.78700006
+anchor_top = 0.36400002
+anchor_right = 1.0090001
+anchor_bottom = 0.73600006
+offset_left = -0.040161133
+offset_top = -0.120025635
+offset_right = -0.6401367
+offset_bottom = 0.11993408
+pivot_offset_ratio = Vector2(1, 0.5)
+texture = ExtResource("20_m7n2d")
+expand_mode = 1
+script = ExtResource("21_65hh5")
+
+[node name="ReadyGlow" parent="CanvasLayer/Control/MainMenuButtons/StatisticsButton" unique_id=298380826 instance=ExtResource("18_profile_glow")]
+visible = false
+modulate = Color(1, 0.86, 0.16, 1)
+layout_mode = 1
+offset_left = -80.0
+offset_top = -80.0
+offset_right = 80.0
+offset_bottom = 80.0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MainMenuButtons/StatisticsButton" unique_id=15770611]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.13800001
+anchor_top = 0.78900003
+anchor_right = 0.89500004
+anchor_bottom = 0.961
+offset_left = 0.10799408
+offset_top = -0.17797852
+offset_right = 0.05215454
+offset_bottom = -0.12701416
+theme_override_fonts/font = ExtResource("16_riqfo")
+theme_override_font_sizes/font_size = 49
+text = "STATISTICS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
