@@ -66,6 +66,8 @@ func _advance_earliest_unprocessed(time: float = 0):
 func _force_start_miss(note: Note):
 	if note.is_hit:
 		return
+	if note is LongNote:
+		note.previously_clicked = 0
 	note.is_hit = true
 	note.spread_judgement(Note.Judgement.MISS, note, false)
 
@@ -75,6 +77,7 @@ func _judge_long_end(note: Note):
 		return
 	note.end_judged = true
 	if not note.is_hit:
+		(note as LongNote).previously_clicked = 0
 		note.is_hit = true
 		note.spread_judgement(Note.Judgement.MISS, note, false)
 	if note.is_holding_anyway():
@@ -84,14 +87,32 @@ func _judge_long_end(note: Note):
 	else:
 		note.spread_judgement(Note.Judgement.MISS, note.get_marker(), true)
 
+# 동타 보정: 일반 모드는 다음 1개, 초보자 모드는 다음 5개 노트까지 탐색한다.
+func _hold_lookahead() -> int:
+	return 5 if accepts_any_color else 1
+
+
+func _hold_key_mask(is_left: bool, key_index: int) -> int:
+	return 1 << (key_index if key_index >= 0 else (0 if is_left else 1))
+
+
+func _remember_previous_clicks(time: float, key_mask: int) -> void:
+	for i in range(current_index, mini(notes.size(), current_index + _hold_lookahead())):
+		var note = notes[i]
+		if time < note.get_data().time - Note.WILD_MS:
+			break # 시각순이므로 이후 노트도 판정 범위 밖이다.
+		if note is LongNote and not note.is_hit and not note.end_judged and time <= note.get_data().time + Note.WILD_MS:
+			note.previously_clicked |= key_mask
+
+
 # 키 누름: [eu, ci) 범위 롱노트 재홀드 + current_note 시작점 판정
-func process_input(time: float, is_left: bool):
+func process_input(time: float, is_left: bool, key_index: int = -1):
 	for i in range(earliest_unprocessed_index, current_index):
 		if i >= notes.size():
 			break
 		var note = notes[i]
 		if note.get_data().type == 1 and not note.end_judged and time <= note.get_data().end_time:
-			note.start_hold(is_left, time, false)
+			note.start_hold(is_left, time, false, key_index)
 
 	if notes.size() - 1 < current_index:
 		return
@@ -102,40 +123,36 @@ func process_input(time: float, is_left: bool):
 	
 	if judgement != Note.Judgement.PASS:
 		if current_note.get_data().type == 1:
-			current_note.start_hold(is_left, time, true)
-			match (current_note as LongNote).previously_clicked:
-				1:
-					current_note.is_holding_left = true
-				2:
-					current_note.is_holding_right = true
+			current_note.start_hold(is_left, time, true, key_index)
+			(current_note as LongNote).apply_previous_clicks(key_index)
 		if move_to_next_note():
-			if current_note.get_data().type == 1 and current_note.get_data().time - Note.WILD_MS < time and \
-			time < current_note.get_data().time + Note.WILD_MS:
-				(current_note as LongNote).previously_clicked = 1 if is_left else 2
+			_remember_previous_clicks(time, _hold_key_mask(is_left, key_index))
 		_advance_earliest_unprocessed()
 	elif current_note.get_data().type == 1:
 		# 시작점 윈도우 밖이지만 노트 지속 구간 내: 홀드 추적 시작
 		if time >= current_note.get_data().time and time <= current_note.get_data().end_time:
-			current_note.start_hold(is_left, time, false)
+			current_note.start_hold(is_left, time, false, key_index)
 
-# 키 뗌: [eu, ci] 범위 롱노트 is_holding 해제 + 끝점 윈도우 내 릴리즈 시 최고 판정
-func process_release(time: float, is_left: bool):
-	var upper = min(current_index, notes.size() - 1)
+# 키 뗌: 진행 중인 롱노트 및 동타 보정 대기 중인 롱노트의 해당 키만 해제한다.
+func process_release(time: float, is_left: bool, key_index: int = -1):
+	var upper = mini(current_index + _hold_lookahead() - 1, notes.size() - 1)
+	var key_mask := _hold_key_mask(is_left, key_index)
 	for i in range(earliest_unprocessed_index, upper + 1):
 		var note = notes[i]
 		if note.get_data().type != 1 or note.end_judged:
 			continue
-		if accepts_any_color and not note.is_hit and note.previously_clicked == (1 if is_left else 2):
-			note.previously_clicked = 0
-		if note.get_is_holding(is_left):
+		if time >= note.get_data().time - Note.WILD_MS:
+			# 시작 전이라도 판정 범위 안에서 뗀 키는 동타 보정 대상에서 제외한다.
+			note.previously_clicked &= ~key_mask
+		if note.get_is_holding(is_left, key_index):
 			if time >= note.get_data().end_time - Note.WILD_MS and time <= note.get_data().end_time + Note.WILD_MS:
 				note.end_judged = true
-				note.release_hold(is_left, time)
+				note.release_hold(is_left, time, key_index)
 				note.finalize_hold_time(note.get_data().end_time)
 				note.spread_judgement(Note.Judgement.VEXATONIC, note.get_marker(), true)
 				note.update_last_hold_visual()
 			else:
-				note.release_hold(is_left, time)
+				note.release_hold(is_left, time, key_index)
 	_advance_earliest_unprocessed()
 
 # 일시정지 시 호출: 시점만 처리되고 종점은 미처리인 롱노트를 전부 강제 Miss 처리
@@ -144,7 +161,7 @@ func force_pause(time: float) -> void:
 	for note in notes:
 		if note.get_data().type != 1:
 			continue
-		if accepts_any_color and not note.is_hit:
+		if not note.is_hit:
 			# 정지 중에는 입력 해제가 전달되지 않으므로 미처리 롱노트의 이전 클릭을 초기화한다.
 			(note as LongNote).previously_clicked = 0
 		if note.is_hit and not note.end_judged:

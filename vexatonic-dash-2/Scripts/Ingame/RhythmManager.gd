@@ -33,7 +33,7 @@ var lane_index: int
 
 var noteHolders: Array[NoteHolder]
 var newbie_active: bool = false
-# 3색 x 좌우의 실제 키 상태. 같은 쪽의 다른 키가 눌려 있으면 논리 홀드를 유지한다.
+# 3색 x 좌우의 실제 키 상태(중복 입력 방지용). 홀드 참여 상태는 롱노트별로 관리한다.
 var _newbie_held_keys: Array[bool] = [false, false, false, false, false, false]
 
 const COUNTDOWN_TIME = 3000
@@ -476,7 +476,7 @@ func _on_pressed(p_color:int, is_left: bool):
 			return
 		_newbie_held_keys[key_index] = true
 		# 색에 상관없이 시각순으로 정렬된 일반 노트 큐를 사용한다.
-		noteHolders[0].process_input(get_chart_time_ms(), is_left)
+		noteHolders[0].process_input(get_chart_time_ms(), is_left, key_index)
 	else:
 		noteHolders[p_color].process_input(get_chart_time_ms(), is_left)
 
@@ -485,15 +485,11 @@ func _on_released(p_color:int, is_left: bool):
 	if game_finished:
 		return
 	if newbie_active and p_color < 3:
-		var side := 0 if is_left else 1
-		var key_index := p_color * 2 + side
+		var key_index := p_color * 2 + (0 if is_left else 1)
 		if not _newbie_held_keys[key_index]:
 			return
 		_newbie_held_keys[key_index] = false
-		for color_index in range(3):
-			if _newbie_held_keys[color_index * 2 + side]:
-				return
-		noteHolders[0].process_release(get_chart_time_ms(), is_left)
+		noteHolders[0].process_release(get_chart_time_ms(), is_left, key_index)
 	else:
 		noteHolders[p_color].process_release(get_chart_time_ms(), is_left)
 

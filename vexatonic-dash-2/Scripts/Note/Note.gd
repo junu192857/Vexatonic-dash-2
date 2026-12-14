@@ -105,8 +105,8 @@ func set_line_scale():
 func set_width():
 	body.scale.y = Setting.note_width_scale()
 
-func start_hold(_is_left: bool, _time: float, _start_adjust: bool) -> void: pass
-func release_hold(_is_left: bool, _time: float) -> void: pass
-func get_is_holding(_is_left: bool) -> bool: return false
+func start_hold(_is_left: bool, _time: float, _start_adjust: bool, _key_index: int = -1) -> void: pass
+func release_hold(_is_left: bool, _time: float, _key_index: int = -1) -> void: pass
+func get_is_holding(_is_left: bool, _key_index: int = -1) -> bool: return false
 func is_holding_anyway() -> bool: return false
 func finalize_hold_time(_end_time: float) -> void: pass
