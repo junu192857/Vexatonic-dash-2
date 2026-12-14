@@ -6,14 +6,14 @@ enum SettingItem {
 	Speed, SoundOffset, JudgeOffset, Gamemode, MirrorMode, TrackSkip,
 	MasterVolume, TapSound, GuideSound, GuideSoundOffset, JudgementSFX,
 	ScoreDisplay, VexatonicDisplay, SparklicDisplay, WildDisplay, ComboDisplay, Cover1, Cover2, SameTimeNoteLine, NoteWidth,
-	AlwaysShowTutorialPrompt,
+	AlwaysShowTutorialPrompt, SuregiConnectorDisplay,
 }
 enum Category { Gameplay, Sound, IngameDisplay, Etc }
 
 const CATEGORY_ITEMS = [
 	[SettingItem.Speed, SettingItem.SoundOffset, SettingItem.JudgeOffset, SettingItem.Gamemode, SettingItem.MirrorMode, SettingItem.TrackSkip],
 	[SettingItem.MasterVolume, SettingItem.TapSound, SettingItem.GuideSound, SettingItem.GuideSoundOffset, SettingItem.JudgementSFX],
-	[SettingItem.ScoreDisplay, SettingItem.VexatonicDisplay, SettingItem.SparklicDisplay, SettingItem.WildDisplay, SettingItem.ComboDisplay, SettingItem.Cover1, SettingItem.Cover2, SettingItem.SameTimeNoteLine, SettingItem.NoteWidth],
+	[SettingItem.ScoreDisplay, SettingItem.VexatonicDisplay, SettingItem.SparklicDisplay, SettingItem.WildDisplay, SettingItem.ComboDisplay, SettingItem.Cover1, SettingItem.Cover2, SettingItem.SameTimeNoteLine, SettingItem.SuregiConnectorDisplay, SettingItem.NoteWidth],
 	[SettingItem.AlwaysShowTutorialPrompt],
 ]
 
@@ -40,6 +40,14 @@ const TRACK_SKIP_INFO = [
 ]
 const JUDGEMENT_SFX_LABELS = ["Sparklic 이하", "Wild 이하", "Miss", "Off"]
 const JUDGEMENT_DISPLAY_LABELS = ["전체", "판정만", "Fast/Slow만", "Off"]
+const SUREGI_CONNECTOR_LABELS = ["없음", "하얀색", "앞 노트", "뒷 노트", "앞+뒤 노트"]
+const SUREGI_CONNECTOR_INFO = [
+	"노트 연결선을 표시하지 않습니다.",
+	"노트 연결선을 하얀색으로 표시합니다.",
+	"노트 연결선의 색깔이 앞 노트의 색을 따라갑니다. 앞 노트가 없는 경우 하얀색으로 표시합니다.",
+	"노트 연결선의 색깔이 뒷 노트의 색을 따라갑니다. 뒷 노트가 없는 경우 하얀색으로 표시합니다.",
+	"노트 연결선의 색깔이 앞 노트의 색에서 뒷 노트의 색으로 점차 변화합니다.",
+]
 
 var category_index: int = Category.Gameplay
 var setting_index: int = 0
@@ -262,7 +270,7 @@ func _build_item_specs():
 			"set": func(v): Setting.combo_display = v,
 		},
 		SettingItem.Cover1: {
-			"name": "가리개1",
+			"name": "가리개",
 			"info": "TypeC가 아닌 모드에서, 화면의 오른쪽에 가리개를 배치합니다.",
 			"type": "range", "min": 0.0, "max": 10.0, "step": 1.0,
 			"get": func(): return float(Setting.cover1),
@@ -270,7 +278,7 @@ func _build_item_specs():
 			"format": func(v): return str(int(v)),
 		},
 		SettingItem.Cover2: {
-			"name": "가리개2",
+			"name": "가리개 (TypeC)",
 			"info": "TypeC 모드에서, 화면의 위쪽에 가리개를 배치합니다.",
 			"type": "range", "min": 0.0, "max": 10.0, "step": 1.0,
 			"get": func(): return float(Setting.cover2),
@@ -283,6 +291,15 @@ func _build_item_specs():
 			"type": "enum", "values": [false, true], "labels": ON_OFF_LABELS,
 			"get": func(): return Setting.same_time_note_line,
 			"set": func(v): Setting.same_time_note_line = v,
+		},
+		SettingItem.SuregiConnectorDisplay: {
+			"name": "노트 연결선 (TypeC)",
+			"info": func(): return SUREGI_CONNECTOR_INFO[Setting.suregi_connector_display],
+			"type": "enum",
+			"values": [Setting.SUREGI_CONNECTOR_DISPLAY.Off, Setting.SUREGI_CONNECTOR_DISPLAY.White, Setting.SUREGI_CONNECTOR_DISPLAY.Previous, Setting.SUREGI_CONNECTOR_DISPLAY.Next, Setting.SUREGI_CONNECTOR_DISPLAY.Blend],
+			"labels": SUREGI_CONNECTOR_LABELS,
+			"get": func(): return Setting.suregi_connector_display,
+			"set": func(v): Setting.suregi_connector_display = v,
 		},
 		SettingItem.NoteWidth: {
 			"name": "노트 폭",
@@ -313,7 +330,7 @@ func _build_row(parent: VBoxContainer, item):
 
 	var name_label = Label.new()
 	name_label.text = item_specs[item]["name"]
-	name_label.add_theme_color_override("font_color", Color(0, 0, 0, 1))
+	name_label.add_theme_color_override("font_color", Color(1, 1, 1, 1))
 	name_label.add_theme_font_size_override("font_size", 40)
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

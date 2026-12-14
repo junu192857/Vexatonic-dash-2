@@ -2,6 +2,12 @@ extends Connector
 class_name SuregiConnector
 
 var line:Line2D
+# data.color는 직전 노트, next_color는 직후 노트의 색상 번호이다. -1은 노트 없음.
+var next_color: int = -1
+
+const BLEND_START = 0.45
+const BLEND_END = 0.55
+static var _blend_gradients: Dictionary = {}
 
 func set_connector_data(p_color:int, start_time, end_time, p_lane: Lane, first: bool) -> float:
 	line = $Line2D
@@ -27,10 +33,68 @@ func set_connector_data(p_color:int, start_time, end_time, p_lane: Lane, first: 
 	return end_time
 
 func set_color():
-	if (data.color == -1):
-		line.modulate = Color(1,1,1)
-	else:
-		line.modulate = Setting.UNPROCESSED_COLORS[data.color]
+	line.gradient = null
+	line.modulate = Color.WHITE
+	visible = Setting.suregi_connector_display != Setting.SUREGI_CONNECTOR_DISPLAY.Off
+
+	match Setting.suregi_connector_display:
+		Setting.SUREGI_CONNECTOR_DISPLAY.Previous:
+			line.modulate = _note_color(data.color)
+		Setting.SUREGI_CONNECTOR_DISPLAY.Next:
+			line.modulate = _note_color(next_color)
+		Setting.SUREGI_CONNECTOR_DISPLAY.Blend:
+			if data.color == -1:
+				line.modulate = _note_color(next_color)
+			elif next_color == -1 or data.color == next_color:
+				line.modulate = _note_color(data.color)
+			else:
+				# 전체 연결선의 실제 길이를 기준으로 45~55% 구간에서만 전환.
+				_insert_blend_points()
+				line.gradient = _get_blend_gradient(data.color, next_color)
+
+
+static func _note_color(color_index: int) -> Color:
+	return Color.WHITE if color_index == -1 else Setting.UNPROCESSED_COLORS[color_index]
+
+
+static func _get_blend_gradient(previous: int, next: int) -> Gradient:
+	# 같은 색상 조합은 하나의 Gradient 리소스를 공유한다.
+	var key := Vector2i(previous, next)
+	if not _blend_gradients.has(key):
+		var gradient := Gradient.new()
+		var from_color := _note_color(previous)
+		var to_color := _note_color(next)
+		gradient.offsets = PackedFloat32Array([0.0, BLEND_START, BLEND_END, 1.0])
+		gradient.colors = PackedColorArray([from_color, from_color, to_color, to_color])
+		_blend_gradients[key] = gradient
+	return _blend_gradients[key]
+
+
+func _insert_blend_points() -> void:
+	# 직선처럼 중간 점이 없는 경우에도 그라데이션 경계를 정확하게 그리도록
+	# 45%, 55% 지점에 기존 선 위의 점을 추가한다.
+	var original := line.points
+	if original.size() < 2:
+		return
+	var total_length := 0.0
+	for i in range(1, original.size()):
+		total_length += original[i - 1].distance_to(original[i])
+	if is_zero_approx(total_length):
+		return
+
+	var split_distances := [total_length * BLEND_START, total_length * BLEND_END]
+	var points := PackedVector2Array([original[0]])
+	var travelled := 0.0
+	for i in range(1, original.size()):
+		var segment_length := original[i - 1].distance_to(original[i])
+		var segment_end := travelled + segment_length
+		for distance in split_distances:
+			if distance > travelled and distance < segment_end and not is_equal_approx(distance, travelled) and not is_equal_approx(distance, segment_end):
+				points.append(original[i - 1].lerp(original[i], (distance - travelled) / segment_length))
+		points.append(original[i])
+		travelled = segment_end
+	line.points = points
+
 
 func _ready():
 	pass

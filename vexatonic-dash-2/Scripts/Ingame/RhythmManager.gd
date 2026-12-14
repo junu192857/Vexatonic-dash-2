@@ -274,7 +274,7 @@ func render_chart():
 			var prev_conn_start = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(previous_time) + Setting.NOTE_WIDTH / 2.0)
 			var prev_conn_end = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(noteData.time) - Setting.NOTE_WIDTH / 2.0)
 			if (Setting.gamemode == Setting.GAMEMODE.Suregi):
-				var connector = place_suregi_connector(previous_note.data.color, prev_conn_start, prev_conn_end, \
+				var connector = place_suregi_connector(previous_note.get_data().color, noteData.color, prev_conn_start, prev_conn_end, \
 							previous_lane, true, previous_note, Vector2(Setting.NOTE_WIDTH / 2.0, 0))
 			else:
 				var connector = place_connector(-1, prev_conn_start, prev_conn_end, \
@@ -378,11 +378,11 @@ func place_connector(p_color:int, start_time: float, end_time: float, lane: int,
 		connector.z_index = 1
 	return connector
 
-func place_suregi_connector(p_color: int, start_time: float, end_time: float, lane: int, first: bool, parent:Node2D, p_pos:Vector2):
-	var connector
-	if (end_time - start_time <= 0):
+func place_suregi_connector(p_color: int, next_color: int, start_time: float, end_time: float, lane: int, first: bool, parent:Node2D, p_pos:Vector2):
+	if Setting.suregi_connector_display == Setting.SUREGI_CONNECTOR_DISPLAY.Off or end_time - start_time <= 0:
 		return
-	connector = SUREGI_CONNECTOR_SCENE.instantiate() as Node2D
+	var connector := SUREGI_CONNECTOR_SCENE.instantiate() as SuregiConnector
+	connector.next_color = next_color
 	connector.set_connector_data(p_color, start_time, end_time, Lane.find_lane(levelData.lanes, lane), first)
 	parent.add_child(connector)
 	connector.position = p_pos
@@ -393,7 +393,8 @@ func place_initial_connector(lane: Lane):
 	var start_time = -2 * COUNTDOWN_TIME if lane.is_init else lane.keyframes[0].kf.x
 	var end_time = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(lane.notes[0].get_data().time) - Setting.NOTE_WIDTH / 2.0) if !lane.notes.is_empty() else lane.keyframes[-1].kf.x
 	if (Setting.gamemode == Setting.GAMEMODE.Suregi):
-		place_suregi_connector(-1, start_time, end_time, lane.lane_index, false, self, Vector2(PositionCalculator.get_posx_from_time(start_time),Setting.mirror_y(lane.keyframes[0].kf.y)))
+		var first_color: int = lane.notes[0].get_data().color if not lane.notes.is_empty() else -1
+		place_suregi_connector(-1, first_color, start_time, end_time, lane.lane_index, false, self, Vector2(PositionCalculator.get_posx_from_time(start_time),Setting.mirror_y(lane.keyframes[0].kf.y)))
 	else:
 		place_connector(-1, start_time, end_time, lane.lane_index, false, self, Vector2(PositionCalculator.get_posx_from_time(start_time),Setting.mirror_y(lane.keyframes[0].kf.y)))
 	
@@ -405,15 +406,15 @@ func place_final_connector(lane: Lane):
 		var connector_time = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(last_note_time) + Setting.NOTE_WIDTH / 2.0)
 		if lane.keyframes[-1].kf.x > connector_time:
 			if (Setting.gamemode == Setting.GAMEMODE.Suregi):
-				var final_connector = place_suregi_connector(-1, connector_time, lane.keyframes[-1].kf.x, lane.lane_index, true,\
+				var final_connector = place_suregi_connector(lane.notes[-1].get_data().color, -1, connector_time, lane.keyframes[-1].kf.x, lane.lane_index, true,\
 								  self,  Vector2(PositionCalculator.get_posx_from_time(connector_time), Setting.mirror_y(lane.get_height(last_note_time))))
 			else:
 				var final_connector = place_connector(-1, connector_time, lane.keyframes[-1].kf.x, lane.lane_index, true,\
 								  self,  Vector2(PositionCalculator.get_posx_from_time(connector_time), Setting.mirror_y(lane.get_height(last_note_time))))
 	else:
 		if (Setting.gamemode == Setting.GAMEMODE.Suregi):
-			var final_connector = place_suregi_connector(-1, lane.keyframes[0].kf.x, lane.keyframes[-1].kf.x, lane.lane_index, false,\
-							  self, Vector2(PositionCalculator.get_posx_from_time(lane.keyframes[0].kf.x), Setting.mirror_y(lane.keyframes[0].kf.y)))
+			# 노트가 없는 레인은 place_initial_connector에서 이미 연결선을 생성했다.
+			return
 		else:
 			var final_connector = place_connector(-1, lane.keyframes[0].kf.x, lane.keyframes[-1].kf.x, lane.lane_index, false,\
 							  self, Vector2(PositionCalculator.get_posx_from_time(lane.keyframes[0].kf.x), Setting.mirror_y(lane.keyframes[0].kf.y)))
