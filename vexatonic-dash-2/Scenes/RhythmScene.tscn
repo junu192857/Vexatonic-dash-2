@@ -25,6 +25,7 @@
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="18_twb25"]
 [ext_resource type="Shader" uid="uid://bwfapl2u8ioun" path="res://Shaders/NeonPanelBorder.gdshader" id="21_402nt"]
 [ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/Gradients/UIBackground.tres" id="22_h6uva"]
+[ext_resource type="Script" uid="uid://2jhbixss1p4d" path="res://Scripts/Ingame/IngameSoundManager.gd" id="23_sound"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -93,6 +94,18 @@ CONNECTOR_SCENE = ExtResource("4_wjq5j")
 SUREGI_CONNECTOR_SCENE = ExtResource("6_ublex")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="RhythmManager" unique_id=787445567]
+
+[node name="IngameSoundManager" type="Node" parent="RhythmManager" unique_id=2030528632]
+script = ExtResource("23_sound")
+
+[node name="TapSound" type="AudioStreamPlayer" parent="RhythmManager/IngameSoundManager" unique_id=1016725346]
+max_polyphony = 16
+
+[node name="GuideSound" type="AudioStreamPlayer" parent="RhythmManager/IngameSoundManager" unique_id=782352104]
+max_polyphony = 8
+
+[node name="JudgementSound" type="AudioStreamPlayer" parent="RhythmManager/IngameSoundManager" unique_id=1856730317]
+max_polyphony = 16
 
 [node name="CameraManager" type="Node2D" parent="RhythmManager" unique_id=1014908795]
 script = ExtResource("6_4pq8y")

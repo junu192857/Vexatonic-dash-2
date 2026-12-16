@@ -56,7 +56,14 @@ static var newbie_mode: bool = false
 
 # ==================== 사운드 설정 =====================
 
-static var master_volume: float = 100.0
+static var master_volume: float = 100.0:
+	set(value):
+		master_volume = clampf(value, 0.0, 100.0)
+		# 0번 Master 버스에만 배율을 적용해 각 플레이어의 개별 볼륨을 유지한다.
+		AudioServer.set_bus_mute(0, master_volume == 0.0)
+		if master_volume > 0.0:
+			AudioServer.set_bus_volume_db(0, linear_to_db(master_volume / 100.0))
+
 static var tap_sound: bool = true
 static var guide_sound: bool = true
 static var guide_sound_offset: float = 0.0
@@ -117,6 +124,7 @@ static func save() -> void:
 static func load() -> void:
 	var cfg = ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) != OK:
+		master_volume = 100.0
 		return
 	speed         = cfg.get_value(SECTION, "speed",         1.0)
 	score_display = cfg.get_value(SECTION, "score_display", SCORE_DISPLAY.Increasing)

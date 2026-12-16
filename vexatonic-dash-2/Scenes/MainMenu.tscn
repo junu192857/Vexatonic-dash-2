@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://bd06dog6f80he" path="res://Scripts/MainMenu/ProfileButton.gd" id="19_profile_button"]
 [ext_resource type="Texture2D" uid="uid://pospungfudvw" path="res://Textures/TextureCandidant/StaticticsButton.png..png" id="20_m7n2d"]
 [ext_resource type="Script" uid="uid://dnx27ep8dgqmm" path="res://Scripts/MainMenu/StatisticsButton.gd" id="21_65hh5"]
+[ext_resource type="AudioStream" uid="uid://cvu1ws1b6qvxt" path="res://Songs/VD2_Windows_of_Light_Marimba.ogg" id="22_bgm"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_profile_neon"]
 shader = ExtResource("17_profile_neon")
@@ -35,6 +36,10 @@ shader_parameter/glow_strength = 0.22
 script = ExtResource("1_8saeu")
 settingPanelScene = ExtResource("2_65hh5")
 storyManager = NodePath("CanvasLayer/StoryControl")
+
+[node name="MainBGM" type="AudioStreamPlayer" parent="." unique_id=1640918592]
+stream = ExtResource("22_bgm")
+autoplay = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2013899153]
 

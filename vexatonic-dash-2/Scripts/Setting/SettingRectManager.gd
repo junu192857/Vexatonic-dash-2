@@ -227,7 +227,7 @@ func _build_item_specs():
 		},
 		SettingItem.GuideSoundOffset: {
 			"name": "가이드음 오프셋",
-			"info": "가이드음의 싱크를 설정합니다.",
+			"info": "가이드음의 타이밍을 ms 단위로 설정합니다.\n(+)는 노트보다 빨리, (-)는 늦게 재생합니다.",
 			"type": "range", "min": -1000.0, "max": 1000.0, "step": 1.0,
 			"get": func(): return Setting.guide_sound_offset,
 			"set": func(v): Setting.guide_sound_offset = v,
@@ -235,7 +235,7 @@ func _build_item_specs():
 		},
 		SettingItem.JudgementSFX: {
 			"name": "판정 효과음",
-			"info": "특정 판정 이하가 나왔을 때 발생하는 효과음을 설정합니다.",
+			"info": "선택한 판정 이하에서는 탭음 대신 판정 효과음을 재생합니다.",
 			"type": "enum",
 			"values": [Setting.JUDGEMENT_SFX.SparklicBelow, Setting.JUDGEMENT_SFX.WildBelow, Setting.JUDGEMENT_SFX.Miss, Setting.JUDGEMENT_SFX.Off],
 			"labels": JUDGEMENT_SFX_LABELS,
