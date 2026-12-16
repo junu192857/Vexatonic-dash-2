@@ -4,6 +4,7 @@ var levelData: LevelData
 
 @export var CHARACTER_SCENE: PackedScene
 @onready var musicPlayer: AudioStreamPlayer = $AudioStreamPlayer
+@onready var sound_manager: IngameSoundManager = $IngameSoundManager
 @onready var cameraManager = $CameraManager
 @onready var camera = $CameraManager/Camera2D
 @onready var line = $CharacterHolder/Line
@@ -108,7 +109,8 @@ func _ready() -> void:
 	# 채보 찍기
 	render_chart()
 	sort_note_holders()
-	
+	sound_manager.setup(levelData.noteDatas)
+
 	if Setting.judge_offset != 0.0:
 		for noteData in levelData.noteDatas:
 			noteData.time -= Setting.judge_offset
@@ -205,13 +207,25 @@ func place_character(lane: Lane):
 	character_holder.add_child(character)
 
 	
+func _update_guides(chart_time_ms: float) -> void:
+	# time은 실제 출력 기준이다. 다음 믹스가 들릴 시점에 맞춰 재생을 요청한다.
+	var delay_ms := (AudioServer.get_time_to_next_mix() + audio_output_latency_sec) * 1000.0
+	sound_manager.update_guides(chart_time_ms + delay_ms)
+
+
 func _physics_process(_delta: float) -> void:
+	# 마지막 노트를 일찍 쳤거나 가이드가 늦어도 곡이 재생되는 동안 처리한다.
+	if game_finished and musicPlayer.playing and sound_manager.has_pending_guides():
+		_update_guides(get_chart_time_ms())
 	if (not game_finished):
 		_update_game_time()
 		if is_resuming_animation and time >= paused_time:
 			musicPlayer.volume_db = pre_pause_volume_db
 			is_resuming_animation = false
-		
+
+		if not is_resuming_animation and sound_manager.has_pending_guides():
+			_update_guides(time)
+
 		if (lane_index < levelData.lanes.size() and levelData.lanes[lane_index].get_start_time() < time):
 			place_character(levelData.lanes[lane_index])
 			lane_index += 1
@@ -444,6 +458,7 @@ func assign_note(note: Note):
 	if newbie_active:
 		holder_index = 3 if note.get_data().type == 2 else 0
 	noteHolders[holder_index].notes.append(note)
+	note.judgement_spread.connect(sound_manager.catch_judgement)
 	note.judgement_spread.connect($IngameDataManager.catch_judgement)
 	note.judgement_spread.connect($IngameEffectManager.catch_judgement)
 	if (note.get_data().type == 2):

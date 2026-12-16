@@ -36,6 +36,7 @@ static var speed = 2.0
 enum SCORE_DISPLAY {Increasing, Decreasing}
 enum GAMEMODE {Normal_Character, Normal_Line, Suregi}
 enum TRACK_SKIP {Off, FVPP, FV, FC, SSS, SS, S, BestScore}
+enum NOTE_SOUND {Tap, Guide, Off}
 enum JUDGEMENT_SFX {SparklicBelow, WildBelow, Miss, Off}
 enum JUDGEMENT_DISPLAY {FastSlowOnly, JudgeOnly, All, Off}
 enum SUREGI_CONNECTOR_DISPLAY {Off, White, Previous, Next, Blend}
@@ -56,9 +57,15 @@ static var newbie_mode: bool = false
 
 # ==================== 사운드 설정 =====================
 
-static var master_volume: float = 100.0
-static var tap_sound: bool = true
-static var guide_sound: bool = true
+static var master_volume: float = 100.0:
+	set(value):
+		master_volume = clampf(value, 0.0, 100.0)
+		# 0번 Master 버스에만 배율을 적용해 각 플레이어의 개별 볼륨을 유지한다.
+		AudioServer.set_bus_mute(0, master_volume == 0.0)
+		if master_volume > 0.0:
+			AudioServer.set_bus_volume_db(0, linear_to_db(master_volume / 100.0))
+
+static var note_sound: NOTE_SOUND = NOTE_SOUND.Tap
 static var guide_sound_offset: float = 0.0
 static var judgement_sound_effect: JUDGEMENT_SFX = JUDGEMENT_SFX.Off
 
@@ -98,8 +105,7 @@ static func save() -> void:
 	cfg.set_value(SECTION, "track_skip", track_skip)
 	cfg.set_value(SECTION, "newbie_mode", newbie_mode)
 	cfg.set_value(SECTION, "master_volume", master_volume)
-	cfg.set_value(SECTION, "tap_sound", tap_sound)
-	cfg.set_value(SECTION, "guide_sound", guide_sound)
+	cfg.set_value(SECTION, "note_sound", note_sound)
 	cfg.set_value(SECTION, "guide_sound_offset", guide_sound_offset)
 	cfg.set_value(SECTION, "judgement_sound_effect", judgement_sound_effect)
 	cfg.set_value(SECTION, "vexatonic_display", vexatonic_display)
@@ -114,9 +120,20 @@ static func save() -> void:
 	cfg.set_value(SECTION, "note_width", note_width)
 	cfg.save(SETTINGS_PATH)
 
+static func _load_note_sound(cfg: ConfigFile) -> NOTE_SOUND:
+	var mode = cfg.get_value(SECTION, "note_sound", -1)
+	if mode in NOTE_SOUND.values():
+		return mode
+	# 이전 설정에서 두 소리를 모두 켰다면 탭음을 우선한다.
+	if cfg.get_value(SECTION, "tap_sound", true):
+		return NOTE_SOUND.Tap
+	return NOTE_SOUND.Guide if cfg.get_value(SECTION, "guide_sound", true) else NOTE_SOUND.Off
+
+
 static func load() -> void:
 	var cfg = ConfigFile.new()
 	if cfg.load(SETTINGS_PATH) != OK:
+		master_volume = 100.0
 		return
 	speed         = cfg.get_value(SECTION, "speed",         1.0)
 	score_display = cfg.get_value(SECTION, "score_display", SCORE_DISPLAY.Increasing)
@@ -129,8 +146,7 @@ static func load() -> void:
 	track_skip = cfg.get_value(SECTION, "track_skip", TRACK_SKIP.BestScore)
 	newbie_mode = cfg.get_value(SECTION, "newbie_mode", false)
 	master_volume = cfg.get_value(SECTION, "master_volume", 100.0)
-	tap_sound = cfg.get_value(SECTION, "tap_sound", true)
-	guide_sound = cfg.get_value(SECTION, "guide_sound", true)
+	note_sound = _load_note_sound(cfg)
 	guide_sound_offset = cfg.get_value(SECTION, "guide_sound_offset", 0.0)
 	judgement_sound_effect = cfg.get_value(SECTION, "judgement_sound_effect", JUDGEMENT_SFX.Off)
 	vexatonic_display = cfg.get_value(SECTION, "vexatonic_display", JUDGEMENT_DISPLAY.All)
