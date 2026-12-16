@@ -28,6 +28,7 @@
 [ext_resource type="Script" uid="uid://2jhbixss1p4d" path="res://Scripts/Ingame/IngameSoundManager.gd" id="23_sound"]
 [ext_resource type="AudioStream" path="res://SFX/GuideTick.wav" id="24_guide"]
 [ext_resource type="AudioStream" path="res://SFX/Ongeki_Button_Click.wav" id="25_tap"]
+[ext_resource type="AudioStream" path="res://SFX/JudgementClang.wav" id="26_clang"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -106,6 +107,7 @@ guide_stream = ExtResource("24_guide")
 max_polyphony = 16
 
 [node name="JudgementSound" type="AudioStreamPlayer" parent="RhythmManager/IngameSoundManager" unique_id=1856730317]
+stream = ExtResource("26_clang")
 max_polyphony = 16
 
 [node name="CameraManager" type="Node2D" parent="RhythmManager" unique_id=1014908795]
