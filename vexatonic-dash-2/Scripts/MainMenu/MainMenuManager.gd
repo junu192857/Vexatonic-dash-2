@@ -1,12 +1,12 @@
 extends Node
 
 
-@export var settingRectScene: PackedScene
+@export var settingPanelScene: PackedScene
 @export var storyManager: Control
 
 var button_array: Array
 var index: int
-var settingRect
+var settingPanel
 
 enum MainMenuState {Main, SettingOpen}
 var state : MainMenuState
@@ -22,10 +22,10 @@ func _ready():
 	InputManager.pressed_enter.connect(_on_pressed_enter)
 	InputManager.pressed_esc.connect(_on_pressed_esc)
 	InputManager.pressed_a.connect(open_random_conversation)
-	settingRect = settingRectScene.instantiate()
-	$CanvasLayer/Control.add_child(settingRect)
-	settingRect.visible = false
-	settingRect.close_setting.connect(close_setting)
+	settingPanel = settingPanelScene.instantiate()
+	$CanvasLayer/Control.add_child(settingPanel)
+	settingPanel.visible = false
+	settingPanel.close_setting.connect(close_setting)
 	state = MainMenuState.Main
 	TransitionOverlay.open()
 
@@ -98,8 +98,8 @@ func _on_game_end():
 
 func _on_enter_setting():
 	Setting.load()
-	settingRect._initialize()
-	settingRect.visible = true
+	settingPanel._initialize()
+	settingPanel.visible = true
 	state = MainMenuState.SettingOpen
 
 func open_tutorial_warning():
@@ -111,7 +111,7 @@ func open_tutorial_warning():
 	storyManager.start_story("res://Scripts/MainMenu/GoTutorial.txt", true)
 
 func close_setting():
-	settingRect.visible = false
+	settingPanel.visible = false
 	Setting.save()
 	state = MainMenuState.Main
 

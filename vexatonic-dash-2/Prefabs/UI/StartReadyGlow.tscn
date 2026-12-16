@@ -29,7 +29,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 0.8, 1.6, 2.4, 3.2),
 "transitions": PackedFloat32Array(-2, -2, -2, -2, 1),
 "update": 0,
-"values": [0.3, 0.8, 0.3, 0.8, 0.3]
+"values": [0.3, 1.0, 0.3, 1.0, 0.3]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -69,10 +69,10 @@ material = SubResource("CanvasItemMaterial_add")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -6.0
-offset_top = -5.0
-offset_right = 8.0
-offset_bottom = 7.0
+offset_left = -24.0
+offset_top = -22.0
+offset_right = 23.0
+offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2

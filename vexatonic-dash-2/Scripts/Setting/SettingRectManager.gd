@@ -56,16 +56,25 @@ var setting_index: int = 0
 @export var selected_category_texture: Texture2D
 @export var item_font: FontFile
 
-@onready var information: Label = $CategoryLabels/Information
+@onready var information: Label = $SettingRect/CategoryLabels/Information
 
 @onready var category_scrolls: Array = [
-	$CategoryLabels/Gameplay, $CategoryLabels/Sound, $CategoryLabels/IngameDisplay, $CategoryLabels/Etc
+	$SettingRect/CategoryLabels/Gameplay,
+	$SettingRect/CategoryLabels/Sound,
+	$SettingRect/CategoryLabels/IngameDisplay,
+	$SettingRect/CategoryLabels/Etc,
 ]
 @onready var category_vboxes: Array = [
-	$CategoryLabels/Gameplay/VBox, $CategoryLabels/Sound/VBox, $CategoryLabels/IngameDisplay/VBox, $CategoryLabels/Etc/VBox
+	$SettingRect/CategoryLabels/Gameplay/VBox,
+	$SettingRect/CategoryLabels/Sound/VBox,
+	$SettingRect/CategoryLabels/IngameDisplay/VBox,
+	$SettingRect/CategoryLabels/Etc/VBox,
 ]
 @onready var category_buttons: Array = [
-	$GameplayButton, $SoundButton, $IngameDisplayButton, $EtcButton
+	$SettingRect/GameplayButton,
+	$SettingRect/SoundButton,
+	$SettingRect/IngameDisplayButton,
+	$SettingRect/EtcButton,
 ]
 
 var item_specs: Dictionary = {}
@@ -93,33 +102,33 @@ func _initialize():
 #============================== Input =====================================
 
 func _on_pressed_up():
-	if visible:
+	if is_visible_in_tree():
 		var count = CATEGORY_ITEMS[category_index].size()
 		if count > 0:
 			setting_index = (setting_index - 1 + count) % count
 			_refresh_setting_selection()
 
 func _on_pressed_down():
-	if visible:
+	if is_visible_in_tree():
 		var count = CATEGORY_ITEMS[category_index].size()
 		if count > 0:
 			setting_index = (setting_index + 1) % count
 			_refresh_setting_selection()
 
 func _on_pressed_left():
-	if visible:
+	if is_visible_in_tree():
 		_apply_value_change(false)
 
 func _on_pressed_right():
-	if visible:
+	if is_visible_in_tree():
 		_apply_value_change(true)
 
 func _on_pressed_category_left():
-	if visible:
+	if is_visible_in_tree():
 		_change_category(-1)
 
 func _on_pressed_category_right():
-	if visible:
+	if is_visible_in_tree():
 		_change_category(1)
 
 func _change_category(delta: int):

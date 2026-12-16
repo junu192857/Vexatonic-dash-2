@@ -14,8 +14,8 @@ extends Node2D
 @onready var _start_ready_animation: AnimationPlayer = _start_ready_glow.get_node("AnimationPlayer")
 
 
-@export var settingRectScene: PackedScene
-var settingRect
+@export var settingPanelScene: PackedScene
+var settingPanel
 
 @onready var musicPlayer: AudioStreamPlayer = $MusicPlayer
 @onready var newbie_story: Control = $CanvasLayer/StoryControl
@@ -67,10 +67,10 @@ func _ready() -> void:
 	newbie_story._on_select_left.connect(_on_newbie_warning_cancel)
 	newbie_story._on_select_right.connect(_on_newbie_warning_confirm)
 
-	settingRect = settingRectScene.instantiate()
-	$CanvasLayer/Control.add_child(settingRect)
-	settingRect.visible = false
-	settingRect.close_setting.connect(close_setting)
+	settingPanel = settingPanelScene.instantiate()
+	$CanvasLayer/Control.add_child(settingPanel)
+	settingPanel.visible = false
+	settingPanel.close_setting.connect(close_setting)
 	TransitionOverlay.open()
 
 	_ensure_user_charts()
@@ -359,13 +359,13 @@ func _on_enter_setting():
 	if setting_open:
 		return
 	Setting.load()
-	settingRect._initialize()
-	settingRect.visible = true
+	settingPanel._initialize()
+	settingPanel.visible = true
 	setting_open = true
 	_sync_start_ready_effects()
 
 func close_setting():
-	settingRect.visible = false
+	settingPanel.visible = false
 	Setting.save()
 	setting_open = false
 	_sync_start_ready_effects()
