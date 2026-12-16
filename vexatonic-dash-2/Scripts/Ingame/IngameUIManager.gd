@@ -3,6 +3,7 @@ extends Node
 @export var JUDGEMENT_TEXT: PackedScene
 @export var score_panel: PanelContainer
 @export var score_text: Label
+@export var v_score_text: VScoreDisplay
 @export var canvasLayer: CanvasLayer
 @export var lampTextHolder: Control
 @export var resultPanelHolder: Control
@@ -33,9 +34,8 @@ extends Node
 
 func setup():
 	set_cover()
-	
+	_refresh_v_score()
 
-	
 	match Setting.score_display:
 		Setting.SCORE_DISPLAY.Increasing:
 			score_text.text = "0000000"
@@ -81,6 +81,13 @@ func refresh_UI():
 		lampTextHolder.get_child(i).modulate.a = 1.0
 
 
+func _refresh_v_score() -> void:
+	if Setting.score_display == Setting.SCORE_DISPLAY.Decreasing:
+		v_score_text.set_score(ingameDataManager.get_possible_v_score())
+	else:
+		v_score_text.set_score(ingameDataManager.v_score)
+
+
 func _on_status_update(status: GameStatus) -> void:
 	# 스코어 표시
 	var rounded
@@ -90,6 +97,7 @@ func _on_status_update(status: GameStatus) -> void:
 		Setting.SCORE_DISPLAY.Decreasing:
 			rounded = roundi(status.possible_score)
 	score_text.text = "%07d" % rounded
+	_refresh_v_score()
 	
 	var note_position := get_judgement_text_pos(status.note)
 

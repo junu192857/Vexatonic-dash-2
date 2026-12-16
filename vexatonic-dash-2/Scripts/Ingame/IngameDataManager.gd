@@ -14,6 +14,7 @@ enum RankBorder { D = 0, C = 500000, B = 750000, A = 850000, AA = 900000, AAA = 
 
 var newbie_active: bool = false
 var score: float = 0
+var v_score: int = 0
 var score_per_note: float = 0
 var combo: int
 var total_long_length: float
@@ -63,6 +64,13 @@ func catch_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: No
 			push_error("Invalid judgement")
 			return
 	
+	# V-Score는 일반 점수 배율과 무관하며, 음수여도 다음 판정까지 그대로 누적한다.
+	if judgement == Note.Judgement.VEXATONIC:
+		if fastslow == Note.Fastslow.NOTHING:
+			v_score += 1
+	else:
+		v_score -= 2
+
 	# Count timing offsets before notifying the UI or ending the song.
 	if judgement != Note.Judgement.MISS:
 		match fastslow:
@@ -162,6 +170,11 @@ func get_max_score() -> int:
 	return roundi((MAX_NOTE_SCORE + MAX_LONG_BONUS) * _score_multiplier())
 
 
+func get_possible_v_score() -> int:
+	# 남은 판정을 모두 Critical로 처리했을 때의 최종 V-Score.
+	return v_score + (total_note_calls - pressed_note_count)
+
+
 func get_possible_max(note_score: float, pressed: float):
 	return (note_score + score_per_note * (total_note_calls - pressed_note_count) + \
 		   calculate_longNote_score(total_long_length - total_long_length_current + pressed)) * _score_multiplier()
@@ -209,6 +222,11 @@ func on_song_end(chart_path: String) -> void:
 			cfg.set_value(s, "best_score", final_score)
 			cfg.save(PLAY_DATA_PATH)
 		return
+
+	# 첫 기록은 음수도 저장하고, 이후엔 일반 점수와 별개로 최고 기록만 갱신한다.
+	if not cfg.has_section_key(s, "best_v_score") or v_score > cfg.get_value(s, "best_v_score"):
+		cfg.set_value(s, "best_v_score", v_score)
+
 	var old_judge = cfg.get_value(s, "best_judge", 0)
 	var old_lamp  = cfg.get_value(s, "combo_lamp", ComboLamp.None)
 	var old_paint = cfg.get_value(s, "paint_lamp", false)

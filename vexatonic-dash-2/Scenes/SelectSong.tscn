@@ -23,6 +23,7 @@
 [ext_resource type="Texture2D" uid="uid://c7gt7kis8oysc" path="res://Textures/Gradients/BrushedSteel.tres" id="19_steel"]
 [ext_resource type="Shader" uid="uid://cq4yurmu8jw7n" path="res://Shaders/TextureBorder.gdshader" id="20_setting_border"]
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="21_newbie_story"]
+[ext_resource type="Script" uid="uid://c78mb6rmoymak" path="res://Scripts/UI/VScoreDisplay.gd" id="90_v_score"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
@@ -970,7 +971,8 @@ text = "Full Vexatonic"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VScoreLabel" type="Label" parent="CanvasLayer/Control/SongDataHolder/Holder" unique_id=995420421]
+[node name="VScoreLabel" type="RichTextLabel" parent="CanvasLayer/Control/SongDataHolder/Holder" unique_id=995420421]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.45400003
@@ -981,11 +983,16 @@ offset_left = -0.5420532
 offset_top = -0.08000183
 offset_right = -0.585022
 offset_bottom = 0.033996582
-theme_override_colors/font_color = Color(1, 0.33333334, 0, 1)
-theme_override_fonts/font = ExtResource("8_puwos")
-theme_override_font_sizes/font_size = 27
-text = "V-SCORE    0000"
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("8_puwos")
+theme_override_font_sizes/normal_font_size = 27
+bbcode_enabled = true
+text = "V-SCORE   0000"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 vertical_alignment = 1
+script = ExtResource("90_v_score")
 
 [node name="SettingButton" type="TextureRect" parent="CanvasLayer/Control" unique_id=156459136]
 material = SubResource("ShaderMaterial_setting_button")

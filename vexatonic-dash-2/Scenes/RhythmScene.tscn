@@ -29,6 +29,7 @@
 [ext_resource type="AudioStream" uid="uid://cuf0p0bn3f0j0" path="res://SFX/GuideTick.wav" id="24_guide"]
 [ext_resource type="AudioStream" uid="uid://c35k4clo5uabu" path="res://SFX/Ongeki_Button_Click.wav" id="25_tap"]
 [ext_resource type="AudioStream" uid="uid://bjnpkqvodg2k" path="res://SFX/JudgementMatTick.wav" id="26_mat_tick"]
+[ext_resource type="Script" uid="uid://c78mb6rmoymak" path="res://Scripts/UI/VScoreDisplay.gd" id="90_v_score"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -119,11 +120,12 @@ ignore_rotation = false
 [node name="IngameDataManager" type="Node" parent="RhythmManager" unique_id=1191127505]
 script = ExtResource("7_wjq5j")
 
-[node name="IngameUIManager" type="Node" parent="RhythmManager" unique_id=971919523 node_paths=PackedStringArray("score_panel", "score_text", "canvasLayer", "lampTextHolder", "resultPanelHolder", "rightCover", "leftCover", "centerCover", "forced_stop_section", "forcedStopPanel", "forcedStopScorePanel", "ingameDataManager")]
+[node name="IngameUIManager" type="Node" parent="RhythmManager" unique_id=971919523 node_paths=PackedStringArray("score_panel", "score_text", "v_score_text", "canvasLayer", "lampTextHolder", "resultPanelHolder", "rightCover", "leftCover", "centerCover", "forced_stop_section", "forcedStopPanel", "forcedStopScorePanel", "ingameDataManager")]
 script = ExtResource("8_pee8w")
 JUDGEMENT_TEXT = ExtResource("9_qa11p")
 score_panel = NodePath("../../CanvasLayer/Control/ScorePanel")
 score_text = NodePath("../../CanvasLayer/Control/ScorePanel/Content/ScoreTextHolder/ScoreText")
+v_score_text = NodePath("../../CanvasLayer/Control/ScorePanel/Content/VScoreContainer/VScoreLabelHolder/VScoreText")
 canvasLayer = NodePath("../../CanvasLayer")
 lampTextHolder = NodePath("../../CanvasLayer/Control/LampTextHolder")
 resultPanelHolder = NodePath("../../CanvasLayer/Control/ResultPanelHolder")
@@ -283,23 +285,27 @@ text = "0000000"
 
 [node name="VScoreContainer" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel/Content" unique_id=316734178]
 layout_mode = 2
-offset_transform_enabled = true
 
 [node name="VScoreLabelHolder" type="Control" parent="CanvasLayer/Control/ScorePanel/Content/VScoreContainer" unique_id=296934707]
+custom_minimum_size = Vector2(0, 11)
 layout_mode = 2
-offset_transform_enabled = true
-offset_transform_position = Vector2(-30, -20)
 
-[node name="VScoreText" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/VScoreContainer/VScoreLabelHolder" unique_id=262771888]
+[node name="VScoreText" type="RichTextLabel" parent="CanvasLayer/Control/ScorePanel/Content/VScoreContainer/VScoreLabelHolder" unique_id=262771888]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_right = 1.0
-offset_bottom = 23.0
+offset_top = -12.0
+offset_right = -29.0
+offset_bottom = 11.0
 grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.38039216, 0, 1)
+mouse_filter = 2
+bbcode_enabled = true
 text = "V-SCORE   0000"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
 horizontal_alignment = 2
+script = ExtResource("90_v_score")
 
 [node name="ForcedStopSection" type="PanelContainer" parent="CanvasLayer/Control/ScorePanel/Content" unique_id=1697058118]
 layout_mode = 2
