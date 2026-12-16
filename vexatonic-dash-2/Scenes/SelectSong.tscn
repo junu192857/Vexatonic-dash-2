@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://c5hopjpuog4j4" path="res://Scripts/SelectSong/SelectManager.gd" id="1_03mcv"]
 [ext_resource type="PackedScene" uid="uid://cendavv5fwcpu" path="res://Prefabs/SettingPanel.tscn" id="2_7ro7t"]
 [ext_resource type="Script" uid="uid://pgxarv2aqaf0" path="res://Scripts/SelectSong/SongHolder.gd" id="2_uvoqn"]
-[ext_resource type="Texture2D" uid="uid://bg77qwagtnkvs" path="res://Textures/BlackSquare.jpg" id="3_74yen"]
+[ext_resource type="Texture2D" uid="uid://vh5c1f28vmj4" path="res://Textures/TextureCandidant/MainMenuBackground.png" id="3_7ro7t"]
 [ext_resource type="Material" uid="uid://bi7vpjgtnoo3s" path="res://Textures/NoteBorderMaterial.tres" id="4_border"]
 [ext_resource type="Script" uid="uid://xde8pk17yxlv" path="res://Scripts/SelectSong/SongDataHolder.gd" id="4_gjw2d"]
 [ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/Gradients/NoteBase.tres" id="4_kc5mb"]
@@ -109,7 +109,7 @@ offset_left = -35.0
 offset_top = -29.0
 offset_right = 1949.0
 offset_bottom = 1107.0
-texture = ExtResource("3_74yen")
+texture = ExtResource("3_7ro7t")
 
 [node name="SongSelectionHolder" type="Control" parent="CanvasLayer/Control" unique_id=2007234695]
 layout_mode = 1
