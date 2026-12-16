@@ -971,39 +971,20 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="VScoreLabel" type="Label" parent="CanvasLayer/Control/SongDataHolder/Holder" unique_id=995420421]
-visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.48100004
+anchor_left = 0.45400003
 anchor_top = 0.36
-anchor_right = 0.587
+anchor_right = 0.64500004
 anchor_bottom = 0.44700003
-offset_left = -0.2130127
+offset_left = -0.5420532
 offset_top = -0.08000183
-offset_right = 0.4489746
+offset_right = -0.585022
 offset_bottom = 0.033996582
 theme_override_colors/font_color = Color(1, 0.33333334, 0, 1)
 theme_override_fonts/font = ExtResource("8_puwos")
 theme_override_font_sizes/font_size = 27
-text = "V-Score"
-vertical_alignment = 1
-
-[node name="VScoreValue" type="Label" parent="CanvasLayer/Control/SongDataHolder/Holder" unique_id=1619985030]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.588
-anchor_top = 0.35700002
-anchor_right = 0.65000004
-anchor_bottom = 0.44400004
-offset_left = 0.27600098
-offset_top = 2.0539856
-offset_right = -0.4500122
-offset_bottom = 2.167984
-theme_override_colors/font_color = Color(1, 0.33333334, 0, 1)
-theme_override_fonts/font = ExtResource("8_puwos")
-theme_override_font_sizes/font_size = 27
-text = "0000"
+text = "V-SCORE    0000"
 vertical_alignment = 1
 
 [node name="SettingButton" type="TextureRect" parent="CanvasLayer/Control" unique_id=156459136]
