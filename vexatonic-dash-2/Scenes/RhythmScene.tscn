@@ -26,9 +26,9 @@
 [ext_resource type="Shader" uid="uid://bwfapl2u8ioun" path="res://Shaders/NeonPanelBorder.gdshader" id="21_402nt"]
 [ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/Gradients/UIBackground.tres" id="22_h6uva"]
 [ext_resource type="Script" uid="uid://2jhbixss1p4d" path="res://Scripts/Ingame/IngameSoundManager.gd" id="23_sound"]
-[ext_resource type="AudioStream" path="res://SFX/GuideTick.wav" id="24_guide"]
-[ext_resource type="AudioStream" path="res://SFX/Ongeki_Button_Click.wav" id="25_tap"]
-[ext_resource type="AudioStream" path="res://SFX/JudgementMatTick.wav" id="26_mat_tick"]
+[ext_resource type="AudioStream" uid="uid://cuf0p0bn3f0j0" path="res://SFX/GuideTick.wav" id="24_guide"]
+[ext_resource type="AudioStream" uid="uid://c35k4clo5uabu" path="res://SFX/Ongeki_Button_Click.wav" id="25_tap"]
+[ext_resource type="AudioStream" uid="uid://bjnpkqvodg2k" path="res://SFX/JudgementMatTick.wav" id="26_mat_tick"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -430,6 +430,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ResultPanelHolder" type="ColorRect" parent="CanvasLayer/Control" unique_id=2075620177]
+visible = false
 z_index = 4
 layout_mode = 1
 anchors_preset = 15
