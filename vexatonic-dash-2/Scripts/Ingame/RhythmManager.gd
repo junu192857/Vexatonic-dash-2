@@ -109,7 +109,7 @@ func _ready() -> void:
 	# 채보 찍기
 	render_chart()
 	sort_note_holders()
-	sound_manager.setup_guides(levelData.noteDatas)
+	sound_manager.setup(levelData.noteDatas)
 
 	if Setting.judge_offset != 0.0:
 		for noteData in levelData.noteDatas:

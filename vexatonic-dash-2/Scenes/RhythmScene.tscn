@@ -99,14 +99,11 @@ SUREGI_CONNECTOR_SCENE = ExtResource("6_ublex")
 
 [node name="IngameSoundManager" type="Node" parent="RhythmManager" unique_id=2030528632]
 script = ExtResource("23_sound")
+tap_stream = ExtResource("25_tap")
+guide_stream = ExtResource("24_guide")
 
-[node name="TapSound" type="AudioStreamPlayer" parent="RhythmManager/IngameSoundManager" unique_id=1016725346]
-stream = ExtResource("25_tap")
+[node name="NoteSound" type="AudioStreamPlayer" parent="RhythmManager/IngameSoundManager" unique_id=1016725346]
 max_polyphony = 16
-
-[node name="GuideSound" type="AudioStreamPlayer" parent="RhythmManager/IngameSoundManager" unique_id=782352104]
-stream = ExtResource("24_guide")
-max_polyphony = 8
 
 [node name="JudgementSound" type="AudioStreamPlayer" parent="RhythmManager/IngameSoundManager" unique_id=1856730317]
 max_polyphony = 16

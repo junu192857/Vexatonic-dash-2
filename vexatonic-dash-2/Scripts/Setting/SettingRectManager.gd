@@ -4,7 +4,7 @@ signal close_setting
 
 enum SettingItem {
 	Speed, SoundOffset, JudgeOffset, Gamemode, MirrorMode, TrackSkip,
-	MasterVolume, TapSound, GuideSound, GuideSoundOffset, JudgementSFX,
+	MasterVolume, NoteSound, GuideSoundOffset, JudgementSFX,
 	ScoreDisplay, VexatonicDisplay, SparklicDisplay, WildDisplay, ComboDisplay, Cover1, Cover2, SameTimeNoteLine, NoteWidth,
 	AlwaysShowTutorialPrompt, SuregiConnectorDisplay, NewbieMode,
 }
@@ -12,7 +12,7 @@ enum Category { Gameplay, Sound, IngameDisplay, Etc }
 
 const CATEGORY_ITEMS = [
 	[SettingItem.Speed, SettingItem.SoundOffset, SettingItem.JudgeOffset, SettingItem.Gamemode, SettingItem.MirrorMode, SettingItem.TrackSkip, SettingItem.NewbieMode],
-	[SettingItem.MasterVolume, SettingItem.TapSound, SettingItem.GuideSound, SettingItem.GuideSoundOffset, SettingItem.JudgementSFX],
+	[SettingItem.MasterVolume, SettingItem.NoteSound, SettingItem.GuideSoundOffset, SettingItem.JudgementSFX],
 	[SettingItem.ScoreDisplay, SettingItem.VexatonicDisplay, SettingItem.SparklicDisplay, SettingItem.WildDisplay, SettingItem.ComboDisplay, SettingItem.Cover1, SettingItem.Cover2, SettingItem.SameTimeNoteLine, SettingItem.SuregiConnectorDisplay, SettingItem.NoteWidth],
 	[SettingItem.AlwaysShowTutorialPrompt],
 ]
@@ -37,6 +37,11 @@ const TRACK_SKIP_INFO = [
 	"SS를 달성하지 못하게 되면 종료합니다.",
 	"S를 달성하지 못하게 되면 종료합니다.",
 	"자신의 최고기록을 달성하지 못하게 되면 종료합니다.",
+]
+const NOTE_SOUND_INFO = [
+	"노트를 실제로 처리했을 때 효과음을 재생합니다.",
+	"노트를 처리해야 하는 타이밍일 때 효과음을 재생합니다.",
+	"노트 처리음을 끕니다.",
 ]
 const JUDGEMENT_SFX_LABELS = ["Sparklic 이하", "Wild 이하", "Miss", "Off"]
 const JUDGEMENT_DISPLAY_LABELS = ["전체", "판정만", "Fast/Slow만", "Off"]
@@ -211,19 +216,14 @@ func _build_item_specs():
 			"set": func(v): Setting.master_volume = v,
 			"format": func(v): return str(int(v)),
 		},
-		SettingItem.TapSound: {
-			"name": "탭음",
-			"info": "노트를 처리했을 때 효과음을 설정합니다.",
-			"type": "enum", "values": [false, true], "labels": ON_OFF_LABELS,
-			"get": func(): return Setting.tap_sound,
-			"set": func(v): Setting.tap_sound = v,
-		},
-		SettingItem.GuideSound: {
-			"name": "가이드음",
-			"info": "노트가 판정선에 닿을 때의 효과음을 설정합니다.",
-			"type": "enum", "values": [false, true], "labels": ON_OFF_LABELS,
-			"get": func(): return Setting.guide_sound,
-			"set": func(v): Setting.guide_sound = v,
+		SettingItem.NoteSound: {
+			"name": "노트 처리음",
+			"info": func(): return NOTE_SOUND_INFO[Setting.note_sound],
+			"type": "enum",
+			"values": [Setting.NOTE_SOUND.Tap, Setting.NOTE_SOUND.Guide, Setting.NOTE_SOUND.Off],
+			"labels": ["탭음", "가이드음", "OFF"],
+			"get": func(): return Setting.note_sound,
+			"set": func(v): Setting.note_sound = v,
 		},
 		SettingItem.GuideSoundOffset: {
 			"name": "가이드음 오프셋",
