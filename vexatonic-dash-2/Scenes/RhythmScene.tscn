@@ -292,13 +292,18 @@ layout_mode = 2
 
 [node name="VScoreText" type="RichTextLabel" parent="CanvasLayer/Control/ScorePanel/Content/VScoreContainer/VScoreLabelHolder" unique_id=262771888]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = -12.0
-offset_right = -29.0
-offset_bottom = 11.0
+anchors_preset = -1
+anchor_left = 0.003
+anchor_top = -1.7270001
+anchor_right = 0.90500003
+anchor_bottom = 1.3640001
+offset_left = 0.11799997
+offset_top = -0.002998352
+offset_right = -0.070007324
+offset_bottom = -0.0040006638
 grow_horizontal = 2
 mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 text = "V-SCORE   0000"
 fit_content = true
