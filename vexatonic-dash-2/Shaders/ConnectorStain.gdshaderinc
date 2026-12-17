@@ -41,6 +41,15 @@ float layered_noise(vec2 position) {
 }
 
 
+vec4 bordered_connector(vec4 base_color, vec4 item_color, vec2 uv, vec2 local_position) {
+	vec4 result = base_color * item_color;
+	float border_mask = ui_inner_border_mask(uv, local_position, border_width_px);
+	result.rgb = mix(result.rgb, border_color.rgb, border_mask);
+	result.a = max(result.a, border_color.a * item_color.a * border_mask);
+	return result;
+}
+
+
 vec4 stained_connector(vec4 base_color, vec4 item_color, vec2 uv, vec2 local_position) {
 	float broad_noise = layered_noise(local_position * vec2(0.012, 0.018));
 	float detail_noise = layered_noise(
@@ -62,9 +71,5 @@ vec4 stained_connector(vec4 base_color, vec4 item_color, vec2 uv, vec2 local_pos
 	vec3 stain_color = base_color.rgb * vec3(0.45, 0.38, 0.28);
 	base_color.rgb = mix(base_color.rgb, stain_color, stain_amount);
 
-	vec4 result = base_color * item_color;
-	float border_mask = ui_inner_border_mask(uv, local_position, border_width_px);
-	result.rgb = mix(result.rgb, border_color.rgb, border_mask);
-	result.a = max(result.a, border_color.a * item_color.a * border_mask);
-	return result;
+	return bordered_connector(base_color, item_color, uv, local_position);
 }
