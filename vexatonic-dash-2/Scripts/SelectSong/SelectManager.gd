@@ -8,6 +8,9 @@ extends Node2D
 @export var rightmostSongHolder: SongHolder
 @export var songDataHolder: SongDataHolder
 @export var settingHolder: SettingHolder
+@onready var _song_holders: Array[SongHolder] = [
+	leftmostSongHolder, leftSongHolder, middleSongHolder, rightSongHolder, rightmostSongHolder
+]
 @onready var difficultyRect: TextureRect = $CanvasLayer/Control/DifficultyRect
 @export var startButton : TextureRect
 @onready var _start_ready_glow: TextureRect = startButton.get_node("ReadyGlow")
@@ -146,12 +149,13 @@ func _get_metadata(offset: int) -> LevelMetaData:
 	var size = song_list.size()
 	return song_list[(current_index + offset + size) % size]
 
-func _refresh_holders():
-	leftmostSongHolder.set_song_metadata(_get_metadata(-2))
-	leftSongHolder.set_song_metadata(_get_metadata(-1))
-	middleSongHolder.set_song_metadata(_get_metadata(0))
-	rightSongHolder.set_song_metadata(_get_metadata(1))
-	rightmostSongHolder.set_song_metadata(_get_metadata(2))
+func _refresh_holders() -> void:
+	var diff := PlayerManager.gameplay.selected_difficulty
+	for i in _song_holders.size():
+		var meta := _get_metadata(i - 2)
+		var record := PlayerManager.records.find(CHARTS_DIR + "/" + meta.name, diff)
+		var rank := record.rank if record != null else GameEnums.Rank.None
+		_song_holders[i].set_song_metadata(meta, diff, rank)
 
 func _refresh_difficulty():
 	var diff = PlayerManager.gameplay.selected_difficulty
@@ -169,7 +173,7 @@ func _set_song_selection_border_color(color: Color) -> void:
 	for connector_name in ["SongConnector1", "SongConnector2", "SongConnector3", "SongConnector4"]:
 		TextureBorderHelper.set_border_color(songSelectionHolder.get_node(connector_name), color)
 
-	for holder in [leftmostSongHolder, leftSongHolder, middleSongHolder, rightSongHolder, rightmostSongHolder]:
+	for holder in _song_holders:
 		holder.set_border_color(color)
 
 func _refresh_song_data():

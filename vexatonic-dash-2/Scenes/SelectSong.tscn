@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Gradients/Connector.tres" id="5_2hg7p"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="5_7150g"]
 [ext_resource type="Script" uid="uid://c4ftuyjsig7p7" path="res://Scripts/SelectSong/SettingHolder.gd" id="5_mdyll"]
-[ext_resource type="Material" uid="uid://hgoyhoaodka5" path="res://Textures/ConnectorUIStainMaterial.tres" id="5_stain"]
+[ext_resource type="Shader" uid="uid://byxrpcnr60wxo" path="res://Shaders/SongHolderPaint.gdshader" id="5_paint"]
 [ext_resource type="Script" uid="uid://vu1ylxgvkxim" path="res://Scripts/SelectSong/ScrollLabel.gd" id="5_wt3iw"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="8_puwos"]
 [ext_resource type="Texture2D" uid="uid://cvxecgufiitxk" path="res://Textures/TextureCandidant/leg.png" id="11_vyi73"]
@@ -24,6 +24,11 @@
 [ext_resource type="Shader" uid="uid://cq4yurmu8jw7n" path="res://Shaders/TextureBorder.gdshader" id="20_setting_border"]
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="21_newbie_story"]
 [ext_resource type="Script" uid="uid://c78mb6rmoymak" path="res://Scripts/UI/VScoreDisplay.gd" id="90_v_score"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_song_paint"]
+shader = ExtResource("5_paint")
+shader_parameter/stain_strength = 0.14
+shader_parameter/border_width_px = 5.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
@@ -292,7 +297,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="RightSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1067336742]
-material = ExtResource("5_stain")
+material = SubResource("ShaderMaterial_song_paint")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.75
@@ -393,7 +398,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="MiddleSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1490555348]
-material = ExtResource("5_stain")
+material = SubResource("ShaderMaterial_song_paint")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.3
@@ -494,7 +499,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="LeftSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1649229551]
-material = ExtResource("5_stain")
+material = SubResource("ShaderMaterial_song_paint")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.15300001
@@ -595,7 +600,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="LeftmostSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=2007622169]
-material = ExtResource("5_stain")
+material = SubResource("ShaderMaterial_song_paint")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.6
@@ -696,7 +701,7 @@ theme_override_font_sizes/font_size = 57
 vertical_alignment = 1
 
 [node name="RightmostSongHolder" type="TextureRect" parent="CanvasLayer/Control/SongSelectionHolder" unique_id=1978694187]
-material = ExtResource("5_stain")
+material = SubResource("ShaderMaterial_song_paint")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.2
