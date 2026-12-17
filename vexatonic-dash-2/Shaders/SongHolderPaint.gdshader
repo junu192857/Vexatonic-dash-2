@@ -10,7 +10,8 @@ uniform float unpainted_lighten : hint_range(0.0, 1.0, 0.01) = 0.45;
 uniform float paint_saturation : hint_range(1.0, 2.0, 0.01) = 1.2;
 uniform float edge_roughness : hint_range(0.0, 0.06, 0.001) = 0.04;
 uniform float brush_length : hint_range(0.0, 0.03, 0.001) = 0.002;
-uniform float v_gradient_lighten : hint_range(0.0, 1.0, 0.01) = 0.5;
+uniform sampler2D v_rank_gradient : source_color, filter_linear, repeat_disable;
+uniform float v_rank_pipe_shading : hint_range(0.0, 1.0, 0.01) = 1.0;
 
 varying vec2 local_position;
 varying vec4 item_modulate;
@@ -49,17 +50,16 @@ float paint_mask(vec2 uv, float aa) {
 
 void fragment() {
 	vec4 base_color = texture(TEXTURE, UV);
-	vec3 difficulty = item_modulate.rgb;
-	float peak = max(difficulty.r, max(difficulty.g, difficulty.b));
-	vec3 painted = max(mix(vec3(peak), difficulty, paint_saturation), vec3(0.0));
-
-	// V랭크(100%)는 얼룩 없이 왼쪽 위에서 오른쪽 아래로 난이도 색이 짙어진다.
+	// V랭크에는 편집한 그라데이션을 그대로 쓰고 난이도 색을 다시 곱하지 않는다.
 	if (fill_ratio >= 1.0) {
-		float gradient = smoothstep(0.0, 1.0, dot(UV, vec2(0.68, 0.32)));
-		vec3 light_color = mix(painted, vec3(1.0), v_gradient_lighten);
-		vec4 tint = vec4(mix(light_color, painted, gradient), item_modulate.a);
+		vec4 tint = texture(v_rank_gradient, UV);
+		tint.a *= item_modulate.a;
+		base_color.rgb = mix(vec3(1.0), base_color.rgb, v_rank_pipe_shading);
 		COLOR = bordered_connector(base_color, tint, UV, local_position);
 	} else {
+		vec3 difficulty = item_modulate.rgb;
+		float peak = max(difficulty.r, max(difficulty.g, difficulty.b));
+		vec3 painted = max(mix(vec3(peak), difficulty, paint_saturation), vec3(0.0));
 		float paint = paint_mask(UV, max(fwidth(UV.x) * 0.65, 0.00001));
 		vec3 unpainted = mix(difficulty, vec3(1.0), unpainted_lighten);
 		vec4 tint = vec4(mix(unpainted, painted, paint), item_modulate.a);

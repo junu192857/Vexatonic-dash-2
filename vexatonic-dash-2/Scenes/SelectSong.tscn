@@ -25,6 +25,36 @@
 [ext_resource type="PackedScene" uid="uid://1vo1hag1b3l8" path="res://Scenes/StoryHolder.tscn" id="21_newbie_story"]
 [ext_resource type="Script" uid="uid://c78mb6rmoymak" path="res://Scripts/UI/VScoreDisplay.gd" id="90_v_score"]
 
+[sub_resource type="Gradient" id="Gradient_v_easy"]
+interpolation_mode = 2
+colors = PackedColorArray(0.76, 1, 0.64, 1, 0.52, 1, 0.28, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v_easy"]
+gradient = SubResource("Gradient_v_easy")
+width = 768
+height = 192
+fill_to = Vector2(1, 0.65)
+
+[sub_resource type="Gradient" id="Gradient_v_hard"]
+interpolation_mode = 2
+colors = PackedColorArray(1, 0.79, 0.52, 1, 1, 0.58, 0.04, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v_hard"]
+gradient = SubResource("Gradient_v_hard")
+width = 768
+height = 192
+fill_to = Vector2(1, 0.65)
+
+[sub_resource type="Gradient" id="Gradient_v_vex"]
+interpolation_mode = 2
+colors = PackedColorArray(0.88, 0.64, 1, 1, 0.76, 0.28, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v_vex"]
+gradient = SubResource("Gradient_v_vex")
+width = 768
+height = 192
+fill_to = Vector2(1, 0.65)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_song_paint"]
 shader = ExtResource("5_paint")
 shader_parameter/stain_strength = 0.14
@@ -96,6 +126,9 @@ songDataHolder = NodePath("CanvasLayer/Control/SongDataHolder/Holder")
 settingHolder = NodePath("CanvasLayer/Control/SettingHolder")
 startButton = NodePath("CanvasLayer/Control/StartButton")
 settingPanelScene = ExtResource("2_7ro7t")
+v_rank_easy = SubResource("GradientTexture2D_v_easy")
+v_rank_hard = SubResource("GradientTexture2D_v_hard")
+v_rank_vex = SubResource("GradientTexture2D_v_vex")
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1950427341]
 

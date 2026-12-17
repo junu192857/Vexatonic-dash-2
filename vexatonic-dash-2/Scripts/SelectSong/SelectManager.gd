@@ -20,6 +20,14 @@ extends Node2D
 @export var settingPanelScene: PackedScene
 var settingPanel
 
+@export_group("V Rank Gradients", "v_rank_")
+@export var v_rank_easy: GradientTexture2D
+@export var v_rank_hard: GradientTexture2D
+@export var v_rank_vex: GradientTexture2D
+## 0이면 그라데이션 원색을, 1이면 기존 배관 명암을 전부 적용한다.
+@export_range(0.0, 1.0, 0.01) var v_rank_pipe_shading := 1.0
+@export_group("")
+
 @onready var musicPlayer: AudioStreamPlayer = $MusicPlayer
 @onready var newbie_story: Control = $CanvasLayer/StoryControl
 
@@ -163,18 +171,19 @@ func _refresh_difficulty():
 	difficultyRect.get_node("Difficulty").text = GameConstants.DIFFICULTY_NAMES[diff]
 	songSelectionHolder.modulate = DIFFICULTY_COLORS[diff]
 	var border_color := DIFFICULTY_BORDER_COLORS[diff]
-	_set_song_selection_border_color(border_color)
+	var gradient: GradientTexture2D = [v_rank_easy, v_rank_hard, v_rank_vex][diff]
+	_set_song_selection_colors(border_color, gradient)
 	(difficultyRect.material as ShaderMaterial).set_shader_parameter(&"neon_color", border_color)
 	(startButton.material as ShaderMaterial).set_shader_parameter(&"neon_color", border_color)
 	_start_ready_glow.modulate = border_color
 
 
-func _set_song_selection_border_color(color: Color) -> void:
+func _set_song_selection_colors(color: Color, gradient: GradientTexture2D) -> void:
 	for connector_name in ["SongConnector1", "SongConnector2", "SongConnector3", "SongConnector4"]:
 		TextureBorderHelper.set_border_color(songSelectionHolder.get_node(connector_name), color)
 
 	for holder in _song_holders:
-		holder.set_border_color(color)
+		holder.set_difficulty_style(color, gradient, v_rank_pipe_shading)
 
 func _refresh_song_data():
 	var meta = _get_metadata(0)
