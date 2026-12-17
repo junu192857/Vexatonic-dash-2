@@ -7,32 +7,32 @@ class_name IngameSoundManager
 @onready var note_player: AudioStreamPlayer = $NoteSound
 @onready var judgement_player: AudioStreamPlayer = $JudgementSound
 
-var _mode: Setting.NOTE_SOUND = Setting.NOTE_SOUND.Off
+var _mode: GameEnums.NOTE_SOUND = GameEnums.NOTE_SOUND.Off
 var _guide_times := PackedFloat64Array()
 var _next_guide := 0
 
 
 func setup(notes: Array[NoteData]) -> void:
-	_mode = Setting.note_sound
+	_mode = PlayerManager.audio.note_sound
 	_guide_times.clear()
 	_next_guide = 0
 	match _mode:
-		Setting.NOTE_SOUND.Tap:
+		GameEnums.NOTE_SOUND.Tap:
 			note_player.stream = tap_stream
 			return
-		Setting.NOTE_SOUND.Off:
+		GameEnums.NOTE_SOUND.Off:
 			note_player.stream = null
 			return
-		Setting.NOTE_SOUND.Guide:
+		GameEnums.NOTE_SOUND.Guide:
 			note_player.stream = guide_stream
 
 	if note_player.stream == null:
 		return
 	# 판정 오프셋 적용 전의 채보에서 시작점과 롱노트 끝점을 시간순으로 모은다.
 	for note in notes:
-		_guide_times.append(note.time - Setting.guide_sound_offset)
+		_guide_times.append(note.time - PlayerManager.audio.guide_sound_offset)
 		if note.type == 1:
-			_guide_times.append(note.end_time - Setting.guide_sound_offset)
+			_guide_times.append(note.end_time - PlayerManager.audio.guide_sound_offset)
 	_guide_times.sort()
 
 
@@ -46,7 +46,7 @@ func update_guides(output_time_ms: float) -> void:
 		var start := _guide_times[_next_guide]
 		_next_guide += 1
 		# 동시타는 같은 소리가 겹쳐 커지지 않도록 한 번만 재생한다.
-		while has_pending_guides() and _guide_times[_next_guide] - start < Setting.EPSILON:
+		while has_pending_guides() and _guide_times[_next_guide] - start < GameConstants.EPSILON:
 			_next_guide += 1
 		note_player.play()
 
@@ -58,16 +58,16 @@ func catch_judgement(judgement: int, _note: Note, _is_long_end: bool, _fastslow:
 	if _uses_judgement_sound(judgement):
 		if judgement_player.stream != null:
 			judgement_player.play()
-	elif _mode == Setting.NOTE_SOUND.Tap and judgement != Note.Judgement.MISS and note_player.stream != null:
+	elif _mode == GameEnums.NOTE_SOUND.Tap and judgement != Note.Judgement.MISS and note_player.stream != null:
 		note_player.play()
 
 
 func _uses_judgement_sound(judgement: int) -> bool:
-	match Setting.judgement_sound_effect:
-		Setting.JUDGEMENT_SFX.SparklicBelow:
+	match PlayerManager.audio.judgement_sound_effect:
+		GameEnums.JUDGEMENT_SFX.SparklicBelow:
 			return judgement >= Note.Judgement.SPARKLIC
-		Setting.JUDGEMENT_SFX.WildBelow:
+		GameEnums.JUDGEMENT_SFX.WildBelow:
 			return judgement >= Note.Judgement.WILD
-		Setting.JUDGEMENT_SFX.Miss:
+		GameEnums.JUDGEMENT_SFX.Miss:
 			return judgement == Note.Judgement.MISS
 	return false

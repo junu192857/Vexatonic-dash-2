@@ -1,5 +1,7 @@
 extends Node
 
+signal account_changed(user_id: String, nickname: String)
+
 # PocketBase 서버 REST API 클라이언트 (실시간 통신 없음, 요청/응답 방식)
 
 const DEFAULT_BASE_URL = "http://127.0.0.1:8090"
@@ -30,6 +32,7 @@ func login(email: String, password: String) -> Dictionary:
 		user_id = res["data"]["record"]["id"]
 		user_email = res["data"]["record"].get("email", email)
 		save_auth()
+		account_changed.emit(user_id, str(res["data"]["record"].get("name", "")))
 	return res
 
 func logout() -> void:
@@ -37,6 +40,7 @@ func logout() -> void:
 	user_id = ""
 	user_email = ""
 	save_auth()
+	account_changed.emit("", "")
 
 func list_charts() -> Dictionary:
 	return await _request(HTTPClient.METHOD_GET, "/api/collections/charts/records?perPage=200")

@@ -13,11 +13,10 @@ var selected: SettingItem = SettingItem.Speed
 
 
 func refresh():
-	speedValue.text = "%.1f" % Setting.speed
-	soundOffsetValue.text = "%d" % Setting.sound_offset
-	judgeOffsetValue.text = "%d" % Setting.judge_offset
+	speedValue.text = "%.1f" % PlayerManager.gameplay.speed
+	soundOffsetValue.text = "%d" % PlayerManager.audio.sound_offset
+	judgeOffsetValue.text = "%d" % PlayerManager.gameplay.judge_offset
 	_update_selection_color()
-	Setting.save()
 
 func select_next():
 	selected = (selected + 1) % 3
@@ -31,11 +30,12 @@ func change_value(increase: bool):
 	match selected:
 		SettingItem.Speed:
 			var delta = 0.1 if increase else -0.1
-			Setting.speed = clampf(snappedf(Setting.speed + delta, 0.1), 0.5, 10.0)
+			PlayerManager.gameplay.speed = clampf(snappedf(PlayerManager.gameplay.speed + delta, 0.1), 0.5, 10.0)
 		SettingItem.SoundOffset:
-			Setting.sound_offset = clampf(Setting.sound_offset + (1 if increase else -1), -1000.0, 1000.0)
+			PlayerManager.audio.sound_offset = clampf(PlayerManager.audio.sound_offset + (1 if increase else -1), -1000.0, 1000.0)
 		SettingItem.JudgeOffset:
-			Setting.judge_offset = clampf(Setting.judge_offset + (1 if increase else -1), -1000.0, 1000.0)
+			PlayerManager.gameplay.judge_offset = clampf(PlayerManager.gameplay.judge_offset + (1 if increase else -1), -1000.0, 1000.0)
+	PlayerManager.save_part(&"settings")
 	refresh()
 
 func _update_selection_color():

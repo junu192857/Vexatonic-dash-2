@@ -38,7 +38,7 @@
 | easy_chart / hard_chart / vex_chart | file | 난이도별 채보(.txt) 파일 |
 
 ### `scores`
-유저별 채보/난이도별 최고 기록. 클라이언트의 `play_data.cfg`에 저장되던 값과 1:1로 대응됩니다 (`IngameDataManager.on_song_end()` 참고).
+유저별 채보/난이도별 최고 기록. 클라이언트는 `user://players/<slot>/records.res`에 채보별 기록을 저장합니다. V-Score는 현재 로컬에만 저장됩니다.
 
 | 필드 | 타입 | 설명 |
 |---|---|---|

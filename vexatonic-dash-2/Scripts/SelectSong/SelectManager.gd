@@ -63,7 +63,7 @@ func _ready() -> void:
 	InputManager.pressed_f10.connect(_on_enter_setting)
 	InputManager.pressed_esc.connect(_on_return_to_main)
 
-	Setting.is_tutorial = false
+	GameSession.is_tutorial = false
 	newbie_story._on_select_left.connect(_on_newbie_warning_cancel)
 	newbie_story._on_select_right.connect(_on_newbie_warning_confirm)
 
@@ -77,9 +77,9 @@ func _ready() -> void:
 	_scan_charts()
 	if song_list.is_empty():
 		return
-	if Setting.selected_chart_dir != "":
+	if GameSession.selected_chart_dir != "":
 		for i in range(song_list.size()):
-			if CHARTS_DIR + "/" + song_list[i].name == Setting.selected_chart_dir:
+			if CHARTS_DIR + "/" + song_list[i].name == GameSession.selected_chart_dir:
 				current_index = i
 				break
 	_refresh_all()
@@ -109,7 +109,7 @@ func _ensure_user_charts():
 		_copy_file(src + "/METADATA.txt", dst + "/METADATA.txt")
 
 		# 난이도 파일 복사
-		for diff in Setting.DIFFICULTY_NAMES:
+		for diff in GameConstants.DIFFICULTY_NAMES:
 			var fname = diff + ".txt"
 			if FileAccess.file_exists(src + "/" + fname):
 				_copy_file(src + "/" + fname, dst + "/" + fname)
@@ -154,9 +154,9 @@ func _refresh_holders():
 	rightmostSongHolder.set_song_metadata(_get_metadata(2))
 
 func _refresh_difficulty():
-	var diff = Setting.selected_difficulty
+	var diff = PlayerManager.gameplay.selected_difficulty
 	difficultyRect.set_gradient_texture(diff)
-	difficultyRect.get_node("Difficulty").text = Setting.DIFFICULTY_NAMES[diff]
+	difficultyRect.get_node("Difficulty").text = GameConstants.DIFFICULTY_NAMES[diff]
 	songSelectionHolder.modulate = DIFFICULTY_COLORS[diff]
 	var border_color := DIFFICULTY_BORDER_COLORS[diff]
 	_set_song_selection_border_color(border_color)
@@ -281,7 +281,8 @@ func _sync_start_ready_effects() -> void:
 
 func _on_change_difficulty():
 	if not setting_open:
-		Setting.selected_difficulty = (Setting.selected_difficulty + 1) % 3
+		PlayerManager.gameplay.change_difficulty()
+		PlayerManager.save_part(&"settings")
 		_refresh_all()
 
 func _on_game_start():
@@ -291,13 +292,13 @@ func _on_game_start():
 	if not _is_start_ready():
 		return
 	# 초보자 모드의 컷씬이 열리는 시점에 현재 선택곡을 확정한다.
-	if Setting.newbie_mode and is_animating:
+	if PlayerManager.gameplay.newbie_mode and is_animating:
 		_force_finish_slide()
 		if not _is_start_ready():
 			return
-	if Setting.newbie_mode and Setting.selected_difficulty == 2:
+	if PlayerManager.gameplay.newbie_mode and PlayerManager.gameplay.selected_difficulty == 2:
 		_show_newbie_warning(NewbieWarning.Vex, NEWBIE_VEX_STORY)
-	elif Setting.is_newbie_mode_active() and Setting.track_skip != Setting.TRACK_SKIP.Off:
+	elif GameSession.is_newbie_mode_active() and PlayerManager.gameplay.track_skip != GameEnums.TRACK_SKIP.Off:
 		_show_newbie_warning(NewbieWarning.TrackSkip, NEWBIE_TRACK_SKIP_STORY)
 	else:
 		_start_selected_chart()
@@ -322,8 +323,8 @@ func _on_newbie_warning_confirm() -> void:
 	if newbie_warning == NewbieWarning.None:
 		return
 	if newbie_warning == NewbieWarning.Vex:
-		Setting.newbie_mode = false
-		Setting.save()
+		PlayerManager.gameplay.newbie_mode = false
+		PlayerManager.save_part(&"settings")
 	# 트랙 스킵은 실제 플레이에서만 무시하고 설정값을 변경하지 않는다.
 	newbie_warning = NewbieWarning.None
 	newbie_story.visible = false
@@ -336,7 +337,7 @@ func _start_selected_chart() -> void:
 	is_leaving = true
 	_sync_start_ready_effects()
 	var meta = _get_metadata(0)
-	Setting.selected_chart_dir = CHARTS_DIR + "/" + meta.name
+	GameSession.selected_chart_dir = CHARTS_DIR + "/" + meta.name
 	await TransitionOverlay.close()
 	get_tree().change_scene_to_file("res://Scenes/RhythmScene.tscn")
 
@@ -344,7 +345,7 @@ func _start_selected_chart() -> void:
 func _can_start() -> bool:
 	var meta = _get_metadata(0)
 	var chart_dir = CHARTS_DIR + "/" + meta.name
-	var diff_name = Setting.DIFFICULTY_NAMES[Setting.selected_difficulty]
+	var diff_name = GameConstants.DIFFICULTY_NAMES[PlayerManager.gameplay.selected_difficulty]
 	var chart_path = chart_dir + "/" + diff_name + ".txt"
 	var music_path = chart_dir + "/" + meta.music_path
 	if not FileAccess.file_exists(chart_path):
@@ -358,7 +359,6 @@ func _can_start() -> bool:
 func _on_enter_setting():
 	if setting_open:
 		return
-	Setting.load()
 	settingPanel._initialize()
 	settingPanel.visible = true
 	setting_open = true
@@ -366,7 +366,7 @@ func _on_enter_setting():
 
 func close_setting():
 	settingPanel.visible = false
-	Setting.save()
+	PlayerManager.save_part(&"settings")
 	setting_open = false
 	_sync_start_ready_effects()
 	settingHolder.refresh()

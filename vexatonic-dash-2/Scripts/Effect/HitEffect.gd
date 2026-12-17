@@ -90,8 +90,8 @@ func _draw() -> void:
 
 
 func play(color: int, judgement: int, strength: float = 1.0) -> void:
-	effect_color = Setting.EFFECT_COLORS[color]
-	effect_judgement_color = Setting.JUDGEMENT_COLORS[judgement]
+	effect_color = GameColors.EFFECT_COLORS[color]
+	effect_judgement_color = GameColors.JUDGEMENT_COLORS[judgement]
 	visible = true
 	modulate = Color.WHITE
 	queue_redraw()

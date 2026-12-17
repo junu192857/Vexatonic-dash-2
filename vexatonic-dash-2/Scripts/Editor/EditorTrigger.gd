@@ -70,7 +70,7 @@ func set_new_data():
 			c = length_line.points[1].y
 			t = PositionCalculator.get_time_from_posx(length_line.points[1].x)
 		Trigger.TYPE.Rotate:
-			c = rad_to_deg(atan(length_line.points[1].y/length_line.points[1].x if length_line.points[1].x > Setting.EPSILON else 0.0))
+			c = rad_to_deg(atan(length_line.points[1].y/length_line.points[1].x if length_line.points[1].x > GameConstants.EPSILON else 0.0))
 			t = PositionCalculator.get_time_from_posx(length_line.points[1].x)
 		Trigger.TYPE.Zoom, Trigger.TYPE.MoveX, Trigger.TYPE.Rotate:
 			t = PositionCalculator.get_time_from_posx(length_line.points[1].x)
