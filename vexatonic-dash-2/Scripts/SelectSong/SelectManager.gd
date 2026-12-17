@@ -8,6 +8,9 @@ extends Node2D
 @export var rightmostSongHolder: SongHolder
 @export var songDataHolder: SongDataHolder
 @export var settingHolder: SettingHolder
+@onready var _song_holders: Array[SongHolder] = [
+	leftmostSongHolder, leftSongHolder, middleSongHolder, rightSongHolder, rightmostSongHolder
+]
 @onready var difficultyRect: TextureRect = $CanvasLayer/Control/DifficultyRect
 @export var startButton : TextureRect
 @onready var _start_ready_glow: TextureRect = startButton.get_node("ReadyGlow")
@@ -16,6 +19,18 @@ extends Node2D
 
 @export var settingPanelScene: PackedScene
 var settingPanel
+
+@export_group("V Rank Gradients", "v_rank_")
+@export var v_rank_easy: GradientTexture2D
+@export var v_rank_hard: GradientTexture2D
+@export var v_rank_vex: GradientTexture2D
+## 0이면 그라데이션 원색을, 1이면 기존 배관 명암을 전부 적용한다.
+@export_range(0.0, 1.0, 0.01) var v_rank_pipe_shading := 1.0
+## 원래 그라데이션에서 진해졌다가 돌아오기까지 걸리는 시간(초).
+@export_range(0.5, 6.0, 0.1, "suffix:s") var v_rank_pulse_period := 2.0
+## 가장 진할 때 일반 페인트 색을 섞는 비율. 0이면 그라데이션을 고정한다.
+@export_range(0.0, 1.0, 0.01) var v_rank_pulse_strength := 0.9
+@export_group("")
 
 @onready var musicPlayer: AudioStreamPlayer = $MusicPlayer
 @onready var newbie_story: Control = $CanvasLayer/StoryControl
@@ -146,12 +161,13 @@ func _get_metadata(offset: int) -> LevelMetaData:
 	var size = song_list.size()
 	return song_list[(current_index + offset + size) % size]
 
-func _refresh_holders():
-	leftmostSongHolder.set_song_metadata(_get_metadata(-2))
-	leftSongHolder.set_song_metadata(_get_metadata(-1))
-	middleSongHolder.set_song_metadata(_get_metadata(0))
-	rightSongHolder.set_song_metadata(_get_metadata(1))
-	rightmostSongHolder.set_song_metadata(_get_metadata(2))
+func _refresh_holders() -> void:
+	var diff := PlayerManager.gameplay.selected_difficulty
+	for i in _song_holders.size():
+		var meta := _get_metadata(i - 2)
+		var record := PlayerManager.records.find(CHARTS_DIR + "/" + meta.name, diff)
+		var rank := record.rank if record != null else GameEnums.Rank.None
+		_song_holders[i].set_song_metadata(meta, diff, rank)
 
 func _refresh_difficulty():
 	var diff = PlayerManager.gameplay.selected_difficulty
@@ -159,18 +175,20 @@ func _refresh_difficulty():
 	difficultyRect.get_node("Difficulty").text = GameConstants.DIFFICULTY_NAMES[diff]
 	songSelectionHolder.modulate = DIFFICULTY_COLORS[diff]
 	var border_color := DIFFICULTY_BORDER_COLORS[diff]
-	_set_song_selection_border_color(border_color)
+	var gradient: GradientTexture2D = [v_rank_easy, v_rank_hard, v_rank_vex][diff]
+	_set_song_selection_colors(border_color, gradient)
 	(difficultyRect.material as ShaderMaterial).set_shader_parameter(&"neon_color", border_color)
 	(startButton.material as ShaderMaterial).set_shader_parameter(&"neon_color", border_color)
 	_start_ready_glow.modulate = border_color
 
 
-func _set_song_selection_border_color(color: Color) -> void:
+func _set_song_selection_colors(color: Color, gradient: GradientTexture2D) -> void:
 	for connector_name in ["SongConnector1", "SongConnector2", "SongConnector3", "SongConnector4"]:
 		TextureBorderHelper.set_border_color(songSelectionHolder.get_node(connector_name), color)
 
-	for holder in [leftmostSongHolder, leftSongHolder, middleSongHolder, rightSongHolder, rightmostSongHolder]:
-		holder.set_border_color(color)
+	for holder in _song_holders:
+		holder.set_difficulty_style(color, gradient, v_rank_pipe_shading,
+				v_rank_pulse_period, v_rank_pulse_strength)
 
 func _refresh_song_data():
 	var meta = _get_metadata(0)
