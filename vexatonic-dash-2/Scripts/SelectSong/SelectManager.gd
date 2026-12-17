@@ -26,6 +26,10 @@ var settingPanel
 @export var v_rank_vex: GradientTexture2D
 ## 0이면 그라데이션 원색을, 1이면 기존 배관 명암을 전부 적용한다.
 @export_range(0.0, 1.0, 0.01) var v_rank_pipe_shading := 1.0
+## 원래 그라데이션에서 진해졌다가 돌아오기까지 걸리는 시간(초).
+@export_range(0.5, 6.0, 0.1, "suffix:s") var v_rank_pulse_period := 2.0
+## 가장 진할 때 일반 페인트 색을 섞는 비율. 0이면 그라데이션을 고정한다.
+@export_range(0.0, 1.0, 0.01) var v_rank_pulse_strength := 0.9
 @export_group("")
 
 @onready var musicPlayer: AudioStreamPlayer = $MusicPlayer
@@ -183,7 +187,8 @@ func _set_song_selection_colors(color: Color, gradient: GradientTexture2D) -> vo
 		TextureBorderHelper.set_border_color(songSelectionHolder.get_node(connector_name), color)
 
 	for holder in _song_holders:
-		holder.set_difficulty_style(color, gradient, v_rank_pipe_shading)
+		holder.set_difficulty_style(color, gradient, v_rank_pipe_shading,
+				v_rank_pulse_period, v_rank_pulse_strength)
 
 func _refresh_song_data():
 	var meta = _get_metadata(0)

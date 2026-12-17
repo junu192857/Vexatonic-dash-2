@@ -20,11 +20,14 @@ const RANK_FILL := {
 @onready var levelNumber: Label = $LevelNumber
 
 
-func set_difficulty_style(color: Color, gradient: GradientTexture2D, pipe_shading: float) -> void:
+func set_difficulty_style(color: Color, gradient: GradientTexture2D, pipe_shading: float,
+		pulse_period: float, pulse_strength: float) -> void:
 	TextureBorderHelper.set_border_color(self, color)
 	var paint := material as ShaderMaterial
 	paint.set_shader_parameter(&"v_rank_gradient", gradient)
 	paint.set_shader_parameter(&"v_rank_pipe_shading", pipe_shading)
+	paint.set_shader_parameter(&"v_rank_pulse_period", pulse_period)
+	paint.set_shader_parameter(&"v_rank_pulse_strength", pulse_strength)
 
 
 func set_song_metadata(metadata: LevelMetaData, diff: int, rank: int) -> void:
