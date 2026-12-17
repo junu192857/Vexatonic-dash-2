@@ -8,7 +8,7 @@ const SCRIPT_PATH = "res://Scripts/Tutorial/script.txt"
 const CHARS_PER_SECOND = 30.0
 
 func _ready() -> void:
-	if (!Setting.is_tutorial):
+	if (!GameSession.is_tutorial):
 		return
 	await get_tree().process_frame
 	$TutorialBGMPlayer.play()
@@ -16,7 +16,7 @@ func _ready() -> void:
 	print("starting tutorial..")
 
 func _process(_delta: float) -> void:
-	if (!Setting.is_tutorial):
+	if (!GameSession.is_tutorial):
 		return
 	if get_tree().paused or trigger_index >= EXPLANATION_TRIGGERS.size():
 		return

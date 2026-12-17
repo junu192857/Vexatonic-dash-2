@@ -36,13 +36,13 @@ func setup():
 	set_cover()
 	_refresh_v_score()
 
-	match Setting.score_display:
-		Setting.SCORE_DISPLAY.Increasing:
+	match PlayerManager.display.score_display:
+		GameEnums.SCORE_DISPLAY.Increasing:
 			score_text.text = "0000000"
-		Setting.SCORE_DISPLAY.Decreasing:
+		GameEnums.SCORE_DISPLAY.Decreasing:
 			score_text.text = "%07d" % ingameDataManager.get_max_score()
 
-	var track_skip_active = ingameDataManager.get_effective_track_skip() != Setting.TRACK_SKIP.Off
+	var track_skip_active = ingameDataManager.get_effective_track_skip() != GameEnums.TRACK_SKIP.Off
 	forcedStopPanel.visible = track_skip_active
 	if track_skip_active:
 		forcedStopInfo.text = _forced_stop_text()
@@ -58,13 +58,13 @@ func setup():
 
 func _forced_stop_text() -> String:
 	match ingameDataManager.get_effective_track_skip():
-		Setting.TRACK_SKIP.FVPP: return "FVPP 실패 시 강제종료"
-		Setting.TRACK_SKIP.FV: return "FV 실패 시 강제종료"
-		Setting.TRACK_SKIP.FC: return "FC 실패 시 강제종료"
-		Setting.TRACK_SKIP.SSS: return "SSS 미만 시 강제종료"
-		Setting.TRACK_SKIP.SS: return "SS 미만 시 강제종료"
-		Setting.TRACK_SKIP.S: return "S 미만 시 강제종료"
-		Setting.TRACK_SKIP.BestScore: return "최고기록 미만 시 강제종료"
+		GameEnums.TRACK_SKIP.FVPP: return "FVPP 실패 시 강제종료"
+		GameEnums.TRACK_SKIP.FV: return "FV 실패 시 강제종료"
+		GameEnums.TRACK_SKIP.FC: return "FC 실패 시 강제종료"
+		GameEnums.TRACK_SKIP.SSS: return "SSS 미만 시 강제종료"
+		GameEnums.TRACK_SKIP.SS: return "SS 미만 시 강제종료"
+		GameEnums.TRACK_SKIP.S: return "S 미만 시 강제종료"
+		GameEnums.TRACK_SKIP.BestScore: return "최고기록 미만 시 강제종료"
 	return ""
 
 func refresh_UI():
@@ -82,7 +82,7 @@ func refresh_UI():
 
 
 func _refresh_v_score() -> void:
-	if Setting.score_display == Setting.SCORE_DISPLAY.Decreasing:
+	if PlayerManager.display.score_display == GameEnums.SCORE_DISPLAY.Decreasing:
 		v_score_text.set_score(ingameDataManager.get_possible_v_score())
 	else:
 		v_score_text.set_score(ingameDataManager.v_score)
@@ -91,10 +91,10 @@ func _refresh_v_score() -> void:
 func _on_status_update(status: GameStatus) -> void:
 	# 스코어 표시
 	var rounded
-	match Setting.score_display:
-		Setting.SCORE_DISPLAY.Increasing:
+	match PlayerManager.display.score_display:
+		GameEnums.SCORE_DISPLAY.Increasing:
 			rounded = roundi(status.score)
-		Setting.SCORE_DISPLAY.Decreasing:
+		GameEnums.SCORE_DISPLAY.Decreasing:
 			rounded = roundi(status.possible_score)
 	score_text.text = "%07d" % rounded
 	_refresh_v_score()
@@ -148,9 +148,9 @@ func show_result_2(data: Dictionary) -> void:
 	missText.text = "%04d" % data["miss"]
 	fastText.text = "%04d" % data["fast"]
 	lateText.text = "%04d" % data["slow"]
-	if lamp == IngameDataManager.ComboLamp.FullVexatonic:
+	if lamp == GameEnums.ComboLamp.FullVexatonic:
 		comboLampText.text = "FULL VEXATONIC"
-	elif lamp == IngameDataManager.ComboLamp.FullCombo:
+	elif lamp == GameEnums.ComboLamp.FullCombo:
 		comboLampText.text = "FULL COMBO"
 
 	  # resultPanel을 화면 오른쪽 밖으로 초기 배치
@@ -196,7 +196,7 @@ func show_result_2(data: Dictionary) -> void:
 		tween.tween_interval(0.25)
 
 	  # 5. comboLampText - 효과B (full combo 또는 full vexatonic일 때만)
-	if lamp >= IngameDataManager.ComboLamp.FullCombo:
+	if lamp >= GameEnums.ComboLamp.FullCombo:
 		tween.tween_callback(func(): comboLampText.pivot_offset = comboLampText.size / 2)
 		tween.tween_property(comboLampText, "scale", Vector2.ONE, 1.0).from(Vector2(2.0, 2.0)) \
 		  .set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
@@ -217,22 +217,22 @@ func _on_result_confirm():
 
 func get_judgement_text_pos(note: Note) -> Vector2:
 	var note_pos = get_viewport().get_canvas_transform() * note.global_position
-	if (Setting.gamemode == Setting.GAMEMODE.Suregi):
+	if (GameSession.gamemode == GameEnums.GAMEMODE.Suregi):
 		note_pos.y = get_viewport().get_visible_rect().size.y * 0.65
 	else:
 		note_pos.x = get_viewport().get_visible_rect().size.x * 0.2
 	return note_pos  # 마지막 canvas_transform 제거
 
 func set_cover():
-	if (Setting.gamemode == Setting.GAMEMODE.Suregi):
+	if (GameSession.gamemode == GameEnums.GAMEMODE.Suregi):
 		leftCover.visible = true
 		rightCover.visible = true
-		var ratio2 = Setting.cover2 * 0.05
+		var ratio2 = PlayerManager.display.cover2 * 0.05
 		centerCover.visible = ratio2 > 0.0
 		centerCover.anchor_bottom = ratio2
 	else:
 		leftCover.visible = false
 		centerCover.visible = false
-		var ratio1 = Setting.cover1 * 0.06
+		var ratio1 = PlayerManager.display.cover1 * 0.06
 		rightCover.visible = ratio1 > 0.0
 		rightCover.anchor_left = 1.0 - ratio1

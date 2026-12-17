@@ -20,12 +20,13 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-SettingLoader="*uid://hqkfmofjf5hs"
+ServerAPI="*res://Scripts/Autoloads/ServerAPI.gd"
+PlayerManager="*res://Scripts/Autoloads/PlayerManager.gd"
+GameSession="*res://Scripts/Autoloads/GameSession.gd"
 PausedInputManager="*uid://daelebkyjhm30"
 InputManager="*res://Scripts/Autoloads/InputManager.gd"
 PositionCalculator="*uid://d0oinqdkgv3q8"
 TransitionOverlay="*res://Scripts/Autoloads/TransitionOverlay.gd"
-ServerAPI="*res://Scripts/Autoloads/ServerAPI.gd"
 
 [debug]
 

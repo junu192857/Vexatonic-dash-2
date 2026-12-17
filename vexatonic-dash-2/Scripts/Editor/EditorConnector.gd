@@ -21,10 +21,10 @@ func _ready():
 
 func set_polygon_dynamically():
 	var outline := PackedVector2Array([
-		Vector2(0,-Setting.HALF_CONNECTOR_HEIGHT), #좌상
-		Vector2(data.length,-Setting.HALF_CONNECTOR_HEIGHT+data.delta_y), #우상
-		Vector2(data.length,Setting.HALF_CONNECTOR_HEIGHT+data.delta_y), #우하
-		Vector2(0,Setting.HALF_CONNECTOR_HEIGHT) #좌하
+		Vector2(0,-GameConstants.HALF_CONNECTOR_HEIGHT), #좌상
+		Vector2(data.length,-GameConstants.HALF_CONNECTOR_HEIGHT+data.delta_y), #우상
+		Vector2(data.length,GameConstants.HALF_CONNECTOR_HEIGHT+data.delta_y), #우하
+		Vector2(0,GameConstants.HALF_CONNECTOR_HEIGHT) #좌하
 	])
 	polygon.polygon = outline
 	connector_line.points = PackedVector2Array([
@@ -51,5 +51,5 @@ func set_editor_values(p_lane: Lane, s_keyframe: Keyframe, e_keyframe: Keyframe)
 	end_keyframe = e_keyframe
 	
 func set_editor_color(color: int):
-	polygon.modulate = Color(1,1,1) if color == -1 else Setting.PROCESSED_COLORS[color]
-	connector_line.modulate = Color(1,1,1) if color == -1 else Setting.LINE_COLORS[color]
+	polygon.modulate = Color(1,1,1) if color == -1 else GameColors.PROCESSED_COLORS[color]
+	connector_line.modulate = Color(1,1,1) if color == -1 else GameColors.LINE_COLORS[color]

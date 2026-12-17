@@ -78,13 +78,13 @@ func _ready() -> void:
 	PausedInputManager.pressed_d.connect(_on_pause_quit_pressed)
 
 	#채보 경로 설정
-	level_path = "res://Charts/Tutorial" if Setting.is_tutorial else Setting.selected_chart_dir 
+	level_path = "res://Charts/Tutorial" if GameSession.is_tutorial else GameSession.selected_chart_dir
 	
 	#noteHolder 생성
 	_setup_note_holders()
 	
 	#채보 파싱
-	levelData = ChartParser.parse(level_path, 0 if Setting.is_tutorial else Setting.selected_difficulty)
+	levelData = ChartParser.parse(level_path, GameSession.difficulty)
 	_apply_newbie_adjustments()
 	
 	#IngameDataManager 설정
@@ -111,22 +111,22 @@ func _ready() -> void:
 	sort_note_holders()
 	sound_manager.setup(levelData.noteDatas)
 
-	if Setting.judge_offset != 0.0:
+	if PlayerManager.gameplay.judge_offset != 0.0:
 		for noteData in levelData.noteDatas:
-			noteData.time -= Setting.judge_offset
-			noteData.end_time -= Setting.judge_offset
+			noteData.time -= PlayerManager.gameplay.judge_offset
+			noteData.end_time -= PlayerManager.gameplay.judge_offset
 	
 	cameraManager.set_triggers(levelData.triggers)
 	var stream = AudioStreamMP3.new()
 	stream.data = FileAccess.get_file_as_bytes(level_path + "/" +  levelData.metadata.music_path)
 	musicPlayer.stream = stream
-	if Setting.is_tutorial:
+	if GameSession.is_tutorial:
 		musicPlayer.volume_db = -80.0
 	
 		
 	
 	# 초기 캐릭터 및 판정선 생성
-	if (Setting.gamemode != Setting.GAMEMODE.Normal_Character):
+	if (GameSession.gamemode != GameEnums.GAMEMODE.Normal_Character):
 		$CharacterHolder/Line.visible = true
 	for lane in levelData.lanes:
 		if (lane.is_init):
@@ -162,7 +162,7 @@ func _get_audio_time_ms() -> float:
 		musicPlayer.get_playback_position()
 		+ AudioServer.get_time_since_last_mix()
 		- audio_output_latency_sec
-	) * 1000.0 + Setting.sound_offset
+	) * 1000.0 + PlayerManager.audio.sound_offset
 
 	# 오디오 스레드 측정값이 순간적으로 뒤로 움직이는 경우 이전 시각을 유지
 	audio_time_ms = max(audio_time_ms, last_audio_time_ms)
@@ -174,7 +174,7 @@ func _update_game_time() -> void:
 	var now_usec = Time.get_ticks_usec()
 
 	if not music_started:
-		if Setting.is_tutorial and (now_usec - time_start_tick_usec) / 1000.0 > 1000.0 and need_refresh_tutorial:
+		if GameSession.is_tutorial and (now_usec - time_start_tick_usec) / 1000.0 > 1000.0 and need_refresh_tutorial:
 			time_start_tick_usec = now_usec
 			need_refresh_tutorial = false
 
@@ -184,7 +184,7 @@ func _update_game_time() -> void:
 		# music_started 전환 시점까지는 시스템 시계를 유지해 두 시계의 경계를 연속적으로 만든다.
 		if not music_play_requested:
 			var start_delay_sec = AudioServer.get_time_to_next_mix() + audio_output_latency_sec
-			if time >= Setting.sound_offset - start_delay_sec * 1000.0:
+			if time >= PlayerManager.audio.sound_offset - start_delay_sec * 1000.0:
 				musicPlayer.play()
 				music_play_requested = true
 				music_clock_switch_usec = now_usec + roundi(start_delay_sec * 1000000.0)
@@ -198,7 +198,7 @@ func _update_game_time() -> void:
 
 
 func place_character(lane: Lane):
-	if (Setting.gamemode != Setting.GAMEMODE.Normal_Character):
+	if (GameSession.gamemode != GameEnums.GAMEMODE.Normal_Character):
 		return
 	var character = CHARACTER_SCENE.instantiate() as Character
 	character.set_lane(lane)
@@ -231,7 +231,7 @@ func _physics_process(_delta: float) -> void:
 			lane_index += 1
 			
 		character_holder.position = Vector2(PositionCalculator.get_posx_from_time_fast(time), cameraManager.position.y)
-		if (Setting.gamemode != Setting.GAMEMODE.Normal_Character):
+		if (GameSession.gamemode != GameEnums.GAMEMODE.Normal_Character):
 			lineSprite.scale = Vector2(0.01, 6.0) / camera.zoom.y
 		for character in characters:
 			if character.set_character_position(time):
@@ -245,7 +245,7 @@ func _physics_process(_delta: float) -> void:
 	
 
 func _setup_note_holders() -> void:
-	newbie_active = Setting.is_newbie_mode_active()
+	newbie_active = GameSession.is_newbie_mode_active()
 	_newbie_held_keys.fill(false)
 	noteHolders.clear()
 	for i in range(4):
@@ -284,7 +284,7 @@ func render_chart():
 	var previous_time = -1
 	var previous_note
 	var previous_lane = -1
-	var track_same_time_lines = Setting.same_time_note_line
+	var track_same_time_lines = PlayerManager.display.same_time_note_line
 	# 각 원소: {"time": float, "notes": Array} - time은 그룹의 기준(가장 먼저 들어온 노트) 시각
 	var same_time_notes: Array = []
 	for noteData in levelData.noteDatas:
@@ -294,7 +294,7 @@ func render_chart():
 		if track_same_time_lines:
 			var bucket = null
 			for b in same_time_notes:
-				if abs(b["time"] - noteData.time) < Setting.EPSILON:
+				if abs(b["time"] - noteData.time) < GameConstants.EPSILON:
 					bucket = b
 					break
 			if bucket == null:
@@ -302,14 +302,14 @@ func render_chart():
 				same_time_notes.append(bucket)
 			bucket["notes"].append(cur_note)
 		if (previous_time >= 0 and previous_lane == noteData.lane):
-			var prev_conn_start = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(previous_time) + Setting.NOTE_WIDTH / 2.0)
-			var prev_conn_end = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(noteData.time) - Setting.NOTE_WIDTH / 2.0)
-			if (Setting.gamemode == Setting.GAMEMODE.Suregi):
+			var prev_conn_start = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(previous_time) + GameConstants.NOTE_WIDTH / 2.0)
+			var prev_conn_end = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(noteData.time) - GameConstants.NOTE_WIDTH / 2.0)
+			if (GameSession.gamemode == GameEnums.GAMEMODE.Suregi):
 				var connector = place_suregi_connector(previous_note.get_data().color, noteData.color, prev_conn_start, prev_conn_end, \
-							previous_lane, true, previous_note, Vector2(Setting.NOTE_WIDTH / 2.0, 0))
+							previous_lane, true, previous_note, Vector2(GameConstants.NOTE_WIDTH / 2.0, 0))
 			else:
 				var connector = place_connector(-1, prev_conn_start, prev_conn_end, \
-							previous_lane, true, previous_note, Vector2(Setting.NOTE_WIDTH / 2.0, 0))
+							previous_lane, true, previous_note, Vector2(GameConstants.NOTE_WIDTH / 2.0, 0))
 	
 		previous_time = noteData.time
 		previous_lane = noteData.lane
@@ -319,26 +319,26 @@ func render_chart():
 			var end_pos_x = PositionCalculator.get_posx_from_time(noteData.end_time)
 			var marker = place_note(noteData, end_pos_x, true, cur_note)
 			var connector = place_connector(noteData.color, \
-							PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(noteData.time) + Setting.NOTE_WIDTH / 2.0), \
-							PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(noteData.end_time) - Setting.NOTE_WIDTH / 2.0), \
-							previous_lane, true, cur_note, Vector2(Setting.NOTE_WIDTH / 2.0, 0))
+							PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(noteData.time) + GameConstants.NOTE_WIDTH / 2.0), \
+							PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(noteData.end_time) - GameConstants.NOTE_WIDTH / 2.0), \
+							previous_lane, true, cur_note, Vector2(GameConstants.NOTE_WIDTH / 2.0, 0))
 			(cur_note as LongNote).set_target_connector(connector as Connector)
 			previous_time = noteData.end_time
 			previous_note = marker
 		
 		elif (noteData.type == 2): #JumpNote
 			var end_pos_x = PositionCalculator.get_posx_from_time(noteData.end_time)
-			match Setting.gamemode:
-				Setting.GAMEMODE.Normal_Character:
+			match GameSession.gamemode:
+				GameEnums.GAMEMODE.Normal_Character:
 					var marker = place_note(noteData, end_pos_x, true, cur_note)
 					# TODO: ARC_CONNECTOR_SCENE으로 Connector 만들기
 					previous_time = noteData.end_time
 					previous_note = marker
-				Setting.GAMEMODE.Normal_Line:
+				GameEnums.GAMEMODE.Normal_Line:
 					var marker = place_note(noteData, end_pos_x, true, cur_note)
 					previous_time = noteData.end_time
 					previous_note = marker
-				Setting.GAMEMODE.Suregi:
+				GameEnums.GAMEMODE.Suregi:
 					pass # previous_time/note를 점프 노트 시작으로 유지 → 다음 노트와 직선 연결
 			
 	for lane:Lane in levelData.lanes:
@@ -382,11 +382,11 @@ func place_note(data:NoteData, pos_x: float, p_is_marker:bool, parent: Node2D) -
 	note.set_line_scale()
 	if !p_is_marker:
 		var height = lane.get_height(data.time)
-		note.global_position = Vector2(pos_x, Setting.mirror_y(height))
+		note.global_position = Vector2(pos_x, PlayerManager.gameplay.mirror_y(height))
 		lane.adjust_keyframe(data.time, height)
 	else:
 		var height = lane.get_height(data.end_time)
-		note.global_position = Vector2(pos_x, Setting.mirror_y(height))
+		note.global_position = Vector2(pos_x, PlayerManager.gameplay.mirror_y(height))
 		lane.adjust_keyframe(data.end_time, height)
 	return note
 
@@ -399,7 +399,7 @@ func place_connector(p_color:int, start_time: float, end_time: float, lane: int,
 	var initial_end_time = connector.set_connector_data(p_color, start_time, end_time, Lane.find_lane(levelData.lanes, lane), first)
 
 	# 하나의 Connector 안에서 레인이 꺾이는 경우: 꺾이는 지점부터 새로운 Connector 생성
-	if (end_time - initial_end_time > Setting.EPSILON):
+	if (end_time - initial_end_time > GameConstants.EPSILON):
 		var following_connector = place_connector(p_color, initial_end_time, end_time, lane, false,\
 								  connector, Vector2(connector.data.length, connector.data.delta_y))
 
@@ -410,7 +410,7 @@ func place_connector(p_color:int, start_time: float, end_time: float, lane: int,
 	return connector
 
 func place_suregi_connector(p_color: int, next_color: int, start_time: float, end_time: float, lane: int, first: bool, parent:Node2D, p_pos:Vector2):
-	if Setting.suregi_connector_display == Setting.SUREGI_CONNECTOR_DISPLAY.Off or end_time - start_time <= 0:
+	if PlayerManager.display.suregi_connector_display == GameEnums.SUREGI_CONNECTOR_DISPLAY.Off or end_time - start_time <= 0:
 		return
 	var connector := SUREGI_CONNECTOR_SCENE.instantiate() as SuregiConnector
 	connector.next_color = next_color
@@ -422,33 +422,33 @@ func place_suregi_connector(p_color: int, next_color: int, start_time: float, en
 # 레인의 첫 번째 노트 이전의 Connector 생성. 첫 번째 노트가 없으면 패스
 func place_initial_connector(lane: Lane):
 	var start_time = -2 * COUNTDOWN_TIME if lane.is_init else lane.keyframes[0].kf.x
-	var end_time = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(lane.notes[0].get_data().time) - Setting.NOTE_WIDTH / 2.0) if !lane.notes.is_empty() else lane.keyframes[-1].kf.x
-	if (Setting.gamemode == Setting.GAMEMODE.Suregi):
+	var end_time = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(lane.notes[0].get_data().time) - GameConstants.NOTE_WIDTH / 2.0) if !lane.notes.is_empty() else lane.keyframes[-1].kf.x
+	if (GameSession.gamemode == GameEnums.GAMEMODE.Suregi):
 		var first_color: int = lane.notes[0].get_data().color if not lane.notes.is_empty() else -1
-		place_suregi_connector(-1, first_color, start_time, end_time, lane.lane_index, false, self, Vector2(PositionCalculator.get_posx_from_time(start_time),Setting.mirror_y(lane.keyframes[0].kf.y)))
+		place_suregi_connector(-1, first_color, start_time, end_time, lane.lane_index, false, self, Vector2(PositionCalculator.get_posx_from_time(start_time),PlayerManager.gameplay.mirror_y(lane.keyframes[0].kf.y)))
 	else:
-		place_connector(-1, start_time, end_time, lane.lane_index, false, self, Vector2(PositionCalculator.get_posx_from_time(start_time),Setting.mirror_y(lane.keyframes[0].kf.y)))
+		place_connector(-1, start_time, end_time, lane.lane_index, false, self, Vector2(PositionCalculator.get_posx_from_time(start_time),PlayerManager.gameplay.mirror_y(lane.keyframes[0].kf.y)))
 	
 
 # 레인의 마지막 노트 이후의 Connector 생성 또는 노트가 없는 레인의 Connector 생성
 func place_final_connector(lane: Lane):
 	if (!lane.notes.is_empty()):
 		var last_note_time = lane.notes[-1].get_data().end_time #find last note or marker
-		var connector_time = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(last_note_time) + Setting.NOTE_WIDTH / 2.0)
+		var connector_time = PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(last_note_time) + GameConstants.NOTE_WIDTH / 2.0)
 		if lane.keyframes[-1].kf.x > connector_time:
-			if (Setting.gamemode == Setting.GAMEMODE.Suregi):
+			if (GameSession.gamemode == GameEnums.GAMEMODE.Suregi):
 				var final_connector = place_suregi_connector(lane.notes[-1].get_data().color, -1, connector_time, lane.keyframes[-1].kf.x, lane.lane_index, true,\
-								  self,  Vector2(PositionCalculator.get_posx_from_time(connector_time), Setting.mirror_y(lane.get_height(last_note_time))))
+								  self,  Vector2(PositionCalculator.get_posx_from_time(connector_time), PlayerManager.gameplay.mirror_y(lane.get_height(last_note_time))))
 			else:
 				var final_connector = place_connector(-1, connector_time, lane.keyframes[-1].kf.x, lane.lane_index, true,\
-								  self,  Vector2(PositionCalculator.get_posx_from_time(connector_time), Setting.mirror_y(lane.get_height(last_note_time))))
+								  self,  Vector2(PositionCalculator.get_posx_from_time(connector_time), PlayerManager.gameplay.mirror_y(lane.get_height(last_note_time))))
 	else:
-		if (Setting.gamemode == Setting.GAMEMODE.Suregi):
+		if (GameSession.gamemode == GameEnums.GAMEMODE.Suregi):
 			# 노트가 없는 레인은 place_initial_connector에서 이미 연결선을 생성했다.
 			return
 		else:
 			var final_connector = place_connector(-1, lane.keyframes[0].kf.x, lane.keyframes[-1].kf.x, lane.lane_index, false,\
-							  self, Vector2(PositionCalculator.get_posx_from_time(lane.keyframes[0].kf.x), Setting.mirror_y(lane.keyframes[0].kf.y)))
+							  self, Vector2(PositionCalculator.get_posx_from_time(lane.keyframes[0].kf.x), PlayerManager.gameplay.mirror_y(lane.keyframes[0].kf.y)))
 
 # 생성된 노트를 레인의 노트 큐에 할당
 func assign_note(note: Note):
@@ -469,8 +469,8 @@ func assign_note(note: Note):
 
 func end_game():
 	game_finished = true
-	if (Setting.is_tutorial):
-		Setting.is_tutorial = false
+	if (GameSession.is_tutorial):
+		GameSession.is_tutorial = false
 	PositionCalculator.reset()
 	$IngameDataManager.on_song_end(level_path)
 	var result = $IngameDataManager.get_result_data()
@@ -511,7 +511,7 @@ func _on_released(p_color:int, is_left: bool):
 #================================== 일시정지 =================================
 
 func _on_pressed_esc():
-	if game_finished or get_tree().paused or Setting.is_tutorial:
+	if game_finished or get_tree().paused or GameSession.is_tutorial:
 		return
 	var pause_time = get_chart_time_ms()
 	if pause_time < 0:
@@ -551,7 +551,7 @@ func _start_resume_catchup(resume_target: float) -> void:
 	PositionCalculator.reset_monotonic_index()
 	cameraManager.reset_trigger_state()
 	musicPlayer.volume_db = -80.0
-	if resume_target < Setting.sound_offset:
+	if resume_target < PlayerManager.audio.sound_offset:
 		# 되감기 목표가 곡 시작 전이면 카운트다운 시계로 돌아간 뒤,
 		# 출력 지연을 고려해 음악 재생을 다시 예약한다.
 		music_started = false
@@ -560,7 +560,7 @@ func _start_resume_catchup(resume_target: float) -> void:
 		time_offset = resume_target
 		last_audio_time_ms = -1.0e20
 	else:
-		var seek_pos = (resume_target - Setting.sound_offset) / 1000.0
+		var seek_pos = (resume_target - PlayerManager.audio.sound_offset) / 1000.0
 		musicPlayer.play(seek_pos)
 		music_started = true
 		music_play_requested = false

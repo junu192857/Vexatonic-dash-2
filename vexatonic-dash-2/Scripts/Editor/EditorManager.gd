@@ -27,7 +27,7 @@ var sorted_bpm: Array
 var pressing_keys: Dictionary[String, bool] = {"shift": false, "c": false}
 
 var editor_ready = false
-#Editor에서 Setting.speed는 1인 것으로 가정
+#Editor에서 GameSession.speed는 1인 것으로 가정
 func _ready():
 	InputManager.mouse_left_pressed.connect(_on_put_note)
 	InputManager.mouse_right_toggled.connect(_on_right_toggled)
@@ -86,7 +86,7 @@ func set_initial_value():
 	add_initial_trigger(Trigger.TYPE.BPM, bpm)
 	add_initial_trigger(Trigger.TYPE.Speed, 1.0)
 	
-	levelData.triggers.append(EditorTrigger.new(Trigger.TYPE.BPM, Setting.INFINITE, 60.0, 0.0, 0.0))
+	levelData.triggers.append(EditorTrigger.new(Trigger.TYPE.BPM, GameConstants.INFINITE, 60.0, 0.0, 0.0))
 	
 	chart_loaded = false
 
@@ -212,7 +212,7 @@ func place_bar_lines():
 				put_line(x, false)
 			snap_count += 1
 			time += snap_duration
-			if time >= bpm_end_time - Setting.EPSILON:
+			if time >= bpm_end_time - GameConstants.EPSILON:
 				break
 		
 		var x = PositionCalculator.get_posx_from_time(bpm_end_time)
@@ -394,8 +394,8 @@ func update_preview(selected: int):
 				cancel_put_something()
 			else:
 				print("REAL snapped_x: %f" % snapped_x)
-				var connector_start_x = long_start_pos.x + Setting.NOTE_WIDTH / 2.0
-				var connector_end_x = snapped_x - Setting.NOTE_WIDTH / 2.0
+				var connector_start_x = long_start_pos.x + GameConstants.NOTE_WIDTH / 2.0
+				var connector_end_x = snapped_x - GameConstants.NOTE_WIDTH / 2.0
 				var existing_marker = null
 				var existing_connector = null
 				for child in preview.get_children():
@@ -544,8 +544,8 @@ func generate_preview(selected: int) -> Node2D:
 			my_preview.position = long_start_pos
 			my_preview.set_color(selected_color)
 			
-			var connector_start_x = long_start_pos.x + Setting.NOTE_WIDTH / 2.0
-			var connector_end_x = snapped_x - Setting.NOTE_WIDTH / 2.0
+			var connector_start_x = long_start_pos.x + GameConstants.NOTE_WIDTH / 2.0
+			var connector_end_x = snapped_x - GameConstants.NOTE_WIDTH / 2.0
 			if connector_end_x > connector_start_x:
 				var points = [connector_start_x]
 				for kf in target_lane.keyframes:
@@ -637,7 +637,7 @@ func generate_modify_preview():
 					adjusted_y = mouse_pos.y
 				var new_keyframe = Keyframe.new(PositionCalculator.get_time_from_posx(snapped_x), adjusted_y)
 				new_keyframe.set_lane(target_lane.lane_index)
-				if snapped_x > prev_x + Setting.EPSILON and snapped_x < next_x - Setting.EPSILON:
+				if snapped_x > prev_x + GameConstants.EPSILON and snapped_x < next_x - GameConstants.EPSILON:
 					if previous_connector:
 						previous_connector.end_keyframe = new_keyframe
 						previous_connector.set_data_from_keyframes()
@@ -775,20 +775,20 @@ func find_lane_placing_case() -> LanePlacingCase:
 		var lane_x_end = PositionCalculator.get_posx_from_time(lane.keyframes[-1].kf.x)
 		if snapped_x >= lane_x_start and mouse_pos.x > lane_x_start and snapped_x < lane_x_end and mouse_pos.x <= lane_x_end:
 			var lane_y = lane.get_height(PositionCalculator.get_time_from_posx(mouse_pos.x))
-			if abs(lane_y - mouse_pos.y) <= Setting.HALF_CONNECTOR_HEIGHT:
+			if abs(lane_y - mouse_pos.y) <= GameConstants.HALF_CONNECTOR_HEIGHT:
 				set_target_lane(lane)
 				return LanePlacingCase.Case2
 
 	# Case 3 체크
 	var closest_lane: Lane = null
-	var closest_dist: float = Setting.INFINITE
+	var closest_dist: float = GameConstants.INFINITE
 
 	for lane in levelData.lanes:
 		var lane_x_end = PositionCalculator.get_posx_from_time(lane.keyframes[-1].kf.x)
 		if mouse_pos.x > lane_x_end:
 			if camera_left < lane_x_end:
 				var lane_y_end = lane.keyframes[-1].kf.y
-				if abs(lane_y_end - mouse_pos.y) <= Setting.HALF_CONNECTOR_HEIGHT:
+				if abs(lane_y_end - mouse_pos.y) <= GameConstants.HALF_CONNECTOR_HEIGHT:
 					var dist = mouse_pos.x - lane_x_end
 					if dist < closest_dist:
 						closest_dist = dist
@@ -807,24 +807,24 @@ func find_lane_placing_case() -> LanePlacingCase:
 func find_trigger_placing_avilable() -> bool:
 	if (current_state == EditorState.Ready and selected_note == NoteSelection.BPMTrigger):
 		for i: Trigger in sorted_bpm:
-			if (abs(i.start - PositionCalculator.get_time_from_posx(snapped_x)) < Setting.EPSILON):
+			if (abs(i.start - PositionCalculator.get_time_from_posx(snapped_x)) < GameConstants.EPSILON):
 				return false
-		return snapped_x > Setting.EPSILON
+		return snapped_x > GameConstants.EPSILON
 	elif (selected_note == NoteSelection.ModifyTrigger and target_trigger.type == Trigger.TYPE.BPM):
 		for i: Trigger in sorted_bpm:
-			if (abs(i.start - PositionCalculator.get_time_from_posx(snapped_x)) < Setting.EPSILON and i != target_trigger):
+			if (abs(i.start - PositionCalculator.get_time_from_posx(snapped_x)) < GameConstants.EPSILON and i != target_trigger):
 				return false
-		return snapped_x > Setting.EPSILON
+		return snapped_x > GameConstants.EPSILON
 	elif (current_state == EditorState.Ready and selected_note == NoteSelection.SpeedTrigger):
 		for i: Trigger in levelData.triggers.filter(func(a): return a.type == Trigger.TYPE.Speed):
-			if (abs(i.start - PositionCalculator.get_time_from_posx(snapped_x)) < Setting.EPSILON):
+			if (abs(i.start - PositionCalculator.get_time_from_posx(snapped_x)) < GameConstants.EPSILON):
 				return false
-		return snapped_x > Setting.EPSILON
+		return snapped_x > GameConstants.EPSILON
 	elif (selected_note == NoteSelection.ModifyTrigger and target_trigger.type == Trigger.TYPE.Speed):
 		for i: Trigger in levelData.triggers.filter(func(a): return a.type == Trigger.TYPE.Speed):
-			if (abs(i.start - PositionCalculator.get_time_from_posx(snapped_x)) < Setting.EPSILON and i != target_trigger):
+			if (abs(i.start - PositionCalculator.get_time_from_posx(snapped_x)) < GameConstants.EPSILON and i != target_trigger):
 				return false
-		return snapped_x > Setting.EPSILON
+		return snapped_x > GameConstants.EPSILON
 	else:
 		return true
 
@@ -838,12 +838,12 @@ func find_note_placing_available() -> bool:
 			var delta_start = lane_x_start - snapped_x
 			var delta_end = snapped_x - lane_x_end
 			if (0 < delta_start and delta_start < snapped_x):
-				snapped_x += Setting.EPSILON
-			elif (0 < delta_end and delta_end < Setting.EPSILON):
-				snapped_x -= Setting.EPSILON
+				snapped_x += GameConstants.EPSILON
+			elif (0 < delta_end and delta_end < GameConstants.EPSILON):
+				snapped_x -= GameConstants.EPSILON
 			if snapped_x >= lane_x_start and snapped_x <= lane_x_end:
 				var lane_y = lane.get_height(PositionCalculator.get_time_from_posx(snapped_x))
-				if abs(lane_y - mouse_pos.y) <= Setting.HALF_CONNECTOR_HEIGHT:
+				if abs(lane_y - mouse_pos.y) <= GameConstants.HALF_CONNECTOR_HEIGHT:
 					set_target_lane(lane)
 					return true
 	#Placing 단계: 오직 target_lane 안에서만 판정함
@@ -853,9 +853,9 @@ func find_note_placing_available() -> bool:
 		var delta_start = lane_x_start - snapped_x
 		var delta_end = snapped_x - lane_x_end
 		if (0 < delta_start and delta_start < snapped_x):
-			snapped_x += Setting.EPSILON
-		elif (0 < delta_end and delta_end < Setting.EPSILON):
-			snapped_x -= Setting.EPSILON
+			snapped_x += GameConstants.EPSILON
+		elif (0 < delta_end and delta_end < GameConstants.EPSILON):
+			snapped_x -= GameConstants.EPSILON
 		if snapped_x >= lane_x_start and snapped_x <= lane_x_end:
 			return true
 	return false
@@ -863,12 +863,12 @@ func find_note_placing_available() -> bool:
 
 func find_longNote_placing_available() -> bool:
 	print("Finding..")
-	if (long_start_pos.x >= snapped_x - Setting.EPSILON):
+	if (long_start_pos.x >= snapped_x - GameConstants.EPSILON):
 		return false
 	var lane_x_end = PositionCalculator.get_posx_from_time(target_lane.keyframes[-1].kf.x)
 	var delta = snapped_x - lane_x_end
-	if (0 < delta and delta < Setting.EPSILON):
-		snapped_x -= Setting.EPSILON
+	if (0 < delta and delta < GameConstants.EPSILON):
+		snapped_x -= GameConstants.EPSILON
 		print("Adjusted snapped_x. new x is %f and new time is %f" % [snapped_x, PositionCalculator.get_time_from_posx(snapped_x)])
 	if (snapped_x > lane_x_end):
 		return false
@@ -1267,12 +1267,12 @@ func adjust_longNote_connector(note: ENote, start_time: float, end_time: float):
 			marker = child
 	
 	# connector 새로 찍기
-	var connector_start_x = PositionCalculator.get_posx_from_time(start_time) + Setting.NOTE_WIDTH / 2.0
-	var connector_end_x = PositionCalculator.get_posx_from_time(end_time) - Setting.NOTE_WIDTH / 2.0
+	var connector_start_x = PositionCalculator.get_posx_from_time(start_time) + GameConstants.NOTE_WIDTH / 2.0
+	var connector_end_x = PositionCalculator.get_posx_from_time(end_time) - GameConstants.NOTE_WIDTH / 2.0
 	if connector_start_x < connector_end_x:
 		var points = [connector_start_x]
 		for kf in target_lane.keyframes:
-			if kf.kf.x > start_time + PositionCalculator.get_time_from_posx(Setting.NOTE_WIDTH) and kf.kf.x < end_time:
+			if kf.kf.x > start_time + PositionCalculator.get_time_from_posx(GameConstants.NOTE_WIDTH) and kf.kf.x < end_time:
 				points.append(PositionCalculator.get_posx_from_time(kf.kf.x))
 			if kf.kf.x > end_time:
 				break
@@ -1348,7 +1348,7 @@ func open_save_panel():
 	if (chart_loaded):
 		savePanel.get_node("OnlyForNewSave").visible = false
 		savePanel.get_node("OnlyForLoaded").visible = true
-		savePanel.get_node("OnlyForLoaded/Label").text = "Do you want to save %s %s?" % [levelData.metadata.name, Setting.DIFFICULTY_NAMES[save_difficulty]]
+		savePanel.get_node("OnlyForLoaded/Label").text = "Do you want to save %s %s?" % [levelData.metadata.name, GameConstants.DIFFICULTY_NAMES[save_difficulty]]
 
 func quit_save_panel():
 	savePanel.visible = false
@@ -1388,7 +1388,7 @@ func save_chart():
 			DirAccess.copy_absolute(music_path, dir_path + "/" + levelData.metadata.music_path)
 		
 			
-		var difficulty_name = Setting.DIFFICULTY_NAMES[save_difficulty]
+		var difficulty_name = GameConstants.DIFFICULTY_NAMES[save_difficulty]
 		chart_path = dir_path + "/" + difficulty_name + ".txt"
 	
 	# 채보 파일 저장
@@ -1400,7 +1400,7 @@ func save_chart():
 	
 	# BPM 저장
 	for trigger in _update_sorted_bpm_triggers():
-		if (trigger.start != Setting.INFINITE):
+		if (trigger.start != GameConstants.INFINITE):
 			file.store_line("BPM %f %f 0 %f" % [trigger.start, trigger.c, trigger.node.global_position.y])
 	
 	# LANE 저장
@@ -1476,11 +1476,11 @@ func select_chart(path: String):
 	
 	
 	match chart_path.get_file():
-		Setting.DIFFICULTY_NAMES[0] + ".txt":
+		GameConstants.DIFFICULTY_NAMES[0] + ".txt":
 			save_difficulty = 0
-		Setting.DIFFICULTY_NAMES[1] + ".txt":
+		GameConstants.DIFFICULTY_NAMES[1] + ".txt":
 			save_difficulty = 1
-		Setting.DIFFICULTY_NAMES[2] + ".txt":
+		GameConstants.DIFFICULTY_NAMES[2] + ".txt":
 			save_difficulty = 2
 		_:
 			save_difficulty = -1
@@ -1490,7 +1490,7 @@ func select_chart(path: String):
 		loadPanel.get_node("LoadButton").visible = false
 		return
 			
-	loadPanel.get_node("NameLabel").text = "Chart: " + levelData.metadata.name + " " + Setting.DIFFICULTY_NAMES[save_difficulty]
+	loadPanel.get_node("NameLabel").text = "Chart: " + levelData.metadata.name + " " + GameConstants.DIFFICULTY_NAMES[save_difficulty]
 	loadPanel.get_node("MusicLabel").text = "Song: " + levelData.metadata.music_path
 	loadPanel.get_node("LengthLabel").text = "Length: " + str(levelData.metadata.length / 1000)
 	loadPanel.get_node("LoadButton").visible = true
@@ -1500,7 +1500,7 @@ func finish_load_chart():
 	parse(chart_path)
 	chart_loaded = true
 	loadPanel.visible = false
-	levelData.triggers.append(EditorTrigger.new(Trigger.TYPE.BPM, Setting.INFINITE, 60.0, 0.0, 0.0))
+	levelData.triggers.append(EditorTrigger.new(Trigger.TYPE.BPM, GameConstants.INFINITE, 60.0, 0.0, 0.0))
 	initiate_editor()
 	place_bar_lines()
 	
@@ -1533,12 +1533,12 @@ func parse(chart_path: String):
 		lane.add_note(note)
 
 		if (noteData.type in [1, 2]):
-			var connector_start_x = PositionCalculator.get_posx_from_time(noteData.time) + Setting.NOTE_WIDTH / 2.0
-			var connector_end_x = PositionCalculator.get_posx_from_time(noteData.end_time) - Setting.NOTE_WIDTH / 2.0
+			var connector_start_x = PositionCalculator.get_posx_from_time(noteData.time) + GameConstants.NOTE_WIDTH / 2.0
+			var connector_end_x = PositionCalculator.get_posx_from_time(noteData.end_time) - GameConstants.NOTE_WIDTH / 2.0
 			if connector_start_x < connector_end_x:
 				var points = [connector_start_x]
 				for kf in lane.keyframes:
-					if kf.kf.x > noteData.time + PositionCalculator.get_time_from_posx(Setting.NOTE_WIDTH) and kf.kf.x < noteData.end_time:
+					if kf.kf.x > noteData.time + PositionCalculator.get_time_from_posx(GameConstants.NOTE_WIDTH) and kf.kf.x < noteData.end_time:
 						points.append(PositionCalculator.get_posx_from_time(kf.kf.x))
 					if kf.kf.x > noteData.end_time:
 						break
@@ -1682,8 +1682,8 @@ func find_target_keyframe():
 		for kf in lane.keyframes:
 			var kf_x = PositionCalculator.get_posx_from_time(kf.kf.x)
 			var kf_y = kf.kf.y
-			if abs(snapped_x - kf_x) <= Setting.HALF_CONNECTOR_HEIGHT and \
-			   abs(mouse_pos.y - kf_y) <= Setting.HALF_CONNECTOR_HEIGHT:
+			if abs(snapped_x - kf_x) <= GameConstants.HALF_CONNECTOR_HEIGHT and \
+			   abs(mouse_pos.y - kf_y) <= GameConstants.HALF_CONNECTOR_HEIGHT:
 				set_target_lane(lane)
 				return kf
 	
@@ -1693,7 +1693,7 @@ func find_target_keyframe():
 		var lane_x_end = PositionCalculator.get_posx_from_time(lane.keyframes[-1].kf.x)
 		if snapped_x >= lane_x_start and mouse_pos.x > lane_x_start and snapped_x < lane_x_end and mouse_pos.x <= lane_x_end:
 			var lane_y = lane.get_height(PositionCalculator.get_time_from_posx(snapped_x))
-			if abs(lane_y - mouse_pos.y) <= Setting.HALF_CONNECTOR_HEIGHT:
+			if abs(lane_y - mouse_pos.y) <= GameConstants.HALF_CONNECTOR_HEIGHT:
 				set_target_lane(lane)
 				var new_kf = Keyframe.new(PositionCalculator.get_time_from_posx(snapped_x), lane_y)
 				return new_kf
@@ -1713,19 +1713,19 @@ func find_target_note() -> Variant:
 		var note_y = lane.get_height(noteData.time)
 		
 		if noteData.type == 0:  # 단노트
-			if abs(mouse_pos.x - note_x) <= Setting.NOTE_WIDTH and \
-			   abs(mouse_pos.y - note_y) <= Setting.HALF_CONNECTOR_HEIGHT:
+			if abs(mouse_pos.x - note_x) <= GameConstants.NOTE_WIDTH and \
+			   abs(mouse_pos.y - note_y) <= GameConstants.HALF_CONNECTOR_HEIGHT:
 				target_lane = lane
 				return find_enote_by_data(lane, noteData)
 		else:  # 롱노트
 			var end_x = PositionCalculator.get_posx_from_time(noteData.end_time)
 			var end_y = lane.get_height(noteData.end_time)
-			if abs(mouse_pos.x - note_x) <= Setting.NOTE_WIDTH and \
-			   abs(mouse_pos.y - note_y) <= Setting.HALF_CONNECTOR_HEIGHT:
+			if abs(mouse_pos.x - note_x) <= GameConstants.NOTE_WIDTH and \
+			   abs(mouse_pos.y - note_y) <= GameConstants.HALF_CONNECTOR_HEIGHT:
 				target_lane = lane
 				return find_enote_by_data(lane, noteData)
-			elif abs(mouse_pos.x - end_x) <= Setting.NOTE_WIDTH and \
-				 abs(mouse_pos.y - end_y) <= Setting.HALF_CONNECTOR_HEIGHT:
+			elif abs(mouse_pos.x - end_x) <= GameConstants.NOTE_WIDTH and \
+				 abs(mouse_pos.y - end_y) <= GameConstants.HALF_CONNECTOR_HEIGHT:
 				target_lane = lane
 				return find_enote_by_data(lane, noteData).get_marker()
 	
@@ -1737,12 +1737,12 @@ func find_target_trigger():
 	
 	for triggerData: EditorTrigger in levelData.triggers:
 		var trigger_position = triggerData.get_editor_position()
-		if (trigger_position.x < Setting.EPSILON):
+		if (trigger_position.x < GameConstants.EPSILON):
 			continue
 		if trigger_position.x < camera_left or trigger_position.x > camera_right:
 			continue
 		var distance = trigger_position.distance_to(mouse_pos)
-		if distance > 2 * Setting.HALF_CONNECTOR_HEIGHT:
+		if distance > 2 * GameConstants.HALF_CONNECTOR_HEIGHT:
 			continue
 		return triggerData
 	return null

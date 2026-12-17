@@ -19,8 +19,8 @@ func _init(p_index: int, p_is_init: bool):
 
 func adjust_keyframe(note_time: float, note_height: float):
 	var note_posx = PositionCalculator.get_posx_from_time(note_time)
-	var first_time = PositionCalculator.get_time_from_posx(note_posx - Setting.NOTE_WIDTH / 2.0)
-	var second_time = PositionCalculator.get_time_from_posx(note_posx + Setting.NOTE_WIDTH / 2.0)
+	var first_time = PositionCalculator.get_time_from_posx(note_posx - GameConstants.NOTE_WIDTH / 2.0)
+	var second_time = PositionCalculator.get_time_from_posx(note_posx + GameConstants.NOTE_WIDTH / 2.0)
 	var first_keyframe = Keyframe.new(first_time, note_height)
 	var second_keyframe = Keyframe.new(second_time, note_height)
 	var deleted = delete_middle_keyframe(first_time, second_time)
@@ -28,20 +28,20 @@ func adjust_keyframe(note_time: float, note_height: float):
 	insert_keyframe(second_keyframe)
 	if (deleted != null):
 		if (deleted.kf.y != note_height):
-			var deleted2 = delete_middle_keyframe(second_time, second_time + Setting.EPSILON)
+			var deleted2 = delete_middle_keyframe(second_time, second_time + GameConstants.EPSILON)
 			if deleted2 != null:
-				insert_keyframe(Keyframe.new(second_time + Setting.EPSILON, deleted2.kf.y))
+				insert_keyframe(Keyframe.new(second_time + GameConstants.EPSILON, deleted2.kf.y))
 			else:
-				insert_keyframe(Keyframe.new(second_time + Setting.EPSILON, deleted.kf.y))
+				insert_keyframe(Keyframe.new(second_time + GameConstants.EPSILON, deleted.kf.y))
 
 func add_keyframe(keyframe: Keyframe):
-	delete_middle_keyframe(keyframe.kf.x - Setting.EPSILON, keyframe.kf.x + Setting.EPSILON)
+	delete_middle_keyframe(keyframe.kf.x - GameConstants.EPSILON, keyframe.kf.x + GameConstants.EPSILON)
 	keyframe.set_lane(lane_index)
 	keyframes.append(keyframe)
 
 func insert_keyframe(keyframe: Keyframe):
 	var time = keyframe.kf.x
-	delete_middle_keyframe(time - Setting.EPSILON, time + Setting.EPSILON)
+	delete_middle_keyframe(time - GameConstants.EPSILON, time + GameConstants.EPSILON)
 	keyframe.set_lane(lane_index)
 	for i in range(keyframes.size()):
 		if keyframes[i].kf.x > time:
@@ -84,8 +84,8 @@ func get_height(time_ms: float) -> float:
 	if time_ms < keyframes[0].kf.x:
 		var delta = keyframes[0].kf.x - time_ms
 		if (!is_init):
-			if 0 < delta and delta < Setting.EPSILON:
-				time_ms += Setting.EPSILON
+			if 0 < delta and delta < GameConstants.EPSILON:
+				time_ms += GameConstants.EPSILON
 			else:
 				push_error("ERROR: 레인 %d 시작 전에는 높이를 찾을 수 없습니다. (time: %sms)" % [lane_index, time_ms])
 				return 0.0
@@ -94,8 +94,8 @@ func get_height(time_ms: float) -> float:
 
 	if time_ms > keyframes[-1].kf.x:
 		var delta = time_ms - keyframes[-1].kf.x
-		if 0 < delta and delta < Setting.EPSILON:
-			time_ms -= Setting.EPSILON
+		if 0 < delta and delta < GameConstants.EPSILON:
+			time_ms -= GameConstants.EPSILON
 		else:
 			push_error("ERROR: 레인 %d 종료 후에는 높이를 찾을 수 없습니다. (last_lane_time: %s) (time: %sms)" % [lane_index, keyframes[-1].kf.x, time_ms])
 			return 0.0

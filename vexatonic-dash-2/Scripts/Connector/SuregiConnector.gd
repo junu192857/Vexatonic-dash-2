@@ -14,35 +14,35 @@ func set_connector_data(p_color:int, start_time, end_time, p_lane: Lane, first: 
 	lane = p_lane
 	var start_height
 	if p_lane != null:
-		start_height = Setting.mirror_y(p_lane.get_height(PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(start_time) - Setting.NOTE_WIDTH))) if first else \
-					   Setting.mirror_y(p_lane.get_height(start_time))
+		start_height = PlayerManager.gameplay.mirror_y(p_lane.get_height(PositionCalculator.get_time_from_posx(PositionCalculator.get_posx_from_time(start_time) - GameConstants.NOTE_WIDTH))) if first else \
+					   PlayerManager.gameplay.mirror_y(p_lane.get_height(start_time))
 
 	line.add_point(Vector2.ZERO)
 # 다음 keyframe이 나오기 전까지만 찍도록 end_time 조정
 	for kf in p_lane.keyframes:
 		if (kf.kf.x > start_time):
 			if kf.kf.x >= end_time:
-				line.add_point(Vector2(PositionCalculator.get_posx_from_time(end_time) - PositionCalculator.get_posx_from_time(start_time), Setting.mirror_y(p_lane.get_height(end_time)) - start_height))
+				line.add_point(Vector2(PositionCalculator.get_posx_from_time(end_time) - PositionCalculator.get_posx_from_time(start_time), PlayerManager.gameplay.mirror_y(p_lane.get_height(end_time)) - start_height))
 				break
 			else:
-				line.add_point(Vector2(PositionCalculator.get_posx_from_time(kf.kf.x) - PositionCalculator.get_posx_from_time(start_time), Setting.mirror_y(kf.kf.y) - start_height))
+				line.add_point(Vector2(PositionCalculator.get_posx_from_time(kf.kf.x) - PositionCalculator.get_posx_from_time(start_time), PlayerManager.gameplay.mirror_y(kf.kf.y) - start_height))
 
 
-	data = ConnectorData.new(p_color, PositionCalculator.get_posx_from_time(end_time) - PositionCalculator.get_posx_from_time(start_time), Setting.mirror_y(p_lane.get_height(end_time)) - start_height)
+	data = ConnectorData.new(p_color, PositionCalculator.get_posx_from_time(end_time) - PositionCalculator.get_posx_from_time(start_time), PlayerManager.gameplay.mirror_y(p_lane.get_height(end_time)) - start_height)
 	set_color()
 	return end_time
 
 func set_color():
 	line.gradient = null
 	line.modulate = Color.WHITE
-	visible = Setting.suregi_connector_display != Setting.SUREGI_CONNECTOR_DISPLAY.Off
+	visible = PlayerManager.display.suregi_connector_display != GameEnums.SUREGI_CONNECTOR_DISPLAY.Off
 
-	match Setting.suregi_connector_display:
-		Setting.SUREGI_CONNECTOR_DISPLAY.Previous:
+	match PlayerManager.display.suregi_connector_display:
+		GameEnums.SUREGI_CONNECTOR_DISPLAY.Previous:
 			line.modulate = _note_color(data.color)
-		Setting.SUREGI_CONNECTOR_DISPLAY.Next:
+		GameEnums.SUREGI_CONNECTOR_DISPLAY.Next:
 			line.modulate = _note_color(next_color)
-		Setting.SUREGI_CONNECTOR_DISPLAY.Blend:
+		GameEnums.SUREGI_CONNECTOR_DISPLAY.Blend:
 			if data.color == -1:
 				line.modulate = _note_color(next_color)
 			elif next_color == -1 or data.color == next_color:
@@ -54,7 +54,7 @@ func set_color():
 
 
 static func _note_color(color_index: int) -> Color:
-	return Color.WHITE if color_index == -1 else Setting.UNPROCESSED_COLORS[color_index]
+	return Color.WHITE if color_index == -1 else GameColors.UNPROCESSED_COLORS[color_index]
 
 
 static func _get_blend_gradient(previous: int, next: int) -> Gradient:

@@ -43,7 +43,7 @@ func set_camera_zoom():
 	camera.zoom = Vector2.ONE * (triggered_delta_zoom + temp_delta_zoom)
 
 func set_camera_position():
-	if (Setting.gamemode == Setting.GAMEMODE.Suregi):
+	if (GameSession.gamemode == GameEnums.GAMEMODE.Suregi):
 		camera.rotation = deg_to_rad(90)
 		var vp_height = get_viewport().get_visible_rect().size.y / camera.zoom.y
 		camera.position = Vector2(vp_height * 0.2, 0.0)
@@ -101,7 +101,7 @@ func _apply_triggers(time: float) -> void:
 		_trigger_progress[i] = new_progress
 		match tr.type:
 			Trigger.TYPE.Move:
-				var move_c = Setting.mirror_y(tr.c)
+				var move_c = PlayerManager.gameplay.mirror_y(tr.c)
 				if (new_progress == 1.0):
 					triggered_delta_position.y += move_c
 				else:
@@ -145,7 +145,7 @@ func _snapshot_initial(i: int) -> void:
 # 판정선 중앙 위치 반환 (Camera2D 로컬 좌표)
 func _get_rotation_pivot() -> Vector2:
 	var vp = get_viewport().get_visible_rect().size
-	if Setting.gamemode == Setting.GAMEMODE.Suregi:
+	if GameSession.gamemode == GameEnums.GAMEMODE.Suregi:
 		return Vector2(vp.x * 0.5 / camera.zoom.x, vp.y * 0.7 / camera.zoom.y)
 	else:
 		return Vector2(vp.x * 0.2 / camera.zoom.x, vp.y * 0.5 / camera.zoom.y)
@@ -163,7 +163,7 @@ func scrub_to(time: float) -> void:
 		var progress = 1.0 if tr.t <= 0.0 else clampf((time - tr.start) / tr.t, 0.0, 1.0)
 		match tr.type:
 			Trigger.TYPE.Move:
-				delta_y += Setting.mirror_y(tr.c) * progress
+				delta_y += PlayerManager.gameplay.mirror_y(tr.c) * progress
 			Trigger.TYPE.Rotate:
 				delta_rotation += deg_to_rad(tr.c) * progress
 			Trigger.TYPE.Zoom:

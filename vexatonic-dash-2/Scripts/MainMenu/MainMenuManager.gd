@@ -76,20 +76,18 @@ func _on_pressed_esc():
 # =================== 설정 창 ===================
 
 func _on_game_start():
-	if (not Setting.tutorial_played or Setting.always_show_tutorial_prompt):
+	if (not PlayerManager.progress.tutorial_played or PlayerManager.gameplay.always_show_tutorial_prompt):
 		open_tutorial_warning()
 	else:
 		go_to_select_song()
 
 func go_to_select_song():
-	Setting.is_tutorial = false
+	GameSession.is_tutorial = false
 	await TransitionOverlay.close()
 	get_tree().change_scene_to_file("res://Scenes/SelectSong.tscn")
 
 func _on_tutorial_start():
-	Setting.is_tutorial = true
-	Setting.speed = 1.0
-	Setting.gamemode = Setting.GAMEMODE.Normal_Character
+	GameSession.is_tutorial = true
 	await TransitionOverlay.close()
 	get_tree().change_scene_to_file("res://Scenes/RhythmScene.tscn")
 
@@ -97,13 +95,14 @@ func _on_game_end():
 	get_tree().quit()
 
 func _on_enter_setting():
-	Setting.load()
 	settingPanel._initialize()
 	settingPanel.visible = true
 	state = MainMenuState.SettingOpen
 
 func open_tutorial_warning():
-	Setting.tutorial_played = true
+	if not PlayerManager.progress.tutorial_played:
+		PlayerManager.progress.tutorial_played = true
+		PlayerManager.save_part(&"progress")
 	if (not storyManager._on_select_left.is_connected(_on_tutorial_start)):
 		storyManager._on_select_left.connect(_on_tutorial_start)
 	if (not storyManager._on_select_right.is_connected(go_to_select_song)):
@@ -112,7 +111,7 @@ func open_tutorial_warning():
 
 func close_setting():
 	settingPanel.visible = false
-	Setting.save()
+	PlayerManager.save_part(&"settings")
 	state = MainMenuState.Main
 
 func open_random_conversation():

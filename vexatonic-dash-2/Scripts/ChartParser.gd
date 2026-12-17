@@ -8,7 +8,7 @@ static func parse(chart_dir: String, difficulty: int) -> LevelData:
 	parse_metadata(chart_dir, data.metadata)
 	
 	# 채보 파싱
-	var chart_path = chart_dir + "/" + Setting.DIFFICULTY_NAMES[difficulty] + ".txt"
+	var chart_path = chart_dir + "/" + GameConstants.DIFFICULTY_NAMES[difficulty] + ".txt"
 	parse_chart(chart_path, data, false)
 	
 	return data
