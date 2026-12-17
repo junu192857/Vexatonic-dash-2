@@ -41,23 +41,31 @@ fill_to = Vector2(0, 0.038022812)
 
 [sub_resource type="Gradient" id="Gradient_v_hard"]
 interpolation_mode = 2
-colors = PackedColorArray(1, 0.79, 0.52, 1, 1, 0.58, 0.04, 1)
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.9614447, 0.6709697, 0.29750192, 1, 0.9614447, 0.6709697, 0.29750192, 1, 1, 0.58, 0.04, 1)
+metadata/_snap_enabled = true
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_v_hard"]
 gradient = SubResource("Gradient_v_hard")
 width = 768
 height = 192
-fill_to = Vector2(1, 0.65)
+fill = 2
+fill_from = Vector2(0.49239543, 0.5095057)
+fill_to = Vector2(0, 0.038022812)
 
 [sub_resource type="Gradient" id="Gradient_v_vex"]
 interpolation_mode = 2
-colors = PackedColorArray(0.88, 0.64, 1, 1, 0.76, 0.28, 1, 1)
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.795459, 0.46348763, 0.9614447, 1, 0.795459, 0.46348763, 0.9614447, 1, 0.76, 0.28, 1, 1)
+metadata/_snap_enabled = true
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_v_vex"]
 gradient = SubResource("Gradient_v_vex")
 width = 768
 height = 192
-fill_to = Vector2(1, 0.65)
+fill = 2
+fill_from = Vector2(0.49239543, 0.5095057)
+fill_to = Vector2(0, 0.038022812)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_song_paint"]
 shader = ExtResource("5_paint")
