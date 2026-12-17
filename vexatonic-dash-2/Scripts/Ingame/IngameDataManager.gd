@@ -80,9 +80,6 @@ func catch_judgement(judgement: int, note: Note, is_long_end: bool, fastslow: No
 	
 	if (is_long_end):
 		pressed_long_length += note.get_parent().total_pressed_time
-	# 초보자 모드의 감소 점수에서는 종료된 롱노트만 계산에 반영한다.
-	# 시작/끝 중복 차감 또는 점프 지속시간 때문에 감소 점수가 틀어지지 않도록 한다.
-	if not newbie_active or is_long_end:
 		total_long_length_current += note.get_data().end_time - note.get_data().time
 	
 	var current_score = (score + calculate_longNote_score(pressed_long_length)) * _score_multiplier()

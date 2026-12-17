@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[sub_resource type="GDScript" id="GDScript_preview"]
+script/source = "extends Node\n\n# F6로 실행하고 Tab으로 Water의 세 난이도를 비교한다.\nconst CHART := \"user://Charts/Water\"\n\nfunc _ready() -> void:\n\t_open_preview.call_deferred()\n\nfunc _open_preview() -> void:\n\t# 테스트용 기록은 메모리에서 생성하고, 이후 저장은 전용 폴더로 보낸다.\n\tvar store := PlayerStore.new(\"\")\n\tstore.root = \"user://v_gradient_preview/\"\n\tPlayerManager._store = store\n\tPlayerManager.data.records = PlayerRecords.new()\n\tfor difficulty in range(GameConstants.DIFFICULTY_NAMES.size()):\n\t\tPlayerManager.records.ensure(CHART, difficulty).rank = GameEnums.Rank.V\n\tPlayerManager.gameplay.selected_difficulty = 1\n\tGameSession.selected_chart_dir = CHART\n\tvar err := get_tree().change_scene_to_file(\"res://Scenes/SelectSong.tscn\")\n\tif err != OK:\n\t\tpush_error(\"선곡 화면을 열 수 없어. \" + error_string(err))\n"
+
+[node name="VGradientPreview" type="Node"]
+script = SubResource("GDScript_preview")
