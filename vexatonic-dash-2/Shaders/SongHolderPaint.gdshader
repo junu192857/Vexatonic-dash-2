@@ -6,7 +6,8 @@ render_mode unshaded;
 instance uniform float fill_ratio = 0.0;
 instance uniform float brush_seed = 0.0;
 
-uniform vec3 unpainted_color : source_color = vec3(0.68, 0.70, 0.73);
+uniform float unpainted_lighten : hint_range(0.0, 1.0, 0.01) = 0.45;
+uniform float paint_saturation : hint_range(1.0, 2.0, 0.01) = 1.2;
 uniform float edge_roughness : hint_range(0.0, 0.06, 0.001) = 0.04;
 uniform float brush_length : hint_range(0.0, 0.03, 0.001) = 0.002;
 
@@ -47,6 +48,11 @@ float paint_mask(vec2 uv, float aa) {
 
 void fragment() {
 	float paint = paint_mask(UV, max(fwidth(UV.x) * 0.65, 0.00001));
-	vec4 tint = vec4(mix(unpainted_color, item_modulate.rgb, paint), item_modulate.a);
+	// 난이도 색을 바탕으로 밝은 밑색과 채도가 높은 페인트 색을 만든다.
+	vec3 difficulty = item_modulate.rgb;
+	vec3 unpainted = mix(difficulty, vec3(1.0), unpainted_lighten);
+	float peak = max(difficulty.r, max(difficulty.g, difficulty.b));
+	vec3 painted = max(mix(vec3(peak), difficulty, paint_saturation), vec3(0.0));
+	vec4 tint = vec4(mix(unpainted, painted, paint), item_modulate.a);
 	COLOR = stained_connector(texture(TEXTURE, UV), tint, UV, local_position);
 }
