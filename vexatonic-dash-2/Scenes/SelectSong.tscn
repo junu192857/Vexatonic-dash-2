@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b2otcnfrfthpg"]
 
 [ext_resource type="Script" uid="uid://c5hopjpuog4j4" path="res://Scripts/SelectSong/SelectManager.gd" id="1_03mcv"]
-[ext_resource type="PackedScene" uid="uid://cendavv5fwcpu" path="res://Prefabs/SettingPanel.tscn" id="2_7ro7t"]
+[ext_resource type="PackedScene" uid="uid://cendavv5fwcpu" path="res://Prefabs/Setting/SettingPanel.tscn" id="2_7ro7t"]
 [ext_resource type="Script" uid="uid://pgxarv2aqaf0" path="res://Scripts/SelectSong/SongHolder.gd" id="2_uvoqn"]
 [ext_resource type="Texture2D" uid="uid://vh5c1f28vmj4" path="res://Textures/TextureCandidant/MainMenuBackground.png" id="3_7ro7t"]
 [ext_resource type="Material" uid="uid://bi7vpjgtnoo3s" path="res://Textures/NoteBorderMaterial.tres" id="4_border"]
@@ -77,6 +77,8 @@ shader_parameter/paint_saturation = 1.2
 shader_parameter/edge_roughness = 0.04
 shader_parameter/brush_length = 0.002
 shader_parameter/v_rank_pipe_shading = 1.0
+shader_parameter/v_rank_pulse_period = 2.0
+shader_parameter/v_rank_pulse_strength = 0.9
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_record_panel"]
 shader = ExtResource("13_neon_panel")
