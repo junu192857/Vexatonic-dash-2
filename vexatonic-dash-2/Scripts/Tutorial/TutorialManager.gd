@@ -71,7 +71,7 @@ func _process(_delta: float) -> void:
 
 
 func _setup_highlights() -> void:
-	# 흰 글자와 테두리를 유지하면서 키 안쪽에 색을 더한다.
+	# 테두리를 유지하고, 키의 자식으로 추가된 Label 아래에서만 색을 더한다.
 	var material := CanvasItemMaterial.new()
 	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	var keys := tutorialKeyboard.find_children("Key*", "TextureRect")
@@ -85,6 +85,7 @@ func _setup_highlights() -> void:
 		overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		overlay.self_modulate.a = 0.0
 		key.add_child(overlay)
+		key.move_child(overlay, 0)
 		key.resized.connect(_fit_highlight.bind(key, overlay))
 		_fit_highlight(key, overlay)
 		_highlights[key.name] = overlay
