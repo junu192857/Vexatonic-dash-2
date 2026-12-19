@@ -32,7 +32,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if (!GameSession.is_tutorial):
 		return
-	if get_tree().paused:
+	if GameSession.pause_reason != GameSession.PauseReason.NONE:
 		return
 
 	var time_ms: float = get_parent().time

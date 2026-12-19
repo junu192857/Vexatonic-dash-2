@@ -1,41 +1,39 @@
 extends Node
 
-var blocked: bool = false
-# Called when the node enters the scene tree for the first time.
+signal resume_requested
+signal restart_requested
+signal quit_requested
+
+signal story_advance_requested
+signal story_skip_requested
+signal story_left_requested
+signal story_right_requested
+
+var blocked := false
+
+
 func _ready() -> void:
 	process_mode = PROCESS_MODE_WHEN_PAUSED
 
-func _process(float):
-	if blocked:
-		blocked = false
 
-signal pressed_l
-signal pressed_enter
-signal pressed_esc
-signal pressed_a
-signal pressed_s
-signal pressed_d
+func _process(_delta: float) -> void:
+	blocked = false
 
-func _input(event):
-	if blocked:
+
+func _input(event: InputEvent) -> void:
+	if blocked or not (event is InputEventKey) or not event.pressed or event.is_echo():
 		return
-	if event is InputEventKey:
-		match event.keycode:
-			KEY_L:
-				if event.pressed and not event.is_echo():
-					pressed_l.emit()
-			KEY_ENTER:
-				if event.pressed and not event.is_echo():
-					pressed_enter.emit()
-			KEY_ESCAPE:
-				if event.pressed and not event.is_echo():
-					pressed_esc.emit()
-			KEY_A:
-				if event.pressed and not event.is_echo():
-					pressed_a.emit()
-			KEY_S:
-				if event.pressed and not event.is_echo():
-					pressed_s.emit()
-			KEY_D:
-				if event.pressed and not event.is_echo():
-					pressed_d.emit()
+
+	# A/D처럼 여러 화면에서 쓰이는 키도 현재 상태의 동작 하나만 전달한다.
+	match GameSession.pause_reason:
+		GameSession.PauseReason.INGAME:
+			match event.keycode:
+				KEY_A: resume_requested.emit()
+				KEY_S: restart_requested.emit()
+				KEY_D: quit_requested.emit()
+		GameSession.PauseReason.STORY:
+			match event.keycode:
+				KEY_L, KEY_ENTER: story_advance_requested.emit()
+				KEY_ESCAPE: story_skip_requested.emit()
+				KEY_A: story_left_requested.emit()
+				KEY_D: story_right_requested.emit()

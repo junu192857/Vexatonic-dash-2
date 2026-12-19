@@ -73,9 +73,9 @@ func _ready() -> void:
 	InputManager.released_j.connect(func(): _on_released(2, false))
 	InputManager.pressed_space.connect(func(): _on_pressed(3, true))
 	InputManager.pressed_esc.connect(_on_pressed_esc)
-	PausedInputManager.pressed_a.connect(_on_pause_resume_pressed)
-	PausedInputManager.pressed_s.connect(_on_pause_restart_pressed)
-	PausedInputManager.pressed_d.connect(_on_pause_quit_pressed)
+	PausedInputManager.resume_requested.connect(_on_pause_resume_pressed)
+	PausedInputManager.restart_requested.connect(_on_pause_restart_pressed)
+	PausedInputManager.quit_requested.connect(_on_pause_quit_pressed)
 
 	#채보 경로 설정
 	level_path = "res://Charts/Tutorial" if GameSession.is_tutorial else GameSession.selected_chart_dir
@@ -511,7 +511,7 @@ func _on_released(p_color:int, is_left: bool):
 #================================== 일시정지 =================================
 
 func _on_pressed_esc():
-	if game_finished or get_tree().paused or GameSession.is_tutorial:
+	if game_finished or is_resuming_animation or GameSession.is_tutorial:
 		return
 	var pause_time = get_chart_time_ms()
 	if pause_time < 0:
@@ -519,6 +519,8 @@ func _on_pressed_esc():
 	_pause_game(pause_time)
 
 func _pause_game(at_time: float):
+	if not GameSession.try_pause(GameSession.PauseReason.INGAME):
+		return
 	paused_time = at_time
 	$IngameDataManager.record_disabled = true
 	for holder in noteHolders:
@@ -527,10 +529,9 @@ func _pause_game(at_time: float):
 	pre_pause_volume_db = musicPlayer.volume_db
 	musicPlayer.stop()
 	pausedPanelHolder.visible = true
-	get_tree().paused = true
 
 func _on_pause_resume_pressed():
-	if not get_tree().paused or is_resuming_animation:
+	if GameSession.pause_reason != GameSession.PauseReason.INGAME or is_resuming_animation:
 		return
 	is_resuming_animation = true
 	pausedPanelHolder.visible = false
@@ -566,22 +567,22 @@ func _start_resume_catchup(resume_target: float) -> void:
 		music_play_requested = false
 		# seek 직후 오디오 시계가 출력 지연만큼 과거를 가리켜도 화면이 뒤로 튀지 않게 고정
 		last_audio_time_ms = resume_target
-	get_tree().paused = false
+	GameSession.resume(GameSession.PauseReason.INGAME)
 
 func _on_pause_restart_pressed():
-	if not get_tree().paused or is_resuming_animation:
+	if GameSession.pause_reason != GameSession.PauseReason.INGAME or is_resuming_animation:
 		return
 	is_resuming_animation = true
-	get_tree().paused = false
 	await TransitionOverlay.close()
+	GameSession.resume(GameSession.PauseReason.INGAME)
 	get_tree().reload_current_scene()
 
 func _on_pause_quit_pressed():
-	if not get_tree().paused or is_resuming_animation:
+	if GameSession.pause_reason != GameSession.PauseReason.INGAME or is_resuming_animation:
 		return
 	is_resuming_animation = true
-	get_tree().paused = false
 	await TransitionOverlay.close()
+	GameSession.resume(GameSession.PauseReason.INGAME)
 	get_tree().change_scene_to_file("res://Scenes/SelectSong.tscn")
 
 

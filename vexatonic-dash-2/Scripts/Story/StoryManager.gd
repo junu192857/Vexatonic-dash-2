@@ -15,6 +15,7 @@ var script_tween
 var script_lines: Array[String] = []
 var current_line: int = 0
 var is_typing: bool = false
+var _can_skip := false
 
 var phases: Array[Callable] = [
 	start_explanation,
@@ -29,15 +30,14 @@ signal _on_select_left
 signal _on_select_right
 
 func start_story(path: String, skipable: bool):
+	if GameSession.pause_reason != GameSession.PauseReason.NONE:
+		return
 	current_line = 0
 	script_lines = []
 	script_path = path
 	visible = true
-	skipLabel.visible = skipable
-	if skipable and not PausedInputManager.pressed_esc.is_connected(quit_story):
-		PausedInputManager.pressed_esc.connect(quit_story)
-	elif not skipable and PausedInputManager.pressed_esc.is_connected(quit_story):
-		PausedInputManager.pressed_esc.disconnect(quit_story)
+	_can_skip = skipable
+	skipLabel.visible = _can_skip
 	initialize()
 	_load_script()
 	start_explanation()
@@ -102,22 +102,26 @@ func force_typewrite(label: Label):
 
 
 func start_explanation():
+	if not GameSession.try_pause(GameSession.PauseReason.STORY):
+		return
 	PausedInputManager.blocked = true
-	PausedInputManager.pressed_l.connect(_on_click)
-	PausedInputManager.pressed_enter.connect(_on_click)
-	get_tree().paused = true
+	PausedInputManager.story_advance_requested.connect(_on_click)
+	if _can_skip:
+		PausedInputManager.story_skip_requested.connect(quit_story)
 	storyHolder.visible = true
 	_show_line(current_line)
 
 func quit_story():
-	if PausedInputManager.pressed_l.is_connected(_on_click):
-		PausedInputManager.pressed_l.disconnect(_on_click)
-	if PausedInputManager.pressed_enter.is_connected(_on_click):
-		PausedInputManager.pressed_enter.disconnect(_on_click)
-	if PausedInputManager.pressed_a.is_connected(_on_press_select_left):
-		PausedInputManager.pressed_a.disconnect(_on_press_select_left)
-	if PausedInputManager.pressed_d.is_connected(_on_press_select_right):
-		PausedInputManager.pressed_d.disconnect(_on_press_select_right)
+	if GameSession.pause_reason != GameSession.PauseReason.STORY:
+		return
+	if PausedInputManager.story_skip_requested.is_connected(quit_story):
+		PausedInputManager.story_skip_requested.disconnect(quit_story)
+	if PausedInputManager.story_advance_requested.is_connected(_on_click):
+		PausedInputManager.story_advance_requested.disconnect(_on_click)
+	if PausedInputManager.story_left_requested.is_connected(_on_press_select_left):
+		PausedInputManager.story_left_requested.disconnect(_on_press_select_left)
+	if PausedInputManager.story_right_requested.is_connected(_on_press_select_right):
+		PausedInputManager.story_right_requested.disconnect(_on_press_select_right)
 	if script_tween and script_tween.is_valid():
 		script_tween.kill()
 	leftButton.visible = false
@@ -125,8 +129,7 @@ func quit_story():
 	storyHolder.visible = false
 	InputManager.blocked = true
 
-	if (get_tree() and get_tree().paused):
-		get_tree().paused = false
+	GameSession.resume(GameSession.PauseReason.STORY)
 	story_end.emit()
 
 func hide_live2D():
@@ -152,12 +155,10 @@ func show_buttons(leftText: String, rightText: String):
 	rightButton.get_node("Label").text = rightText
 	_animate_button_in(leftButton)
 	_animate_button_in(rightButton)
-	if PausedInputManager.pressed_l.is_connected(_on_click):
-		PausedInputManager.pressed_l.disconnect(_on_click)
-	if PausedInputManager.pressed_enter.is_connected(_on_click):
-		PausedInputManager.pressed_enter.disconnect(_on_click)
-	PausedInputManager.pressed_a.connect(_on_press_select_left)
-	PausedInputManager.pressed_d.connect(_on_press_select_right)
+	if PausedInputManager.story_advance_requested.is_connected(_on_click):
+		PausedInputManager.story_advance_requested.disconnect(_on_click)
+	PausedInputManager.story_left_requested.connect(_on_press_select_left)
+	PausedInputManager.story_right_requested.connect(_on_press_select_right)
 
 # 버튼이 아래에서 위로 이동하며 0.5배에서 1배로 커지는 등장 연출
 func _animate_button_in(button: TextureRect):
@@ -185,11 +186,9 @@ func _on_press_select_right():
 func _hide_buttons():
 	leftButton.visible = false
 	rightButton.visible = false
-	if PausedInputManager.pressed_a.is_connected(_on_press_select_left):
-		PausedInputManager.pressed_a.disconnect(_on_press_select_left)
-	if PausedInputManager.pressed_d.is_connected(_on_press_select_right):
-		PausedInputManager.pressed_d.disconnect(_on_press_select_right)
-	if not PausedInputManager.pressed_l.is_connected(_on_click):
-		PausedInputManager.pressed_l.connect(_on_click)
-	if not PausedInputManager.pressed_enter.is_connected(_on_click):
-		PausedInputManager.pressed_enter.connect(_on_click)
+	if PausedInputManager.story_left_requested.is_connected(_on_press_select_left):
+		PausedInputManager.story_left_requested.disconnect(_on_press_select_left)
+	if PausedInputManager.story_right_requested.is_connected(_on_press_select_right):
+		PausedInputManager.story_right_requested.disconnect(_on_press_select_right)
+	if not PausedInputManager.story_advance_requested.is_connected(_on_click):
+		PausedInputManager.story_advance_requested.connect(_on_click)

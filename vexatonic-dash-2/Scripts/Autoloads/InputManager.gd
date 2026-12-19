@@ -48,7 +48,7 @@ func _process(float):
 		blocked = false
 
 func _input(event):
-	if blocked:
+	if blocked or GameSession.pause_reason != GameSession.PauseReason.NONE:
 		return
 	
 	if event is InputEventKey:
