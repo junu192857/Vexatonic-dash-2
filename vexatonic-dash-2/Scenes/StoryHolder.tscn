@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1vo1hag1b3l8"]
 
 [ext_resource type="Script" uid="uid://dopaax52q8kev" path="res://Scripts/Story/StoryManager.gd" id="1_paxo6"]
-[ext_resource type="Texture2D" uid="uid://brf8qx7y07kfv" path="res://Textures/Sayane_Live2D.png" id="1_pcs6n"]
+[ext_resource type="Texture2D" uid="uid://b3r6by2y1fado" path="res://Textures/Sayane_Live2D.png" id="1_pcs6n"]
 [ext_resource type="Texture2D" uid="uid://vcnx40lramt1" path="res://Textures/ScriptHolder.png" id="3_aew0f"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="4_aew0f"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="4_ufue0"]
@@ -72,16 +72,16 @@ autowrap_mode = 2
 [node name="EnterLabel" type="Label" parent="StoryHolder/ScriptHolder" unique_id=397628069]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.781
-anchor_top = 0.80200005
+anchor_left = 0.77500004
+anchor_top = 0.716
 anchor_right = 0.94900006
-anchor_bottom = 0.90700006
-offset_left = 0.3359375
-offset_top = 0.15197754
+anchor_bottom = 0.901
+offset_left = 0.39990234
+offset_top = 0.015991211
 offset_right = -0.4560547
-offset_bottom = 0.13198853
+offset_bottom = 0.07598877
 theme_override_fonts/font = ExtResource("4_aew0f")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 34
 text = "진행 [L/Enter]"
 horizontal_alignment = 2
 vertical_alignment = 1
@@ -89,18 +89,17 @@ vertical_alignment = 1
 [node name="SkipLabel" type="Label" parent="StoryHolder/ScriptHolder" unique_id=564252949]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.78700006
-anchor_top = 0.086
-anchor_right = 0.9480001
-anchor_bottom = 0.19100001
-offset_left = 0.27197266
-offset_top = 0.13599968
-offset_right = -0.11206055
-offset_bottom = 0.1159935
+anchor_left = 0.049000002
+anchor_top = 0.716
+anchor_right = 0.24400002
+anchor_bottom = 0.901
+offset_left = 0.14399719
+offset_top = 0.015991211
+offset_right = 0.063964844
+offset_bottom = 0.07598877
 theme_override_fonts/font = ExtResource("4_aew0f")
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 34
 text = "닫기 [Esc]"
-horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="NameHolder" type="TextureRect" parent="StoryHolder" unique_id=1478125117]
