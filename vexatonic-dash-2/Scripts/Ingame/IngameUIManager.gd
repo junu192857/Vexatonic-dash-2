@@ -21,10 +21,14 @@ extends Node
 @onready var resultPanel = resultPanelHolder.get_node("ResultPanel")
 @onready var scoreText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/ScoreText")
 @onready var paintText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/PaintText")
-@onready var vexatonicText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/VexatonicText")
-@onready var sparklicText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/SparklicText")
-@onready var wildText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/WildText")
-@onready var missText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/MissText")
+@onready var vexatonicText: RichTextLabel = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/VexatonicText")
+@onready var sparklicText: RichTextLabel = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/SparklicText")
+@onready var wildText: RichTextLabel = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/WildText")
+@onready var missText: RichTextLabel = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/MissText")
+@onready var fastLabel: Label = resultPanel.get_node("ConstantLabelHolder/FastLabel")
+@onready var lateLabel: Label = resultPanel.get_node("ConstantLabelHolder/LateLabel")
+@onready var resultVScoreLabel: Label = resultPanel.get_node("ConstantLabelHolder/VScoreLabel")
+@onready var resultVScoreText: VScoreDisplay = resultPanel.get_node("VariableLabelHolder/VScoreText")
 @onready var fastText: Label = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/FastText")
 @onready var lateText: Label = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/LateText")
 @onready var rankText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/RankText")
@@ -33,6 +37,7 @@ extends Node
 
 
 func setup():
+	resultVScoreLabel.add_theme_color_override(&"font_color", VScoreDisplay.SCORE_COLOR)
 	set_cover()
 	_refresh_v_score()
 
@@ -70,6 +75,8 @@ func _forced_stop_text() -> String:
 func refresh_UI():
 	resultPanelHolder.visible = false
 	lampTextHolder.get_node("PerfectPaintText").modulate.a = 0
+	for label in [fastLabel, lateLabel, resultVScoreLabel]:
+		label.modulate.a = 0.0
 	for label in resultPanelHolder.get_node("ResultPanel/VariableLabelHolder").get_children():
 		label.modulate.a = 0.0
 	for i in range(4):
@@ -117,6 +124,7 @@ func _on_status_update(status: GameStatus) -> void:
 		forcedStopScoreInfo.text = "앞으로 %d" % max(0, status.track_skip_margin)
 
 
+const COUNT_PADDING_COLOR := Color(1, 1, 1, 0.4)
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
 func show_result_2(data: Dictionary) -> void:
@@ -142,12 +150,13 @@ func show_result_2(data: Dictionary) -> void:
 	else:
 		paint_pct = "%.1f%%" % (floor(data["paint_ratio"] * 1000.0) / 10.0)
 	paintText.text = "Paint  %s" % paint_pct
-	vexatonicText.text = "%04d" % data["vexatonic"]
-	sparklicText.text = "%04d" % data["sparklic"]
-	wildText.text = "%04d" % data["wild"]
-	missText.text = "%04d" % data["miss"]
+	vexatonicText.text = VScoreDisplay.format_digits(data["vexatonic"], COUNT_PADDING_COLOR)
+	sparklicText.text = VScoreDisplay.format_digits(data["sparklic"], COUNT_PADDING_COLOR)
+	wildText.text = VScoreDisplay.format_digits(data["wild"], COUNT_PADDING_COLOR)
+	missText.text = VScoreDisplay.format_digits(data["miss"], COUNT_PADDING_COLOR)
 	fastText.text = "%04d" % data["fast"]
 	lateText.text = "%04d" % data["slow"]
+	resultVScoreText.set_score(data["v_score"])
 	if lamp == GameEnums.ComboLamp.FullVexatonic:
 		comboLampText.text = "FULL VEXATONIC"
 	elif lamp == GameEnums.ComboLamp.FullCombo:
@@ -180,20 +189,21 @@ func show_result_2(data: Dictionary) -> void:
 		.set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_CUBIC)
 	tween.parallel().tween_property(rankText, "modulate:a", 1.0, 1.0).from(0.0)
 
-	  # 4. 세부 스탯 - 효과C: 아래에서 원래 위치로 올라옴 (순서대로).
-	var drop_offset = 30.0
-	for node in [fastText, lateText]:
-		node.modulate.a = 1.0
-	for node in [paintText, vexatonicText, sparklicText, wildText, missText]:
-		var captured: Control = node
-		tween.tween_callback(func():
-			var sub = create_tween()
-			var orig_y = captured.position.y
-			sub.tween_property(captured, "position:y", orig_y, 0.3).from(orig_y + drop_offset) \
-			.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
-			sub.parallel().tween_property(captured, "modulate:a", 1.0, 0.3)
-		)
-		tween.tween_interval(0.25)
+	# 4. 같은 행의 제목과 수치는 함께 나타난다.
+	var rows := [
+		[paintText], [vexatonicText], [sparklicText], [wildText], [missText],
+		[fastLabel, fastText, lateLabel, lateText],
+		[resultVScoreLabel, resultVScoreText],
+	]
+	var stats := create_tween().set_parallel()
+	for i in rows.size():
+		var delay := i * 0.25
+		for node: Control in rows[i]:
+			stats.tween_property(node, "position:y", node.position.y, 0.3) \
+				.from(node.position.y + 30.0).set_delay(delay) \
+				.set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+			stats.tween_property(node, "modulate:a", 1.0, 0.3).from(0.0).set_delay(delay)
+	tween.tween_subtween(stats)
 
 	  # 5. comboLampText - 효과B (full combo 또는 full vexatonic일 때만)
 	if lamp >= GameEnums.ComboLamp.FullCombo:

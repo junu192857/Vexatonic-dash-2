@@ -357,7 +357,6 @@ text = "앞으로 1000000"
 horizontal_alignment = 1
 
 [node name="LampTextHolder" type="Control" parent="CanvasLayer/Control" unique_id=442854916]
-visible = false
 z_index = 4
 layout_mode = 1
 anchors_preset = 15
@@ -472,7 +471,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="ResultPanelHolder" type="ColorRect" parent="CanvasLayer/Control" unique_id=2075620177]
-visible = false
 z_index = 4
 layout_mode = 1
 anchors_preset = 15
@@ -673,6 +671,26 @@ text = "Late"
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="VScoreLabel" type="Label" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/ConstantLabelHolder" unique_id=798340701]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.319
+anchor_top = 0.92300004
+anchor_right = 0.39900002
+anchor_bottom = 0.952
+offset_left = -0.20175171
+offset_top = 1.0539551
+offset_right = 0.35198975
+offset_bottom = 0.6959839
+theme_override_colors/font_color = Color(1, 0.38039216, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 16
+text = "V-SCORE"
+horizontal_alignment = 2
+vertical_alignment = 1
+
 [node name="VariableLabelHolder" type="Control" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel" unique_id=1882443207]
 layout_mode = 1
 anchors_preset = 15
@@ -715,7 +733,7 @@ theme_override_font_sizes/font_size = 36
 text = "Paint 100.0%"
 vertical_alignment = 1
 
-[node name="VexatonicText" type="Label" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=373429698]
+[node name="VexatonicText" type="RichTextLabel" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=373429698]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.31100002
@@ -726,13 +744,17 @@ offset_left = -0.5120239
 offset_top = -0.05999756
 offset_right = -0.0079956055
 offset_bottom = -0.060028076
-theme_override_fonts/font = ExtResource("16_r4r31")
-theme_override_font_sizes/font_size = 36
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("16_r4r31")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
 text = "1000"
+scroll_active = false
+autowrap_mode = 0
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="SparklicText" type="Label" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=1365964631]
+[node name="SparklicText" type="RichTextLabel" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=1365964631]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.31100002
@@ -743,13 +765,17 @@ offset_left = -0.5120239
 offset_top = 0.2659912
 offset_right = -0.0079956055
 offset_bottom = 0.2659607
-theme_override_fonts/font = ExtResource("16_r4r31")
-theme_override_font_sizes/font_size = 36
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("16_r4r31")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
 text = "1000"
+scroll_active = false
+autowrap_mode = 0
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="WildText" type="Label" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=26379827]
+[node name="WildText" type="RichTextLabel" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=26379827]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.31100002
@@ -760,13 +786,17 @@ offset_left = -0.5120239
 offset_top = -0.16400146
 offset_right = -0.0079956055
 offset_bottom = -0.16400146
-theme_override_fonts/font = ExtResource("16_r4r31")
-theme_override_font_sizes/font_size = 36
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("16_r4r31")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
 text = "1000"
+scroll_active = false
+autowrap_mode = 0
 horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="MissText" type="Label" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=1519663053]
+[node name="MissText" type="RichTextLabel" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=1519663053]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.31100002
@@ -777,9 +807,13 @@ offset_left = -0.5120239
 offset_top = 0.10797119
 offset_right = -0.0079956055
 offset_bottom = 0.10797119
-theme_override_fonts/font = ExtResource("16_r4r31")
-theme_override_font_sizes/font_size = 36
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("16_r4r31")
+theme_override_font_sizes/normal_font_size = 36
+bbcode_enabled = true
 text = "1000"
+scroll_active = false
+autowrap_mode = 0
 horizontal_alignment = 2
 vertical_alignment = 1
 
@@ -870,6 +904,33 @@ theme_override_font_sizes/font_size = 27
 text = "1000"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="VScoreText" type="RichTextLabel" parent="CanvasLayer/Control/ResultPanelHolder/ResultPanel/VariableLabelHolder" unique_id=568613057]
+clip_contents = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.404
+anchor_top = 0.92200005
+anchor_right = 0.45700002
+anchor_bottom = 0.95400006
+offset_left = -0.40802002
+offset_top = -0.23571777
+offset_right = 0.23388672
+offset_bottom = 0.30023193
+mouse_filter = 2
+theme_override_colors/default_color = Color(1, 0.38039216, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_fonts/normal_font = ExtResource("18_qvaf3")
+theme_override_font_sizes/normal_font_size = 18
+bbcode_enabled = true
+text = "1000"
+scroll_active = false
+autowrap_mode = 0
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("90_v_score")
+show_title = false
 
 [node name="PausedPanelHolder" type="ColorRect" parent="CanvasLayer/Control" unique_id=1124295436]
 visible = false
@@ -978,10 +1039,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TutorialUI" type="Control" parent="CanvasLayer/Control" unique_id=1244903293]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 37.0
+offset_top = 52.0
+offset_right = 37.0
+offset_bottom = 52.0
 grow_horizontal = 2
 grow_vertical = 2
 
