@@ -35,7 +35,7 @@
 [ext_resource type="Texture2D" uid="uid://baho7y3ykb3qg" path="res://Textures/Tutorial/KeyJ.svg" id="33_hje0f"]
 [ext_resource type="Texture2D" uid="uid://bwrbdgg8kn0ng" path="res://Textures/Tutorial/KeyK.svg" id="34_kt8vq"]
 [ext_resource type="Texture2D" uid="uid://dfmlls7fc2po1" path="res://Textures/Tutorial/KeyL.svg" id="35_eom7d"]
-[ext_resource type="Texture2D" path="res://Textures/Tutorial/KeySpace.svg" id="36_space"]
+[ext_resource type="Texture2D" uid="uid://b4ovc2key0pjh" path="res://Textures/Tutorial/KeySpace.svg" id="36_space"]
 [ext_resource type="Script" uid="uid://c78mb6rmoymak" path="res://Scripts/UI/VScoreDisplay.gd" id="90_v_score"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
@@ -155,9 +155,10 @@ hit_effect_scene = ExtResource("12_m1qj4")
 [node name="Line" parent="RhythmManager/CharacterHolder" unique_id=1871678190 instance=ExtResource("7_frbmc")]
 visible = false
 
-[node name="TutorialManager" type="Node2D" parent="RhythmManager" unique_id=2063788292 node_paths=PackedStringArray("storyManager", "tutorialKeyboard", "tutorialInstruction")]
+[node name="TutorialManager" type="Node2D" parent="RhythmManager" unique_id=2063788292 node_paths=PackedStringArray("storyManager", "tutorialControl", "tutorialKeyboard", "tutorialInstruction")]
 script = ExtResource("15_t4mny")
 storyManager = NodePath("../../CanvasLayer/StoryControl")
+tutorialControl = NodePath("../../CanvasLayer/Control/TutorialUI")
 tutorialKeyboard = NodePath("../../CanvasLayer/Control/TutorialUI/TutorialKeyboard")
 tutorialInstruction = NodePath("../../CanvasLayer/Control/TutorialUI/TutorialInstruction")
 
@@ -977,6 +978,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TutorialUI" type="Control" parent="CanvasLayer/Control" unique_id=1244903293]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1048,17 +1050,15 @@ texture = ExtResource("35_eom7d")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="KeySpace" type="TextureRect" parent="CanvasLayer/Control/TutorialUI"]
+[node name="KeySpace" type="TextureRect" parent="CanvasLayer/Control/TutorialUI" unique_id=1682840390]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.23700002
-anchor_right = 0.5
-anchor_bottom = 0.23700002
-offset_left = -192.0
-offset_top = 8.039978
-offset_right = 192.0
-offset_bottom = 104.03998
+anchor_left = 0.4
+anchor_top = 0.28100002
+anchor_right = 0.6
+anchor_bottom = 0.37
+offset_top = 0.519989
+offset_bottom = 0.3999939
 mouse_filter = 2
 texture = ExtResource("36_space")
 expand_mode = 1

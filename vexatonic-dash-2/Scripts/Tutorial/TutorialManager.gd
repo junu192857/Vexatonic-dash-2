@@ -6,6 +6,7 @@ const INSTRUCTION_TRIGGERS = [182.0, 4545.0, 6545.454590, 13273.0, 22000.0, 2800
 var explanation_index: int = 0
 var instruction_index: int = 0
 @export var storyManager: Node
+@export var tutorialControl: Control
 @export var tutorialKeyboard: Control
 @export var tutorialInstruction: Label
 
@@ -19,6 +20,7 @@ func _ready() -> void:
 	tutorialInstruction.text = ""
 	if (!GameSession.is_tutorial):
 		return
+	tutorialControl.visible = true
 	instructions = FileAccess.get_file_as_string(INSTRUCTION_PATH).split("\n", false)
 	if instructions.size() != INSTRUCTION_TRIGGERS.size():
 		push_warning("Tutorial instruction count does not match instruction triggers.")
