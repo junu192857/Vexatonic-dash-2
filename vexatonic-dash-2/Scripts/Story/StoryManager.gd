@@ -9,6 +9,8 @@ extends Control
 @export var leftButton: TextureRect
 @export var rightButton: TextureRect
 
+@onready var _default_skip_text: String = skipLabel.text
+
 var script_path: String
 
 var script_tween
@@ -54,12 +56,13 @@ func _load_script():
 	# 중간의 빈 줄도 보관해야 에디터의 줄 번호와 스킵 목적지가 일치한다.
 	script_lines.assign(file.get_as_text().replace("\r\n", "\n").rstrip("\n").split("\n"))
 
-func _set_skip(skipable: bool, target: int = -1) -> void:
+func _set_skip(skipable: bool, target: int = -1, skip_text: String = "") -> void:
 	if skipable and target != -1 and (target <= current_line or target > script_lines.size()):
 		push_warning("%s: 잘못된 스킵 목적지 %d행" % [script_path, target])
 		skipable = false
 	_can_skip = skipable
 	_skip_target = target if skipable else -1
+	skipLabel.text = skip_text if _can_skip and not skip_text.is_empty() else _default_skip_text
 	skipLabel.visible = _can_skip
 
 func _on_skip_requested() -> void:
@@ -109,17 +112,29 @@ func _show_line():
 	typewrite(storyScript, line, line.length() / CHARS_PER_SECOND)
 	script_tween.tween_callback(func(): is_typing = false)
 
-# PHASE 7 false / PHASE 7 true / PHASE 7 true <목적지 행>
+# PHASE 7 false / PHASE 7 true [목적지 행] [안내 문구]
+# 예: PHASE 7 true 24 건너뛰기[Esc]
 func _parse_skip_phase(parts: PackedStringArray) -> void:
 	if parts.size() < 3 or parts[2] not in ["true", "false"]:
 		push_warning("%s:%d: PHASE 7에는 true 또는 false가 필요합니다." % [script_path, current_line])
 		_set_skip(false)
 	elif parts[2] == "false":
 		_set_skip(false)
-	elif parts.size() < 4 or parts[3].begins_with("#"):
-		_set_skip(true)
 	else:
-		_set_skip(true, parts[3].to_int() if parts[3].is_valid_int() else 0)
+		var target := -1
+		var text_start := 3
+		while text_start < parts.size() and parts[text_start].is_empty():
+			text_start += 1
+		if text_start < parts.size() and parts[text_start].is_valid_int():
+			target = parts[text_start].to_int()
+			text_start += 1
+		# 공백이 포함된 문구를 유지하고 뒤에 붙인 주석은 제외한다.
+		var text_end := parts.size()
+		for i in range(text_start, parts.size()):
+			if parts[i].begins_with("#"):
+				text_end = i
+				break
+		_set_skip(true, target, " ".join(parts.slice(text_start, text_end)).strip_edges())
 
 func _on_click():
 	if is_typing:
