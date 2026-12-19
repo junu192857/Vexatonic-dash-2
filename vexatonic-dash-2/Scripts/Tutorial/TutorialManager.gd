@@ -3,6 +3,8 @@ extends Node2D
 const EXPLANATION_TRIGGERS = [182.0, 4545.0, 13273.0, 22000.0, 28000.0, 30727.0]
 var trigger_index: int = 0
 @export var storyManager: Node
+@export var tutorialKeyboard: Control
+@export var tutorialInstruction: Label
 
 const SCRIPT_PATH = "res://Scripts/Tutorial/script.txt"
 const CHARS_PER_SECOND = 30.0
