@@ -9,84 +9,110 @@ extends Control
 @export var leftButton: TextureRect
 @export var rightButton: TextureRect
 
-var script_path: String
+@onready var _default_skip_text: String = skipLabel.text
 
-var script_tween
-var script_lines: Array[String] = []
-var current_line: int = 0
+const StoryScript := preload("res://Scripts/Story/StoryScript.gd")
+var _story := StoryScript.new()
+var _next_id := StoryScript.END_ID
+var script_path: String
+var script_tween: Tween
 var is_typing: bool = false
 var _can_skip := false
+var _skip_target := StoryScript.END_ID
 
-var phases: Array[Callable] = [
-	start_explanation,
-	quit_story,
-	hide_live2D,
-	show_live2D
-]
 const CHARS_PER_SECOND = 30.0
 
 signal story_end
 signal _on_select_left
 signal _on_select_right
 
-func start_story(path: String, skipable: bool):
+func start_story(path: String, skipable: bool, skip_target: int = -1):
 	if GameSession.pause_reason != GameSession.PauseReason.NONE:
 		return
-	current_line = 0
-	script_lines = []
+	_next_id = StoryScript.END_ID
+	if not _story.load_file(path):
+		return
+	_next_id = StoryScript.START_ID
 	script_path = path
 	visible = true
-	_can_skip = skipable
-	skipLabel.visible = _can_skip
 	initialize()
-	_load_script()
+	_set_skip(skipable, skip_target)
 	start_explanation()
 
 func initialize():
 	live2d.texture = load("res://Textures/Sayane_Live2D.png")
 	storySpeaker.text = "사야네"
 
-func _load_script():
-	var file = FileAccess.open(script_path, FileAccess.READ)
-	if file == null:
-		return
-	while not file.eof_reached():
-		var line = file.get_line()
-		if not line.is_empty():
-			script_lines.append(line)
+func _set_skip(skipable: bool, target: int = -1, skip_text: String = "") -> void:
+	if skipable and target != StoryScript.END_ID and not _story.entries.has(target):
+		push_warning("%s: 존재하지 않는 스킵 목적지 ID %d" % [script_path, target])
+		skipable = false
+	_can_skip = skipable
+	_skip_target = target if skipable else StoryScript.END_ID
+	skipLabel.text = skip_text if _can_skip and not skip_text.is_empty() else _default_skip_text
+	skipLabel.visible = _can_skip
 
-func _show_line(index: int):
-	if index >= script_lines.size():
+func _on_skip_requested() -> void:
+	if not _can_skip:
 		return
-	var line = script_lines[index]
-	var parts = line.split(" ")
-	if (parts[0]) == "PHASE":
-		current_line += 1
-		index = int(parts[1])
-		if (index < 4):
-			phases[index].call()
-		else:
-			match(index):
-				4:
-					change_live2D("res://Textures/Sayane_Live2D.png" if parts.size() < 3 else parts[2])
-				5:
-					change_name("버그" if parts.size() < 3 else parts[2])
-				6:
-					show_buttons(parts[2], parts[3])
-				_:
-					push_error("need more argument for special phase")
+	if _skip_target == StoryScript.END_ID:
+		quit_story()
 		return
-	is_typing = true
-	typewrite(storyScript, line, line.length() / CHARS_PER_SECOND)
-	script_tween.tween_callback(func(): is_typing = false)
+
+	force_typewrite(storyScript)
+	is_typing = false
+	if leftButton.visible:
+		_hide_buttons()
+	_next_id = _skip_target
+	_show_line()
+
+# 입력을 기다리는 대사, 선택지, PHASE 1에서도 다음에 실행할 ID를 기억한다.
+func _show_line() -> void:
+	var remaining := _story.entries.size()
+	while _next_id != StoryScript.END_ID:
+		if remaining == 0:
+			push_error("%s: 입력 대기 없이 PHASE 명령이 반복됩니다. ID %d" % [script_path, _next_id])
+			_next_id = StoryScript.END_ID
+			break
+		remaining -= 1
+		if _next_id == _skip_target:
+			_set_skip(false)
+		var entry := _story.entries[_next_id]
+		_next_id = entry.next_id
+		match entry.phase:
+			-1:
+				is_typing = true
+				typewrite(storyScript, entry.text, entry.text.length() / CHARS_PER_SECOND)
+				script_tween.tween_callback(func(): is_typing = false)
+				return
+			0:
+				# 이미 설명이 열린 상태이므로 다음 ID로 진행한다.
+				continue
+			1:
+				quit_story()
+				return
+			2, 3:
+				live2d.visible = entry.phase == 3
+			4:
+				live2d.texture = load(entry.args[0] if not entry.args.is_empty() else "res://Textures/Sayane_Live2D.png")
+				live2d.visible = true
+			5:
+				storySpeaker.text = entry.args[0] if not entry.args.is_empty() else "버그"
+			6:
+				show_buttons(entry.args[0], entry.args[1])
+				return
+			7:
+				var skip_text := entry.args[1] if entry.args.size() > 1 else ""
+				_set_skip(entry.args[0] == "true", entry.skip_target, skip_text)
+	quit_story()
+
 
 func _on_click():
 	if is_typing:
 		force_typewrite(storyScript)
 		is_typing = false
 	else:
-		current_line += 1
-		_show_line(current_line)
+		_show_line()
 
 func typewrite(label: Label, text: String, duration: float = 1.0):
 	label.text = text
@@ -102,20 +128,21 @@ func force_typewrite(label: Label):
 
 
 func start_explanation():
+	if _next_id == StoryScript.END_ID:
+		return
 	if not GameSession.try_pause(GameSession.PauseReason.STORY):
 		return
 	PausedInputManager.blocked = true
 	PausedInputManager.story_advance_requested.connect(_on_click)
-	if _can_skip:
-		PausedInputManager.story_skip_requested.connect(quit_story)
+	PausedInputManager.story_skip_requested.connect(_on_skip_requested)
 	storyHolder.visible = true
-	_show_line(current_line)
+	_show_line()
 
 func quit_story():
 	if GameSession.pause_reason != GameSession.PauseReason.STORY:
 		return
-	if PausedInputManager.story_skip_requested.is_connected(quit_story):
-		PausedInputManager.story_skip_requested.disconnect(quit_story)
+	if PausedInputManager.story_skip_requested.is_connected(_on_skip_requested):
+		PausedInputManager.story_skip_requested.disconnect(_on_skip_requested)
 	if PausedInputManager.story_advance_requested.is_connected(_on_click):
 		PausedInputManager.story_advance_requested.disconnect(_on_click)
 	if PausedInputManager.story_left_requested.is_connected(_on_press_select_left):
@@ -131,22 +158,6 @@ func quit_story():
 
 	GameSession.resume(GameSession.PauseReason.STORY)
 	story_end.emit()
-
-func hide_live2D():
-	storyHolder.get_node("Live2D").visible = false
-	_show_line(current_line)
-
-func show_live2D():
-	storyHolder.get_node("Live2D").visible = true
-	_show_line(current_line)
-
-func change_live2D(texture_path: String):
-	live2d.texture = load(texture_path)
-	show_live2D()
-
-func change_name(speaker: String):
-	storySpeaker.text = speaker
-	_show_line(current_line)
 
 const BUTTON_ENTER_DURATION = 0.06
 
@@ -175,12 +186,12 @@ func _animate_button_in(button: TextureRect):
 
 func _on_press_select_left():
 	_hide_buttons()
-	_show_line(current_line)
+	_show_line()
 	_on_select_left.emit()
 
 func _on_press_select_right():
 	_hide_buttons()
-	_show_line(current_line)
+	_show_line()
 	_on_select_right.emit()
 
 func _hide_buttons():
