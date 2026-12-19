@@ -11,22 +11,15 @@ extends Control
 
 @onready var _default_skip_text: String = skipLabel.text
 
+const StoryScript := preload("res://Scripts/Story/StoryScript.gd")
+var _story := StoryScript.new()
+var _next_id := StoryScript.END_ID
 var script_path: String
-
-var script_tween
-var script_lines: Array[String] = []
-var current_line: int = 0
+var script_tween: Tween
 var is_typing: bool = false
 var _can_skip := false
-# 원본 파일의 1부터 시작하는 줄 번호. -1은 스토리 전체 종료.
-var _skip_target: int = -1
+var _skip_target := StoryScript.END_ID
 
-var phases: Array[Callable] = [
-	start_explanation,
-	quit_story,
-	hide_live2D,
-	show_live2D
-]
 const CHARS_PER_SECOND = 30.0
 
 signal story_end
@@ -36,12 +29,13 @@ signal _on_select_right
 func start_story(path: String, skipable: bool, skip_target: int = -1):
 	if GameSession.pause_reason != GameSession.PauseReason.NONE:
 		return
-	current_line = 0
-	script_lines = []
+	_next_id = StoryScript.END_ID
+	if not _story.load_file(path):
+		return
+	_next_id = StoryScript.START_ID
 	script_path = path
 	visible = true
 	initialize()
-	_load_script()
 	_set_skip(skipable, skip_target)
 	start_explanation()
 
@@ -49,26 +43,19 @@ func initialize():
 	live2d.texture = load("res://Textures/Sayane_Live2D.png")
 	storySpeaker.text = "사야네"
 
-func _load_script():
-	var file = FileAccess.open(script_path, FileAccess.READ)
-	if file == null:
-		return
-	# 중간의 빈 줄도 보관해야 에디터의 줄 번호와 스킵 목적지가 일치한다.
-	script_lines.assign(file.get_as_text().replace("\r\n", "\n").rstrip("\n").split("\n"))
-
 func _set_skip(skipable: bool, target: int = -1, skip_text: String = "") -> void:
-	if skipable and target != -1 and (target <= current_line or target > script_lines.size()):
-		push_warning("%s: 잘못된 스킵 목적지 %d행" % [script_path, target])
+	if skipable and target != StoryScript.END_ID and not _story.entries.has(target):
+		push_warning("%s: 존재하지 않는 스킵 목적지 ID %d" % [script_path, target])
 		skipable = false
 	_can_skip = skipable
-	_skip_target = target if skipable else -1
+	_skip_target = target if skipable else StoryScript.END_ID
 	skipLabel.text = skip_text if _can_skip and not skip_text.is_empty() else _default_skip_text
 	skipLabel.visible = _can_skip
 
 func _on_skip_requested() -> void:
 	if not _can_skip:
 		return
-	if _skip_target == -1:
+	if _skip_target == StoryScript.END_ID:
 		quit_story()
 		return
 
@@ -76,72 +63,55 @@ func _on_skip_requested() -> void:
 	is_typing = false
 	if leftButton.visible:
 		_hide_buttons()
-	current_line = _skip_target - 1
+	_next_id = _skip_target
 	_show_line()
 
-func _show_line():
-	while current_line < script_lines.size() and script_lines[current_line].strip_edges().is_empty():
-		current_line += 1
-	# 직접 읽거나 ESC로 건너뛰어도 목적지 명령을 실행하기 전에 구간 스킵을 해제한다.
-	if _skip_target != -1 and current_line + 1 >= _skip_target:
-		_set_skip(false)
-	if current_line >= script_lines.size():
-		return
-	var line = script_lines[current_line]
-	var parts = line.split(" ")
-	if (parts[0]) == "PHASE":
-		current_line += 1
-		var index := int(parts[1])
-		if (index < 4):
-			phases[index].call()
-		else:
-			match(index):
-				4:
-					change_live2D("res://Textures/Sayane_Live2D.png" if parts.size() < 3 else parts[2])
-				5:
-					change_name("버그" if parts.size() < 3 else parts[2])
-				6:
-					show_buttons(parts[2], parts[3])
-				7:
-					_parse_skip_phase(parts)
-					_show_line()
-				_:
-					push_error("need more argument for special phase")
-		return
-	is_typing = true
-	typewrite(storyScript, line, line.length() / CHARS_PER_SECOND)
-	script_tween.tween_callback(func(): is_typing = false)
+# 입력을 기다리는 대사, 선택지, PHASE 1에서도 다음에 실행할 ID를 기억한다.
+func _show_line() -> void:
+	var remaining := _story.entries.size()
+	while _next_id != StoryScript.END_ID:
+		if remaining == 0:
+			push_error("%s: 입력 대기 없이 PHASE 명령이 반복됩니다. ID %d" % [script_path, _next_id])
+			_next_id = StoryScript.END_ID
+			break
+		remaining -= 1
+		if _next_id == _skip_target:
+			_set_skip(false)
+		var entry := _story.entries[_next_id]
+		_next_id = entry.next_id
+		match entry.phase:
+			-1:
+				is_typing = true
+				typewrite(storyScript, entry.text, entry.text.length() / CHARS_PER_SECOND)
+				script_tween.tween_callback(func(): is_typing = false)
+				return
+			0:
+				# 이미 설명이 열린 상태이므로 다음 ID로 진행한다.
+				continue
+			1:
+				quit_story()
+				return
+			2, 3:
+				live2d.visible = entry.phase == 3
+			4:
+				live2d.texture = load(entry.args[0] if not entry.args.is_empty() else "res://Textures/Sayane_Live2D.png")
+				live2d.visible = true
+			5:
+				storySpeaker.text = entry.args[0] if not entry.args.is_empty() else "버그"
+			6:
+				show_buttons(entry.args[0], entry.args[1])
+				return
+			7:
+				var skip_text := entry.args[1] if entry.args.size() > 1 else ""
+				_set_skip(entry.args[0] == "true", entry.skip_target, skip_text)
+	quit_story()
 
-# PHASE 7 false / PHASE 7 true [목적지 행] [안내 문구]
-# 예: PHASE 7 true 24 건너뛰기[Esc]
-func _parse_skip_phase(parts: PackedStringArray) -> void:
-	if parts.size() < 3 or parts[2] not in ["true", "false"]:
-		push_warning("%s:%d: PHASE 7에는 true 또는 false가 필요합니다." % [script_path, current_line])
-		_set_skip(false)
-	elif parts[2] == "false":
-		_set_skip(false)
-	else:
-		var target := -1
-		var text_start := 3
-		while text_start < parts.size() and parts[text_start].is_empty():
-			text_start += 1
-		if text_start < parts.size() and parts[text_start].is_valid_int():
-			target = parts[text_start].to_int()
-			text_start += 1
-		# 공백이 포함된 문구를 유지하고 뒤에 붙인 주석은 제외한다.
-		var text_end := parts.size()
-		for i in range(text_start, parts.size()):
-			if parts[i].begins_with("#"):
-				text_end = i
-				break
-		_set_skip(true, target, " ".join(parts.slice(text_start, text_end)).strip_edges())
 
 func _on_click():
 	if is_typing:
 		force_typewrite(storyScript)
 		is_typing = false
 	else:
-		current_line += 1
 		_show_line()
 
 func typewrite(label: Label, text: String, duration: float = 1.0):
@@ -158,6 +128,8 @@ func force_typewrite(label: Label):
 
 
 func start_explanation():
+	if _next_id == StoryScript.END_ID:
+		return
 	if not GameSession.try_pause(GameSession.PauseReason.STORY):
 		return
 	PausedInputManager.blocked = true
@@ -186,22 +158,6 @@ func quit_story():
 
 	GameSession.resume(GameSession.PauseReason.STORY)
 	story_end.emit()
-
-func hide_live2D():
-	storyHolder.get_node("Live2D").visible = false
-	_show_line()
-
-func show_live2D():
-	storyHolder.get_node("Live2D").visible = true
-	_show_line()
-
-func change_live2D(texture_path: String):
-	live2d.texture = load(texture_path)
-	show_live2D()
-
-func change_name(speaker: String):
-	storySpeaker.text = speaker
-	_show_line()
 
 const BUTTON_ENTER_DURATION = 0.06
 

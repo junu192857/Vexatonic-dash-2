@@ -11,7 +11,6 @@ var instruction_index: int = 0
 @export var tutorialInstruction: Label
 
 const SCRIPT_PATH = "res://Scripts/Tutorial/script.txt"
-const INTRO_END_LINE := 24 # 첫 PHASE 1을 실행해 플레이를 시작한다.
 const INSTRUCTION_PATH = "res://Scripts/Tutorial/TutorialInstruction.txt"
 var instructions: PackedStringArray = []
 
@@ -42,7 +41,7 @@ func _ready() -> void:
 		push_warning("Tutorial instruction count does not match instruction triggers.")
 	await get_tree().process_frame
 	$TutorialBGMPlayer.play()
-	storyManager.start_story(SCRIPT_PATH, true, INTRO_END_LINE)
+	storyManager.start_story(SCRIPT_PATH, false)
 	print("starting tutorial..")
 
 func _process(_delta: float) -> void:
