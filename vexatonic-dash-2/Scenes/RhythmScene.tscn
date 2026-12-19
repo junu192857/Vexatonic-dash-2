@@ -29,13 +29,13 @@
 [ext_resource type="AudioStream" uid="uid://cuf0p0bn3f0j0" path="res://SFX/GuideTick.wav" id="24_guide"]
 [ext_resource type="AudioStream" uid="uid://c35k4clo5uabu" path="res://SFX/Ongeki_Button_Click.wav" id="25_tap"]
 [ext_resource type="AudioStream" uid="uid://bjnpkqvodg2k" path="res://SFX/JudgementMatTick.wav" id="26_mat_tick"]
-[ext_resource type="Texture2D" uid="uid://bjs8rapmb8ug6" path="res://Textures/Tutorial/KeyA.svg" id="30_hwecy"]
-[ext_resource type="Texture2D" uid="uid://brp0m1qwk6kyl" path="res://Textures/Tutorial/KeyS.svg" id="31_v8ek7"]
-[ext_resource type="Texture2D" uid="uid://bib34p7asugrv" path="res://Textures/Tutorial/KeyD.svg" id="32_4way7"]
-[ext_resource type="Texture2D" uid="uid://baho7y3ykb3qg" path="res://Textures/Tutorial/KeyJ.svg" id="33_hje0f"]
-[ext_resource type="Texture2D" uid="uid://bwrbdgg8kn0ng" path="res://Textures/Tutorial/KeyK.svg" id="34_kt8vq"]
-[ext_resource type="Texture2D" uid="uid://dfmlls7fc2po1" path="res://Textures/Tutorial/KeyL.svg" id="35_eom7d"]
-[ext_resource type="Texture2D" uid="uid://b4ovc2key0pjh" path="res://Textures/Tutorial/KeySpace.svg" id="36_space"]
+[ext_resource type="Texture2D" uid="uid://6b8a0eng6wyx" path="res://Textures/Tutorial/KeyA.svg" id="30_hwecy"]
+[ext_resource type="Texture2D" uid="uid://ddir5yr4cmpfl" path="res://Textures/Tutorial/KeyS.svg" id="31_v8ek7"]
+[ext_resource type="Texture2D" uid="uid://c74savkgfemwe" path="res://Textures/Tutorial/KeyD.svg" id="32_4way7"]
+[ext_resource type="Texture2D" uid="uid://dfr2puxtbbt4h" path="res://Textures/Tutorial/KeyJ.svg" id="33_hje0f"]
+[ext_resource type="Texture2D" uid="uid://d7kmawskui57" path="res://Textures/Tutorial/KeyK.svg" id="34_kt8vq"]
+[ext_resource type="Texture2D" uid="uid://uhkluxp366mf" path="res://Textures/Tutorial/KeyL.svg" id="35_eom7d"]
+[ext_resource type="Texture2D" uid="uid://jugyusbrgtuh" path="res://Textures/Tutorial/KeySpace.svg" id="36_space"]
 [ext_resource type="Script" uid="uid://c78mb6rmoymak" path="res://Scripts/UI/VScoreDisplay.gd" id="90_v_score"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
@@ -978,7 +978,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TutorialUI" type="Control" parent="CanvasLayer/Control" unique_id=1244903293]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1011,6 +1010,19 @@ texture = ExtResource("30_hwecy")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="A" type="Label" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/ASD/KeyA" unique_id=1015491323]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 64
+text = "A"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="KeyS" type="TextureRect" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/ASD" unique_id=1478161367]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
@@ -1018,12 +1030,38 @@ texture = ExtResource("31_v8ek7")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="S" type="Label" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/ASD/KeyS" unique_id=117323553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 64
+text = "S"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="KeyD" type="TextureRect" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/ASD" unique_id=1678282031]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture = ExtResource("32_4way7")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="D" type="Label" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/ASD/KeyD" unique_id=20062236]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 64
+text = "D"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="JKL" type="HBoxContainer" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard" unique_id=442888764]
 layout_mode = 2
@@ -1036,6 +1074,19 @@ texture = ExtResource("33_hje0f")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="J" type="Label" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/JKL/KeyJ" unique_id=930885476]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 64
+text = "J"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="KeyK" type="TextureRect" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/JKL" unique_id=1283774140]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
@@ -1043,12 +1094,38 @@ texture = ExtResource("34_kt8vq")
 expand_mode = 1
 stretch_mode = 5
 
+[node name="K" type="Label" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/JKL/KeyK" unique_id=1238118539]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 64
+text = "K"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="KeyL" type="TextureRect" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/JKL" unique_id=1227271895]
 custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 texture = ExtResource("35_eom7d")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="A" type="Label" parent="CanvasLayer/Control/TutorialUI/TutorialKeyboard/JKL/KeyL" unique_id=1118551470]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 64
+text = "L"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="KeySpace" type="TextureRect" parent="CanvasLayer/Control/TutorialUI" unique_id=1682840390]
 layout_mode = 1
@@ -1063,6 +1140,19 @@ mouse_filter = 2
 texture = ExtResource("36_space")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Space Bar" type="Label" parent="CanvasLayer/Control/TutorialUI/KeySpace" unique_id=819620304]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("18_qvaf3")
+theme_override_font_sizes/font_size = 52
+text = "Space  bar"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="TutorialInstruction" type="Label" parent="CanvasLayer/Control/TutorialUI" unique_id=893205286]
 layout_mode = 1
