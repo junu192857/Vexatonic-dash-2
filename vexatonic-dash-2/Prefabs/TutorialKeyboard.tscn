@@ -1,0 +1,64 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://Textures/Tutorial/KeyA.svg" id="1_A"]
+[ext_resource type="Texture2D" path="res://Textures/Tutorial/KeyS.svg" id="2_S"]
+[ext_resource type="Texture2D" path="res://Textures/Tutorial/KeyD.svg" id="3_D"]
+[ext_resource type="Texture2D" path="res://Textures/Tutorial/KeyJ.svg" id="4_J"]
+[ext_resource type="Texture2D" path="res://Textures/Tutorial/KeyK.svg" id="5_K"]
+[ext_resource type="Texture2D" path="res://Textures/Tutorial/KeyL.svg" id="6_L"]
+
+[node name="TutorialKeyboard" type="HBoxContainer"]
+offset_right = 704.0
+offset_bottom = 96.0
+theme_override_constants/separation = 96
+alignment = 1
+
+[node name="ASD" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="KeyA" type="TextureRect" parent="ASD"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("1_A")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyS" type="TextureRect" parent="ASD"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_S")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyD" type="TextureRect" parent="ASD"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("3_D")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="JKL" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="KeyJ" type="TextureRect" parent="JKL"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("4_J")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyK" type="TextureRect" parent="JKL"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("5_K")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="KeyL" type="TextureRect" parent="JKL"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("6_L")
+expand_mode = 1
+stretch_mode = 5
