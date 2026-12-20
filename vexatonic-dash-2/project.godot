@@ -43,7 +43,7 @@ window/stretch/aspect="keep_width"
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/polygon_control/plugin.cfg")
 
 [input]
 
