@@ -23,6 +23,8 @@
 [ext_resource type="Texture2D" uid="uid://pospungfudvw" path="res://Textures/TextureCandidant/StaticticsButton.png..png" id="20_m7n2d"]
 [ext_resource type="Script" uid="uid://dnx27ep8dgqmm" path="res://Scripts/MainMenu/StatisticsButton.gd" id="21_65hh5"]
 [ext_resource type="AudioStream" uid="uid://cvu1ws1b6qvxt" path="res://Songs/VD2_Windows_of_Light_Marimba.ogg" id="22_bgm"]
+[ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/Gradients/UIBackground.tres" id="23_leunp"]
+[ext_resource type="Shader" uid="uid://bwfapl2u8ioun" path="res://Shaders/NeonPanelBorder.gdshader" id="24_h1v62"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_profile_neon"]
 shader = ExtResource("17_profile_neon")
@@ -31,6 +33,20 @@ shader_parameter/frame_width_px = 8.0
 shader_parameter/neon_width_px = 5.0
 shader_parameter/glow_radius_px = 7.0
 shader_parameter/glow_strength = 0.22
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_leunp"]
+shader = ExtResource("24_h1v62")
+shader_parameter/frame_color = Color(0.035, 0.052, 0.09, 1)
+shader_parameter/neon_color = Color(1, 0.86, 0.22, 1)
+shader_parameter/frame_width_px = 12.0
+shader_parameter/neon_width_px = 4.0
+shader_parameter/neon_corner_radius_px = 14.0
+shader_parameter/glow_radius_px = 7.0
+shader_parameter/glow_strength = 0.24
+
+[sub_resource type="FontVariation" id="FontVariation_5h11f"]
+base_font = ExtResource("9_cmrfp")
+spacing_glyph = 12
 
 [node name="MainMenu" type="Node2D" unique_id=1665967289 node_paths=PackedStringArray("storyManager")]
 script = ExtResource("1_8saeu")
@@ -210,7 +226,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_xim88")
 theme_override_font_sizes/font_size = 42
-text = "설정 만지기"
+text = "설정"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -395,6 +411,250 @@ theme_override_font_sizes/font_size = 49
 text = "STATISTICS"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ProfilePanel" type="TextureRect" parent="CanvasLayer/Control" unique_id=634127447]
+visible = false
+material = SubResource("ShaderMaterial_leunp")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.083000004
+anchor_top = 0.21000001
+anchor_right = 0.656
+anchor_bottom = 0.79
+offset_left = 0.63998413
+offset_top = 0.19999695
+offset_right = 0.47998047
+offset_bottom = -0.2000122
+grow_vertical = 2
+texture = ExtResource("23_leunp")
+
+[node name="SubInfoText" type="Label" parent="CanvasLayer/Control/ProfilePanel" unique_id=221566722]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.089
+anchor_top = 0.179
+anchor_right = 0.513
+anchor_bottom = 0.273
+offset_left = 0.099998474
+offset_top = -0.054000854
+offset_right = -0.2999878
+offset_bottom = 0.102005005
+theme_override_fonts/font = ExtResource("9_cmrfp")
+theme_override_font_sizes/font_size = 36
+text = "NDM 게스트"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NicknameText" type="Label" parent="CanvasLayer/Control/ProfilePanel" unique_id=1899371399]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.083000004
+anchor_top = 0.28300002
+anchor_right = 0.50600004
+anchor_bottom = 0.404
+offset_left = -0.30000305
+offset_top = -0.15802002
+offset_right = 0.39996338
+offset_bottom = 0.09599304
+theme_override_fonts/font = SubResource("FontVariation_5h11f")
+theme_override_font_sizes/font_size = 64
+text = "GUEST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelText" type="Label" parent="CanvasLayer/Control/ProfilePanel" unique_id=1678198824]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16900001
+anchor_top = 0.508
+anchor_right = 0.24000001
+anchor_bottom = 0.60200006
+offset_left = 0.099990845
+offset_top = -0.0079956055
+offset_bottom = 0.14794922
+theme_override_fonts/font = ExtResource("9_cmrfp")
+theme_override_font_sizes/font_size = 36
+text = "Lv"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelValue" type="Label" parent="CanvasLayer/Control/ProfilePanel" unique_id=2012031941]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.32200003
+anchor_top = 0.49500003
+anchor_right = 0.393
+anchor_bottom = 0.597
+offset_left = -0.20004272
+offset_top = 0.12997437
+offset_right = -0.3000183
+offset_bottom = 0.27798462
+theme_override_fonts/font = ExtResource("9_cmrfp")
+theme_override_font_sizes/font_size = 54
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RatingText" type="Label" parent="CanvasLayer/Control/ProfilePanel" unique_id=1638863946]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.155
+anchor_top = 0.674
+anchor_right = 0.26500002
+anchor_bottom = 0.768
+offset_left = -0.5
+offset_top = 0.07598877
+offset_right = 0.49996948
+offset_bottom = 0.23199463
+theme_override_fonts/font = ExtResource("9_cmrfp")
+theme_override_font_sizes/font_size = 36
+text = "Rating"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RatingValue" type="Label" parent="CanvasLayer/Control/ProfilePanel" unique_id=157568708]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.28500003
+anchor_top = 0.661
+anchor_right = 0.42900002
+anchor_bottom = 0.76400006
+offset_left = 0.49996948
+offset_top = 0.21398926
+offset_right = 0.099975586
+offset_bottom = -0.2640381
+theme_override_fonts/font = ExtResource("9_cmrfp")
+theme_override_font_sizes/font_size = 54
+text = "5.000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightContent" type="Label" parent="CanvasLayer/Control/ProfilePanel" unique_id=1279390900]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.11800001
+anchor_right = 0.93200004
+anchor_bottom = 0.887
+offset_left = -6.0
+offset_top = 0.13199615
+offset_right = -0.20007324
+offset_bottom = -0.26202393
+text = "레이팅 반영곡을 넣을 예정"
+
+[node name="StaticticsPanel" type="TextureRect" parent="CanvasLayer/Control" unique_id=1778942855]
+visible = false
+material = SubResource("ShaderMaterial_leunp")
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.30800003
+anchor_top = 0.21000001
+anchor_right = 0.88100004
+anchor_bottom = 0.79
+offset_left = 0.6399536
+offset_top = 0.19999695
+offset_right = 0.47998047
+offset_bottom = -0.2000122
+grow_vertical = 2
+texture = ExtResource("23_leunp")
+
+[node name="NicknameText" type="Label" parent="CanvasLayer/Control/StaticticsPanel" unique_id=361420183]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.083000004
+anchor_top = 0.104
+anchor_right = 0.50600004
+anchor_bottom = 0.22500001
+offset_left = -0.30000305
+offset_top = -0.104003906
+offset_right = 0.39996338
+offset_bottom = 0.1499939
+theme_override_fonts/font = SubResource("FontVariation_5h11f")
+theme_override_font_sizes/font_size = 64
+text = "GUEST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelText" type="Label" parent="CanvasLayer/Control/StaticticsPanel" unique_id=154776791]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.467
+anchor_top = 0.128
+anchor_right = 0.53800005
+anchor_bottom = 0.22200002
+offset_left = 0.2999878
+offset_top = -0.12800598
+offset_right = 0.19995117
+offset_bottom = 0.02798462
+theme_override_fonts/font = ExtResource("9_cmrfp")
+theme_override_font_sizes/font_size = 36
+text = "Lv"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelValue" type="Label" parent="CanvasLayer/Control/StaticticsPanel" unique_id=739406722]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.527
+anchor_top = 0.11000001
+anchor_right = 0.59800005
+anchor_bottom = 0.21200001
+offset_left = 0.2999878
+offset_top = 0.13999939
+offset_right = 0.19995117
+offset_bottom = 0.28799438
+theme_override_fonts/font = ExtResource("9_cmrfp")
+theme_override_font_sizes/font_size = 54
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RatingText" type="Label" parent="CanvasLayer/Control/StaticticsPanel" unique_id=2047408983]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.63100004
+anchor_top = 0.117000006
+anchor_right = 0.74200004
+anchor_bottom = 0.21100001
+offset_left = -0.10003662
+offset_top = -0.2420044
+offset_right = -0.20007324
+offset_bottom = -0.086013794
+theme_override_fonts/font = ExtResource("9_cmrfp")
+theme_override_font_sizes/font_size = 36
+text = "Rating"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RatingValue" type="Label" parent="CanvasLayer/Control/StaticticsPanel" unique_id=2025851953]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.75500005
+anchor_top = 0.101
+anchor_right = 0.89800006
+anchor_bottom = 0.20300001
+offset_left = -0.50006104
+offset_top = -0.22600174
+offset_right = 0.19995117
+offset_bottom = -0.07800293
+theme_override_fonts/font = ExtResource("9_cmrfp")
+theme_override_font_sizes/font_size = 54
+text = "5.000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightContent" type="Label" parent="CanvasLayer/Control/StaticticsPanel" unique_id=977762986]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16000001
+anchor_top = 0.28800002
+anchor_right = 0.90500003
+anchor_bottom = 0.83100003
+offset_left = -1.5258789e-05
+offset_top = -0.28800964
+offset_right = -0.50006104
+offset_bottom = -0.20599365
+text = "플레이 카운트, 진행도 등을 넣을 예정"
 
 [node name="StoryControl" parent="CanvasLayer" unique_id=194327749 instance=ExtResource("11_if7li")]
 visible = false
