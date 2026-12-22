@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://l50nt5bpgqai"]
 
-[ext_resource type="Script" path="res://Scripts/Ingame/ScorePanel.gd" id="91_score_panel"]
 [ext_resource type="Script" uid="uid://d3surnw8o8126" path="res://Scripts/Ingame/RhythmManager.gd" id="2_wib5u"]
 [ext_resource type="PackedScene" uid="uid://byjtw0yjya7ia" path="res://Prefabs/Ingame/Note.tscn" id="3_4pq8y"]
 [ext_resource type="PackedScene" uid="uid://db3llundjhedf" path="res://Prefabs/Ingame/Character.tscn" id="3_wib5u"]
@@ -38,6 +37,7 @@
 [ext_resource type="Texture2D" uid="uid://uhkluxp366mf" path="res://Textures/Tutorial/KeyL.svg" id="35_eom7d"]
 [ext_resource type="Texture2D" uid="uid://jugyusbrgtuh" path="res://Textures/Tutorial/KeySpace.svg" id="36_space"]
 [ext_resource type="Script" uid="uid://c78mb6rmoymak" path="res://Scripts/UI/VScoreDisplay.gd" id="90_v_score"]
+[ext_resource type="Script" uid="uid://m0ymigm72qm4" path="res://Scripts/Ingame/ScorePanel.gd" id="91_score_panel"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -301,6 +301,7 @@ horizontal_alignment = 2
 script = ExtResource("90_v_score")
 
 [node name="ForcedStopSection" type="PanelContainer" parent="CanvasLayer/Control/ScorePanel/Content" unique_id=1697058118]
+custom_minimum_size = Vector2(243, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
@@ -316,10 +317,11 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="ForcedStopInfo" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows/ForcedStopPanel" unique_id=1438789805]
+custom_maximum_size = Vector2(1000, 1000)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("16_r4r31")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 24
 text = "SSS 미만 시 강제종료:"
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -329,6 +331,7 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="ForcedStopInfo" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows/ForcedStopScorePanel" unique_id=1138581811]
+custom_maximum_size = Vector2(1000, 1000)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.89, 1)
 theme_override_fonts/font = ExtResource("16_r4r31")
