@@ -37,6 +37,7 @@ extends Node
 
 
 func setup():
+	canvasLayer.get_node("Control/TrackInfo").setup(get_parent().levelData.metadata, GameSession.difficulty)
 	resultVScoreLabel.add_theme_color_override(&"font_color", VScoreDisplay.SCORE_COLOR)
 	set_cover()
 	_refresh_v_score()
