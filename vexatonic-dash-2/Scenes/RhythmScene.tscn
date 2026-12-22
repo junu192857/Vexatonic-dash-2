@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://l50nt5bpgqai"]
 
+[ext_resource type="Script" path="res://Scripts/Ingame/ScorePanel.gd" id="91_score_panel"]
 [ext_resource type="Script" uid="uid://d3surnw8o8126" path="res://Scripts/Ingame/RhythmManager.gd" id="2_wib5u"]
 [ext_resource type="PackedScene" uid="uid://byjtw0yjya7ia" path="res://Prefabs/Ingame/Note.tscn" id="3_4pq8y"]
 [ext_resource type="PackedScene" uid="uid://db3llundjhedf" path="res://Prefabs/Ingame/Character.tscn" id="3_wib5u"]
@@ -44,23 +45,11 @@ glow_enabled = true
 glow_intensity = 0.8
 glow_hdr_scale = 1.5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_score"]
-content_margin_left = 18.0
-content_margin_top = 12.0
-content_margin_right = 18.0
-content_margin_bottom = 14.0
-bg_color = Color(0.034, 0.041, 0.065, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0.94, 0.97, 1, 0.44)
-shadow_size = 8
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_score"]
+content_margin_left = 32.0
+content_margin_top = 21.0
+content_margin_right = 20.0
+content_margin_bottom = 26.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_forced_stop"]
 content_margin_left = 12.0
@@ -266,7 +255,8 @@ offset_left = -8.0
 offset_right = -0.5600281
 offset_bottom = 0.519989
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_score")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_score")
+script = ExtResource("91_score_panel")
 
 [node name="Content" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel" unique_id=165487724]
 layout_mode = 2
