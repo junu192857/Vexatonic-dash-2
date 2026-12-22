@@ -5,6 +5,9 @@ const FACE := Color(0, 0, 0, 0.78)
 const EDGE := Color(0.44, 0.44, 0.48, 0.92)
 const STOP_FACE := Color(0.25, 0.135, 0.145, 0.88)
 const STOP_EDGE := Color(0.39, 0.20, 0.21, 0.92)
+const STOP_FILL := Color(0.77, 0.035, 0.085, 1)
+const STOP_GLOW := Color(1, 0.025, 0.06, 0.095)
+const STOP_GLOW_SIZE := 12
 const PURPLE := Color("#b526ff")
 const DEPTH := 6.0
 const CUT := 38.0
@@ -16,8 +19,17 @@ const STRIP := 4.0
 func _ready() -> void:
 	resized.connect(queue_redraw)
 	forced_stop_section.visibility_changed.connect(queue_redraw)
+	forced_stop_section.draw.connect(_draw_stop_section)
+	forced_stop_section.queue_redraw()
 	score_holder.minimum_size_changed.connect(_align_stop_section)
 	_align_stop_section()
+
+func _draw_stop_section() -> void:
+	# Nested axis-aligned rectangles keep the glow square all the way to its outer edge.
+	var rect := Rect2(Vector2.ZERO, forced_stop_section.size)
+	for spread in range(STOP_GLOW_SIZE, 0, -1):
+		forced_stop_section.draw_rect(rect.grow(spread), STOP_GLOW)
+	forced_stop_section.draw_rect(rect, STOP_FILL)
 
 func _align_stop_section() -> void:
 	# Both children shrink to the center of Content, so equal widths align their left edges.
