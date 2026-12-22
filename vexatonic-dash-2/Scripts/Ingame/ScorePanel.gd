@@ -3,13 +3,18 @@ extends PanelContainer
 
 const FACE := Color(0, 0, 0, 0.78)
 const EDGE := Color(0.44, 0.44, 0.48, 0.92)
+const STOP_FACE := Color(0.25, 0.135, 0.145, 0.88)
+const STOP_EDGE := Color(0.39, 0.20, 0.21, 0.92)
 const PURPLE := Color("#b526ff")
 const DEPTH := 6.0
 const CUT := 38.0
 const STRIP := 4.0
 
+@onready var forced_stop_section: Control = $Content/ForcedStopSection
+
 func _ready() -> void:
 	resized.connect(queue_redraw)
+	forced_stop_section.visibility_changed.connect(queue_redraw)
 
 func _draw() -> void:
 	var w := size.x
@@ -21,13 +26,24 @@ func _draw() -> void:
 	var foot := Vector2(w - CUT, h)
 	var left := Vector2(0, h)
 	var drop := Vector2.DOWN * DEPTH
+	var show_stop := forced_stop_section.visible
 	# Only the bottom and bevel have a visible side face.
 	draw_colored_polygon(PackedVector2Array([
 		left, foot, corner, corner + drop, foot + drop, left + drop
-	]), EDGE)
-	draw_colored_polygon(PackedVector2Array([
-		Vector2.ZERO, Vector2(w, 0), corner, foot, left
-	]), FACE)
+	]), STOP_EDGE if show_stop else EDGE)
+
+	if show_stop:
+		# Keep the score area black and match the bevel to the vertical gradient.
+		var fade_y := h * 0.45
+		var bevel_color := FACE.lerp(STOP_FACE, (corner.y - fade_y) / (h - fade_y))
+		draw_rect(Rect2(0, 0, w, fade_y), FACE)
+		draw_polygon(PackedVector2Array([
+			Vector2(0, fade_y), Vector2(w, fade_y), corner, foot, left
+		]), PackedColorArray([FACE, FACE, bevel_color, STOP_FACE, STOP_FACE]))
+	else:
+		draw_colored_polygon(PackedVector2Array([
+			Vector2.ZERO, Vector2(w, 0), corner, foot, left
+		]), FACE)
 
 	# The panel extends 8 px past the left screen edge.
 	var origin := Vector2(21, 11)
