@@ -8,15 +8,18 @@ const STOP_EDGE := Color(0.39, 0.20, 0.21, 0.92)
 const STOP_FILL := Color(0.33, 0.017, 0.037, 1.0)
 const STOP_GLOW := Color(0.51, 0.01, 0.027, 0.094)
 const STOP_GLOW_SIZE := 6
-const PURPLE := Color("#b526ff")
 const DEPTH := 6.0
 const CUT := 38.0
 const STRIP := 4.0
+
+var strip_color: Color = GameConstants.DIFFICULTY_TINTS[2]
 
 @onready var score_holder: VBoxContainer = $Content/ScoreTextHolder
 @onready var forced_stop_section: Control = $Content/ForcedStopSection
 
 func _ready() -> void:
+	if not Engine.is_editor_hint():
+		strip_color = GameConstants.DIFFICULTY_TINTS[GameSession.difficulty]
 	resized.connect(queue_redraw)
 	forced_stop_section.visibility_changed.connect(queue_redraw)
 	forced_stop_section.draw.connect(_draw_stop_section)
@@ -88,5 +91,5 @@ func _strip(origin: Vector2, axis: Vector2, start: float, end: float, square_sta
 	var outline := points.duplicate()
 	outline.append(points[0])
 	for width in [12.0, 8.0, 4.0]:
-		draw_polyline(outline, Color(PURPLE, 0.48 / width), width, true)
-	draw_colored_polygon(points, PURPLE)
+		draw_polyline(outline, Color(strip_color, 0.48 / width), width, true)
+	draw_colored_polygon(points, strip_color)
