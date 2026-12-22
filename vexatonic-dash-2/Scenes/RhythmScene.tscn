@@ -39,6 +39,25 @@
 [ext_resource type="Script" uid="uid://c78mb6rmoymak" path="res://Scripts/UI/VScoreDisplay.gd" id="90_v_score"]
 [ext_resource type="Script" uid="uid://m0ymigm72qm4" path="res://Scripts/Ingame/ScorePanel.gd" id="91_score_panel"]
 
+[ext_resource type="Script" uid="uid://biyd8nb610cfv" path="res://Scripts/UI/PolygonControl.gd" id="92_polygon"]
+[ext_resource type="Script" path="res://Scripts/Ingame/TrackInfo.gd" id="93_track"]
+
+[sub_resource type="Gradient" id="Gradient_difficulty"]
+colors = PackedColorArray(0.46, 0.46, 0.46, 1, 0.2, 0.2, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_difficulty"]
+gradient = SubResource("Gradient_difficulty")
+width = 512
+height = 4
+
+[sub_resource type="Gradient" id="Gradient_song"]
+colors = PackedColorArray(0.27, 0.27, 0.27, 1, 0.09, 0.09, 0.09, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_song"]
+gradient = SubResource("Gradient_song")
+width = 512
+height = 4
+
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
 glow_enabled = true
@@ -339,6 +358,103 @@ theme_override_font_sizes/font_size = 22
 text = "앞으로 1000000"
 horizontal_alignment = 1
 autowrap_mode = 3
+
+[node name="TrackInfo" type="Control" parent="CanvasLayer/Control"]
+z_index = 2
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -506.0
+offset_top = -161.0
+offset_right = -26.0
+offset_bottom = -27.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("93_track")
+
+[node name="DifficultyShadow" type="Control" parent="CanvasLayer/Control/TrackInfo"]
+layout_mode = 0
+offset_left = 173.0
+offset_top = 6.0
+offset_right = 473.0
+offset_bottom = 62.0
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(0.115, 0, 1, 0, 1, 1, 0, 1)
+color = Color(0.34, 0.34, 0.38, 1)
+
+[node name="DifficultyPanel" type="Control" parent="CanvasLayer/Control/TrackInfo"]
+layout_mode = 0
+offset_left = 180.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 56.0
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(0.115, 0, 1, 0, 1, 1, 0, 1)
+color = Color(0.8, 0.4, 1, 1)
+texture = SubResource("GradientTexture2D_difficulty")
+border_width = 2.0
+border_color = Color(0.03, 0.025, 0.045, 1)
+
+[node name="Difficulty" type="Label" parent="CanvasLayer/Control/TrackInfo/DifficultyPanel"]
+layout_mode = 0
+offset_left = 38.0
+offset_right = 286.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("18_twb25")
+theme_override_font_sizes/font_size = 28
+text = "Vex  11"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="SongShadow" type="Control" parent="CanvasLayer/Control/TrackInfo"]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 62.0
+offset_right = 473.0
+offset_bottom = 140.0
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(0.1, 0, 1, 0, 1, 1, 0, 1)
+color = Color(0.34, 0.34, 0.38, 1)
+
+[node name="SongPanel" type="Control" parent="CanvasLayer/Control/TrackInfo"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 56.0
+offset_right = 480.0
+offset_bottom = 134.0
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(0.1, 0, 1, 0, 1, 1, 0, 1)
+color = Color(0.8, 0.4, 1, 1)
+texture = SubResource("GradientTexture2D_song")
+border_width = 2.0
+border_color = Color(0.03, 0.025, 0.045, 1)
+
+[node name="SongTitle" type="Label" parent="CanvasLayer/Control/TrackInfo/SongPanel"]
+layout_mode = 0
+offset_left = 51.0
+offset_right = 466.0
+offset_bottom = 78.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("18_twb25")
+theme_override_font_sizes/font_size = 36
+text = "Music Name"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="LampTextHolder" type="Control" parent="CanvasLayer/Control" unique_id=442854916]
 z_index = 4
