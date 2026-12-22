@@ -51,14 +51,11 @@ content_margin_top = 31.0
 content_margin_right = 20.0
 content_margin_bottom = 26.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_forced_stop"]
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_forced_stop"]
 content_margin_left = 8.0
 content_margin_top = 9.0
 content_margin_right = 8.0
 content_margin_bottom = 9.0
-bg_color = Color(0.77, 0.035, 0.085, 1)
-shadow_color = Color(1, 0.025, 0.06, 0.72)
-shadow_size = 12
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pdrka"]
 shader = ExtResource("21_402nt")
@@ -307,7 +304,7 @@ script = ExtResource("90_v_score")
 layout_mode = 2
 size_flags_horizontal = 4
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_forced_stop")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_forced_stop")
 
 [node name="Rows" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection" unique_id=1335261546]
 layout_mode = 2
