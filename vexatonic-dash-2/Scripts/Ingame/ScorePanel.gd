@@ -10,11 +10,18 @@ const DEPTH := 6.0
 const CUT := 38.0
 const STRIP := 4.0
 
+@onready var score_holder: VBoxContainer = $Content/ScoreTextHolder
 @onready var forced_stop_section: Control = $Content/ForcedStopSection
 
 func _ready() -> void:
 	resized.connect(queue_redraw)
 	forced_stop_section.visibility_changed.connect(queue_redraw)
+	score_holder.minimum_size_changed.connect(_align_stop_section)
+	_align_stop_section()
+
+func _align_stop_section() -> void:
+	# Both children shrink to the center of Content, so equal widths align their left edges.
+	forced_stop_section.custom_minimum_size.x = score_holder.get_combined_minimum_size().x
 
 func _draw() -> void:
 	var w := size.x
