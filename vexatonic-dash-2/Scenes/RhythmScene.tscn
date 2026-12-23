@@ -40,6 +40,7 @@
 [ext_resource type="Script" uid="uid://m0ymigm72qm4" path="res://Scripts/Ingame/ScorePanel.gd" id="91_score_panel"]
 [ext_resource type="Script" uid="uid://biyd8nb610cfv" path="res://Scripts/UI/PolygonControl.gd" id="92_polygon"]
 [ext_resource type="Script" uid="uid://unwjnmmrdxq6" path="res://Scripts/Ingame/TrackInfo.gd" id="93_track"]
+[ext_resource type="FontFile" path="res://Fonts/VexaLamp.ttf" id="94_vexa_lamp"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -544,26 +545,69 @@ text = "FULL COMBO!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FullVexatonicText" type="Label" parent="CanvasLayer/Control/LampTextHolder" unique_id=536036725]
+[node name="FullVexatonic" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=536036725]
 visible = false
-clip_contents = true
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.3
-anchor_right = 0.85
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
 anchor_bottom = 0.5
-focus_mode = 3
-mouse_filter = 0
-theme_override_colors/font_color = Color(1, 0.25882354, 1, 1)
-theme_override_colors/font_shadow_color = Color(1, 0.6133026, 0.83044773, 0.3137255)
-theme_override_constants/shadow_offset_x = 5
-theme_override_constants/shadow_offset_y = 5
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_outline_size = 10
-theme_override_font_sizes/font_size = 150
-text = "FULL VEXATONIC!!"
-horizontal_alignment = 1
+offset_left = -760.0
+offset_top = -295.0
+offset_right = 760.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FullText" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809341]
+layout_mode = 0
+offset_top = 62.0
+offset_right = 500.0
+offset_bottom = 252.0
+theme_override_colors/font_color = Color(1, 0.76, 0.99, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.025, 0.24, 1)
+theme_override_colors/font_shadow_color = Color(0.95, 0.12, 0.69, 0.9)
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 190
+text = "FULL"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Slash" type="Control" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809342]
+layout_mode = 0
+offset_left = 404.0
+offset_right = 638.0
+offset_bottom = 500.0
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(1, 0, 0.552, 0.5, 0, 1, 0.448, 0.5)
+color = Color(1, 0.94, 1, 1)
+border_width = 3.0
+border_color = Color(1, 0.22, 0.77, 1)
+glow_width = 6.0
+
+[node name="VexatonicText" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809343]
+layout_mode = 0
+offset_left = 545.0
+offset_top = 240.0
+offset_right = 1520.0
+offset_bottom = 400.0
+theme_override_colors/font_color = Color(1, 0.32, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.025, 0.24, 1)
+theme_override_colors/font_shadow_color = Color(0.64, 0.1, 0.69, 0.95)
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 160
+text = "VEXATONIC"
 vertical_alignment = 1
 
 [node name="PerfectPaintText" type="Label" parent="CanvasLayer/Control/LampTextHolder" unique_id=1974658059]
