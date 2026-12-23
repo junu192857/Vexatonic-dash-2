@@ -163,8 +163,9 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 
 	tween.tween_property(full_text, "position:x", full_x, 0.2) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_interval(0.5)
 	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, 0.16)
-	tween.tween_interval(0.04)
+	tween.tween_interval(0.5)
 
 	# 빛이 양끝에서 줄어드는 동안 VEXATONIC도 동시에 제자리로 들어온다.
 	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
