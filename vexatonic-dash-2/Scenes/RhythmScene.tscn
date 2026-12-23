@@ -40,7 +40,7 @@
 [ext_resource type="Script" uid="uid://m0ymigm72qm4" path="res://Scripts/Ingame/ScorePanel.gd" id="91_score_panel"]
 [ext_resource type="Script" uid="uid://biyd8nb610cfv" path="res://Scripts/UI/PolygonControl.gd" id="92_polygon"]
 [ext_resource type="Script" uid="uid://unwjnmmrdxq6" path="res://Scripts/Ingame/TrackInfo.gd" id="93_track"]
-[ext_resource type="FontFile" path="res://Fonts/VexaLamp.ttf" id="94_vexa_lamp"]
+[ext_resource type="FontFile" uid="uid://cjnp3ijv3elar" path="res://Fonts/VexaLamp.ttf" id="94_vexa_lamp"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -90,6 +90,14 @@ height = 128
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_eom7d"]
+offsets = PackedFloat32Array(0, 0.4722222, 1)
+colors = PackedColorArray(1, 1, 1, 0.5529412, 1, 0.53333336, 1, 1, 1, 1, 1, 0.5686275)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5h11f"]
+gradient = SubResource("Gradient_eom7d")
+fill_to = Vector2(1, 0.25719425)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pdrka"]
 shader = ExtResource("21_402nt")
@@ -561,7 +569,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="FullVexatonic" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=536036725]
-visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -582,8 +589,8 @@ offset_top = 62.0
 offset_right = 500.0
 offset_bottom = 252.0
 theme_override_colors/font_color = Color(1, 0.76, 0.99, 1)
-theme_override_colors/font_outline_color = Color(0.18, 0.025, 0.24, 1)
 theme_override_colors/font_shadow_color = Color(0.95, 0.12, 0.69, 0.9)
+theme_override_colors/font_outline_color = Color(0.18, 0.025, 0.24, 1)
 theme_override_constants/shadow_offset_x = -3
 theme_override_constants/shadow_offset_y = 7
 theme_override_constants/outline_size = 10
@@ -605,7 +612,7 @@ texture = SubResource("GradientTexture2D_beam")
 expand_mode = 1
 
 [node name="Slash" type="Control" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809342]
-layout_mode = 0
+anchors_preset = 0
 offset_left = 404.0
 offset_right = 638.0
 offset_bottom = 500.0
@@ -624,7 +631,6 @@ material = SubResource("CanvasItemMaterial_beam")
 layout_mode = 0
 offset_right = 104.0
 offset_bottom = 128.0
-mouse_filter = 2
 texture = SubResource("GradientTexture2D_beam")
 patch_margin_top = 63
 patch_margin_bottom = 63
@@ -636,8 +642,8 @@ offset_top = 240.0
 offset_right = 1520.0
 offset_bottom = 400.0
 theme_override_colors/font_color = Color(1, 0.32, 0.95, 1)
-theme_override_colors/font_outline_color = Color(0.18, 0.025, 0.24, 1)
 theme_override_colors/font_shadow_color = Color(0.64, 0.1, 0.69, 0.95)
+theme_override_colors/font_outline_color = Color(0.18, 0.025, 0.24, 1)
 theme_override_constants/shadow_offset_x = -3
 theme_override_constants/shadow_offset_y = 7
 theme_override_constants/outline_size = 10
@@ -664,7 +670,7 @@ text = "Perfect Paint"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="VexatonicFlash" type="ColorRect" parent="CanvasLayer/Control/LampTextHolder" unique_id=1601809346]
+[node name="VexatonicFlash" type="TextureRect" parent="CanvasLayer/Control/LampTextHolder" unique_id=928641950]
 visible = false
 z_index = 1
 layout_mode = 1
@@ -674,7 +680,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(1, 1, 1, 1)
+texture = SubResource("GradientTexture2D_5h11f")
 
 [node name="ResultPanelHolder" type="ColorRect" parent="CanvasLayer/Control" unique_id=2075620177]
 visible = false
