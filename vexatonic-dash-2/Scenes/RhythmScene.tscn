@@ -76,6 +76,21 @@ gradient = SubResource("Gradient_song")
 width = 512
 height = 4
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_beam"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_beam"]
+offsets = PackedFloat32Array(0, 0.05, 0.16, 0.35, 0.65, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.95, 1, 1, 1, 0.48, 0.88, 0.95, 1, 0.12, 0.65, 0.62, 0.84, 0.04, 0.8, 0.16, 0.6, 0, 0.86, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_beam"]
+gradient = SubResource("Gradient_beam")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pdrka"]
 shader = ExtResource("21_402nt")
 shader_parameter/frame_color = Color(0.035, 0.052, 0.09, 1)
@@ -579,6 +594,16 @@ text = "FULL"
 horizontal_alignment = 2
 vertical_alignment = 1
 
+[node name="BeamSource" type="TextureRect" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809344]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_beam")
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 400.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_beam")
+expand_mode = 1
+
 [node name="Slash" type="Control" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809342]
 layout_mode = 0
 offset_left = 404.0
@@ -586,11 +611,23 @@ offset_right = 638.0
 offset_bottom = 500.0
 mouse_filter = 2
 script = ExtResource("92_polygon")
-points = PackedVector2Array(1, 0, 0.552, 0.5, 0, 1, 0.448, 0.5)
+points = PackedVector2Array(1, 0, 0.536, 0.5, 0, 1, 0.464, 0.5)
 color = Color(1, 0.94, 1, 1)
 border_width = 3.0
 border_color = Color(1, 0.22, 0.77, 1)
 glow_width = 6.0
+
+[node name="SideGlow" type="NinePatchRect" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic/Slash" unique_id=1601809345]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+material = SubResource("CanvasItemMaterial_beam")
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 128.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_beam")
+patch_margin_top = 63
+patch_margin_bottom = 63
 
 [node name="VexatonicText" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809343]
 layout_mode = 0
