@@ -153,8 +153,8 @@ func _animate_full_combo(tween: Tween) -> void:
 	full_combo.show()
 	full_combo.queue_redraw()
 	_emit_full_combo_dots()
-	full_combo_flash.modulate.a = 1.0
-	tween.tween_property(full_combo_flash, "modulate:a", 0.0, 0.85) \
+	full_combo_flash.modulate.a = 0.5
+	tween.tween_property(full_combo_flash, "modulate:a", 0.1, 4.0) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 
