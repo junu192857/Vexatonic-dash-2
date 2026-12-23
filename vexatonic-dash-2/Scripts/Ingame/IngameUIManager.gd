@@ -24,7 +24,7 @@ extends Node
 @onready var full_combo_text: Label = full_combo.get_node("FullComboText")
 @onready var full_combo_shadow: Label = full_combo_text.get_node("FullComboShadow")
 @onready var full_combo_dots: CPUParticles2D = full_combo.get_node("Dots")
-@onready var full_combo_flash: ColorRect = full_combo.get_node("Flash")
+@onready var full_combo_flash: TextureRect = full_combo.get_node("FullComboFlash")
 @onready var full_vexatonic: Control = lampTextHolder.get_node("FullVexatonic")
 @onready var electric_effect: ElectricEffect = canvasLayer.get_node("Control/ElectricEffect")
 @onready var full_text: Label = full_vexatonic.get_node("FullText")
@@ -158,7 +158,7 @@ func _animate_full_combo(tween: Tween) -> void:
 	full_combo_flash.modulate.a = 0.5
 	tween.tween_property(full_combo_flash, "modulate:a", 0.1, DURATION) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_flicker_full_combo_shadow(tween, DURATION)
+	_flicker_full_combo_shadow(tween, 2.0)
 
 
 func _flicker_full_combo_shadow(tween: Tween, duration: float) -> void:
