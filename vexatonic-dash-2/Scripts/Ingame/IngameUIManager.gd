@@ -23,7 +23,9 @@ extends Node
 @onready var full_combo_text: Label = lampTextHolder.get_node("FullComboText")
 @onready var full_vexatonic: Control = lampTextHolder.get_node("FullVexatonic")
 @onready var full_text: Label = full_vexatonic.get_node("FullText")
+@onready var beam_source: TextureRect = full_vexatonic.get_node("BeamSource")
 @onready var slash: PolygonControl = full_vexatonic.get_node("Slash")
+@onready var side_glow: NinePatchRect = slash.get_node("SideGlow")
 @onready var vexatonic_text: Label = full_vexatonic.get_node("VexatonicText")
 @onready var perfect_paint_text: Label = lampTextHolder.get_node("PerfectPaintText")
 
@@ -136,13 +138,12 @@ const COUNT_PADDING_COLOR := Color(1, 1, 1, 0.4)
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
 func _animate_full_vexatonic(tween: Tween) -> void:
-	const SETTLE_TIME := 0.3
+	const FLY_TIME := 0.3
 	const MARGIN := 32.0
 	var full_x := full_text.position.x
 	var vexatonic_x := vexatonic_text.position.x
 	var slash_position := slash.position
 	var core_color := slash.color
-	var glow_width := slash.glow_width
 	var border_color := slash.border_color
 
 	# 램프 영역은 화면 전체를 채운다. 그림자까지 화면 밖에서 출발시킨다.
@@ -150,30 +151,43 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 	full_text.position.x = screen_left - full_text.size.x - MARGIN
 	vexatonic_text.position.x = screen_left + lampTextHolder.size.x + MARGIN
 
-	# 사선의 오른쪽 위 끝을 같은 기울기로 화면 위까지 연장해 발사점으로 사용한다.
-	var top_distance := full_vexatonic.position.y + slash_position.y + MARGIN
-	var beam_scale := (lampTextHolder.size.y + 2.0 * MARGIN) / slash.size.y
+	# 사선을 연장한 선과 화면 상단이 만나는 지점에 광원을 고정한다.
+	var direction := Vector2(-slash.size.x, slash.size.y)
+	var top_distance := full_vexatonic.position.y + slash_position.y
+	var beam_scale := (lampTextHolder.size.y + MARGIN) / slash.size.y
 	slash.pivot_offset = Vector2(slash.size.x, 0.0)
-	slash.position += Vector2(slash.size.x / slash.size.y, -1.0) * top_distance
+	slash.position -= direction * (top_distance / slash.size.y)
+	beam_source.position = slash.position + slash.pivot_offset - beam_source.size * 0.5
+	beam_source.modulate.a = 0.0
+
+	# 후광의 양 끝은 둥글게 유지하고, 가운데만 사선 길이만큼 늘린다.
+	side_glow.size.y = direction.length() + side_glow.patch_margin_top + side_glow.patch_margin_bottom
+	side_glow.pivot_offset = side_glow.size * 0.5
+	side_glow.position = slash.size * 0.5 - side_glow.pivot_offset
+	side_glow.rotation = Vector2.DOWN.angle_to(direction)
+	side_glow.modulate.a = 1.0
+	slash.hide()
 	slash.scale = Vector2.ZERO
 	slash.color = Color(2.0, 2.0, 2.0)
-	slash.glow_width = 32.0
 	slash.border_color = Color(1.5, 0.75, 1.25)
 	full_vexatonic.show()
 
-	tween.tween_property(full_text, "position:x", full_x, 0.4) \
+	tween.tween_property(beam_source, "modulate:a", 1.0, 0.7)
+	tween.tween_callback(slash.show)
+	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, FLY_TIME)
+	tween.parallel().tween_property(full_text, "position:x", full_x, FLY_TIME) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, 0.3)
-	tween.tween_interval(0.5)
+	tween.tween_interval(0.4)
 
 	# 빛이 양끝에서 줄어드는 동안 VEXATONIC도 동시에 제자리로 들어온다.
 	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(slash, "position", slash_position, SETTLE_TIME)
-	tween.parallel().tween_property(slash, "scale", Vector2.ONE, SETTLE_TIME)
-	tween.parallel().tween_property(slash, "color", core_color, SETTLE_TIME)
-	tween.parallel().tween_property(slash, "glow_width", glow_width, SETTLE_TIME)
-	tween.parallel().tween_property(slash, "border_color", border_color, SETTLE_TIME)
-	tween.parallel().tween_property(vexatonic_text, "position:x", vexatonic_x, 0.4)
+	tween.tween_property(vexatonic_text, "position:x", vexatonic_x, FLY_TIME)
+	tween.parallel().tween_property(beam_source, "modulate:a", 0.0, FLY_TIME)
+	tween.parallel().tween_property(side_glow, "modulate:a", 0.0, FLY_TIME)
+	tween.parallel().tween_property(slash, "position", slash_position, FLY_TIME)
+	tween.parallel().tween_property(slash, "scale", Vector2.ONE, FLY_TIME)
+	tween.parallel().tween_property(slash, "color", core_color, FLY_TIME)
+	tween.parallel().tween_property(slash, "border_color", border_color, FLY_TIME)
 	tween.set_trans(Tween.TRANS_LINEAR)
 
 
