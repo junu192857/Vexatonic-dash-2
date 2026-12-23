@@ -746,7 +746,7 @@ func put_keyframe_indicator():
 	var indicator = NOTE_SCENE.instantiate()
 	add_child(indicator)
 	indicator.global_position = Vector2(PositionCalculator.get_posx_from_time(target_keyframe.kf.x), target_keyframe.kf.y)
-	indicator.sprite.modulate = Color(0,0,0)
+	indicator.body.modulate = Color(0,0,0)
 	return indicator
 
 # 마우스가 정상 위치에 있는지 확인. 해당 위치에 있어야 preview를 볼 수 있다.
