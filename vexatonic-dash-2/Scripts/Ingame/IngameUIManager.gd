@@ -138,9 +138,29 @@ func _on_status_update(status: GameStatus) -> void:
 const COUNT_PADDING_COLOR := Color(1, 1, 1, 0.4)
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
+func _fit_resting_slash() -> void:
+	const HEIGHT_RATIO := 0.9
+	var height := lampTextHolder.size.y
+	var top := height * (1.0 - HEIGHT_RATIO) * 0.5 - full_vexatonic.position.y
+	var ratio := height * HEIGHT_RATIO / slash.size.y
+	# 기존 사선의 기울기와 경로를 유지하면서 위아래에 5%씩 남긴다.
+	var slope := slash.size.x / slash.size.y
+	var right := slash.position.x + slash.size.x + (slash.position.y - top) * slope
+	slash.size *= ratio
+	slash.position = Vector2(right - slash.size.x, top)
+
+	# 중앙 두 꼭짓점의 실제 간격과 발사 시 후광 폭은 그대로 유지한다.
+	var points := slash.points.duplicate()
+	for i in [1, 3]:
+		points[i].x = 0.5 + (points[i].x - 0.5) / ratio
+	slash.points = points
+	side_glow.size.x *= ratio
+
+
 func _animate_full_vexatonic(tween: Tween) -> void:
 	const FLY_TIME := 0.3
 	const MARGIN := 32.0
+	_fit_resting_slash()
 	var full_x := full_text.position.x
 	var vexatonic_x := vexatonic_text.position.x
 	var slash_position := slash.position
@@ -175,7 +195,7 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 
 	tween.tween_property(beam_source, "modulate:a", 1.0, 0.7)
 	tween.tween_callback(slash.show)
-	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, FLY_TIME)
+	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, 0.1)
 	tween.parallel().tween_property(full_text, "position:x", full_x, FLY_TIME) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_interval(0.4)
