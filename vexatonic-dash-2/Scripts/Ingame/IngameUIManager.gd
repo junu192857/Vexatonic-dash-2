@@ -161,10 +161,9 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 	slash.border_color = Color(1.5, 0.75, 1.25)
 	full_vexatonic.show()
 
-	tween.tween_property(full_text, "position:x", full_x, 0.2) \
+	tween.tween_property(full_text, "position:x", full_x, 0.4) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_interval(0.5)
-	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, 0.16)
+	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, 0.3)
 	tween.tween_interval(0.5)
 
 	# 빛이 양끝에서 줄어드는 동안 VEXATONIC도 동시에 제자리로 들어온다.
@@ -174,7 +173,7 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 	tween.parallel().tween_property(slash, "color", core_color, SETTLE_TIME)
 	tween.parallel().tween_property(slash, "glow_width", glow_width, SETTLE_TIME)
 	tween.parallel().tween_property(slash, "border_color", border_color, SETTLE_TIME)
-	tween.parallel().tween_property(vexatonic_text, "position:x", vexatonic_x, SETTLE_TIME)
+	tween.parallel().tween_property(vexatonic_text, "position:x", vexatonic_x, 0.4)
 	tween.set_trans(Tween.TRANS_LINEAR)
 
 
