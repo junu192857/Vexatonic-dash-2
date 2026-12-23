@@ -576,7 +576,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="FullCombo" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=1601809348]
-visible = false
 material = SubResource("CanvasItemMaterial_beam")
 layout_mode = 1
 anchors_preset = 15
@@ -670,6 +669,7 @@ mouse_filter = 2
 color = Color(0.85, 0.97, 1, 0.9)
 
 [node name="FullVexatonic" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=536036725]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1610,5 +1610,5 @@ vertical_alignment = 1
 visible = false
 
 [connection signal="status_updated" from="RhythmManager/IngameDataManager" to="RhythmManager/IngameUIManager" method="_on_status_update"]
-[connection signal="pressed" from="CanvasLayer/Control/ResultPanelHolder/ResultPanel/ConstantLabelHolder/Button" to="RhythmManager/IngameUIManager" method="_on_result_confirm"]
 [connection signal="draw" from="CanvasLayer/Control/LampTextHolder/FullCombo" to="RhythmManager/IngameUIManager" method="_draw_full_combo_glow"]
+[connection signal="pressed" from="CanvasLayer/Control/ResultPanelHolder/ResultPanel/ConstantLabelHolder/Button" to="RhythmManager/IngameUIManager" method="_on_result_confirm"]
