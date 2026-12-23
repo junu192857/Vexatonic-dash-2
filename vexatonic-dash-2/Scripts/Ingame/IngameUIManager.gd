@@ -29,6 +29,7 @@ extends Node
 @onready var vexatonic_text: Label = full_vexatonic.get_node("VexatonicText")
 @onready var vexatonic_flash: TextureRect = lampTextHolder.get_node("VexatonicFlash")
 @onready var perfect_paint_text: Label = lampTextHolder.get_node("PerfectPaintText")
+var _beam_pulse: Tween
 
 @onready var resultPanel = resultPanelHolder.get_node("ResultPanel")
 @onready var scoreText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/ScoreText")
@@ -95,6 +96,9 @@ func refresh_UI():
 
 
 func _hide_lamps() -> void:
+	if _beam_pulse:
+		_beam_pulse.kill()
+		_beam_pulse = null
 	for lamp in [game_over_text, game_finished_text, full_combo_text, full_vexatonic, perfect_paint_text]:
 		lamp.hide()
 
@@ -138,12 +142,10 @@ func _on_status_update(status: GameStatus) -> void:
 const COUNT_PADDING_COLOR := Color(1, 1, 1, 0.4)
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
-func _fit_resting_slash() -> void:
-	const HEIGHT_RATIO := 0.9
-	var height := lampTextHolder.size.y
-	var top := height * (1.0 - HEIGHT_RATIO) * 0.5 - full_vexatonic.position.y
-	var ratio := height * HEIGHT_RATIO / slash.size.y
-	# 기존 사선의 기울기와 경로를 유지하면서 위아래에 5%씩 남긴다.
+func _fit_slash_to_screen() -> void:
+	# 기존 기울기를 유지하며 화면 상단부터 하단까지 사선을 연장한다.
+	var top := -full_vexatonic.position.y
+	var ratio := lampTextHolder.size.y / slash.size.y
 	var slope := slash.size.x / slash.size.y
 	var right := slash.position.x + slash.size.x + (slash.position.y - top) * slope
 	slash.size *= ratio
@@ -160,10 +162,9 @@ func _fit_resting_slash() -> void:
 func _animate_full_vexatonic(tween: Tween) -> void:
 	const FLY_TIME := 0.3
 	const MARGIN := 32.0
-	_fit_resting_slash()
+	_fit_slash_to_screen()
 	var full_x := full_text.position.x
 	var vexatonic_x := vexatonic_text.position.x
-	var slash_position := slash.position
 	var core_color := slash.color
 	var border_color := slash.border_color
 
@@ -172,12 +173,9 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 	full_text.position.x = screen_left - full_text.size.x - MARGIN
 	vexatonic_text.position.x = screen_left + lampTextHolder.size.x + MARGIN
 
-	# 사선을 연장한 선과 화면 상단이 만나는 지점에 광원을 고정한다.
+	# 사선의 위쪽 끝에 광원을 고정한다.
 	var direction := Vector2(-slash.size.x, slash.size.y)
-	var top_distance := full_vexatonic.position.y + slash_position.y
-	var beam_scale := (lampTextHolder.size.y + MARGIN) / slash.size.y
 	slash.pivot_offset = Vector2(slash.size.x, 0.0)
-	slash.position -= direction * (top_distance / slash.size.y)
 	beam_source.position = slash.position + slash.pivot_offset - beam_source.size * 0.5
 	beam_source.modulate.a = 0.0
 
@@ -195,22 +193,27 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 
 	tween.tween_property(beam_source, "modulate:a", 1.0, 0.7)
 	tween.tween_callback(slash.show)
-	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, 0.1)
+	tween.tween_property(slash, "scale", Vector2.ONE, 0.1)
 	tween.parallel().tween_property(full_text, "position:x", full_x, FLY_TIME) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_interval(0.2)
 
-	# 빛이 양끝에서 줄어드는 동안 VEXATONIC도 동시에 제자리로 들어온다.
+	# 사선은 화면 전체에 유지하고 VEXATONIC이 도착한 뒤부터 광원만 점멸한다.
 	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(vexatonic_text, "position:x", vexatonic_x, FLY_TIME)
 	tween.parallel().tween_callback(_flash_full_vexatonic)
-	tween.parallel().tween_property(beam_source, "modulate:a", 0.0, FLY_TIME)
 	tween.parallel().tween_property(side_glow, "modulate:a", 0.0, FLY_TIME)
-	tween.parallel().tween_property(slash, "position", slash_position, FLY_TIME)
-	tween.parallel().tween_property(slash, "scale", Vector2.ONE, FLY_TIME)
 	tween.parallel().tween_property(slash, "color", core_color, FLY_TIME)
 	tween.parallel().tween_property(slash, "border_color", border_color, FLY_TIME)
+	tween.tween_callback(_start_beam_pulse)
 	tween.set_trans(Tween.TRANS_LINEAR)
+
+
+func _start_beam_pulse() -> void:
+	_beam_pulse = beam_source.create_tween().set_loops()
+	_beam_pulse.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_beam_pulse.tween_property(beam_source, "modulate:a", 0.4, 0.5)
+	_beam_pulse.tween_property(beam_source, "modulate:a", 1.0, 0.5)
 
 
 func _flash_full_vexatonic() -> void:
