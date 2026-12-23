@@ -10,6 +10,7 @@ const HALF_CONNECTOR_HEIGHT = 25
 const CHARACTER_POS_Y = -26
 
 const DIFFICULTY_NAMES = ["Easy", "Hard", "Vex"]
+const DIFFICULTY_TINTS := [Color(0.6, 1.0, 0.4), Color(1.0, 0.65, 0.2), Color(0.8, 0.4, 1.0)]
 
 const EPSILON = 0.1
 

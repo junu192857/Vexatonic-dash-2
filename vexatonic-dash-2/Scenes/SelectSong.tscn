@@ -4,14 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://cendavv5fwcpu" path="res://Prefabs/Setting/SettingPanel.tscn" id="2_7ro7t"]
 [ext_resource type="Script" uid="uid://pgxarv2aqaf0" path="res://Scripts/SelectSong/SongHolder.gd" id="2_uvoqn"]
 [ext_resource type="Texture2D" uid="uid://vh5c1f28vmj4" path="res://Textures/TextureCandidant/MainMenuBackground.png" id="3_7ro7t"]
+[ext_resource type="Script" uid="uid://biyd8nb610cfv" path="res://Scripts/UI/PolygonControl.gd" id="4_264ml"]
 [ext_resource type="Material" uid="uid://bi7vpjgtnoo3s" path="res://Textures/NoteBorderMaterial.tres" id="4_border"]
 [ext_resource type="Script" uid="uid://xde8pk17yxlv" path="res://Scripts/SelectSong/SongDataHolder.gd" id="4_gjw2d"]
 [ext_resource type="Texture2D" uid="uid://bohrr1apn2kkv" path="res://Textures/Gradients/NoteBase.tres" id="4_kc5mb"]
+[ext_resource type="FontFile" uid="uid://b4ulcao8amlsl" path="res://Fonts/SB_Window_Font/SB 어그로 M.ttf" id="5_2dise"]
 [ext_resource type="Texture2D" uid="uid://dlq6eb3tpc5wf" path="res://Textures/Gradients/Connector.tres" id="5_2hg7p"]
 [ext_resource type="FontFile" uid="uid://c7qu5i8snmmjj" path="res://Fonts/Paperlogy-1.001/Paperlogy-5Medium.ttf" id="5_7150g"]
 [ext_resource type="Script" uid="uid://c4ftuyjsig7p7" path="res://Scripts/SelectSong/SettingHolder.gd" id="5_mdyll"]
 [ext_resource type="Shader" uid="uid://byxrpcnr60wxo" path="res://Shaders/SongHolderPaint.gdshader" id="5_paint"]
 [ext_resource type="Script" uid="uid://vu1ylxgvkxim" path="res://Scripts/SelectSong/ScrollLabel.gd" id="5_wt3iw"]
+[ext_resource type="FontFile" uid="uid://dthga6vklt8p" path="res://Fonts/SB_Window_Font/SB 어그로 L.ttf" id="7_1dcig"]
 [ext_resource type="FontFile" uid="uid://dast1kgc1410a" path="res://Fonts/Paperlogy-1.001/Paperlogy-7Bold.ttf" id="8_puwos"]
 [ext_resource type="Texture2D" uid="uid://cvxecgufiitxk" path="res://Textures/TextureCandidant/leg.png" id="11_vyi73"]
 [ext_resource type="Texture2D" uid="uid://dkde5wfiakemj" path="res://Textures/Gradients/UIBackground.tres" id="12_buewj"]
@@ -66,6 +69,17 @@ height = 192
 fill = 2
 fill_from = Vector2(0.49239543, 0.5095057)
 fill_to = Vector2(0, 0.038022812)
+
+[sub_resource type="Gradient" id="Gradient_264ml"]
+offsets = PackedFloat32Array(0, 0.99747473)
+colors = PackedColorArray(0.4862745, 0, 0, 1, 0.54, 0.1836, 0.54, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_264ml"]
+gradient = SubResource("Gradient_264ml")
+
+[sub_resource type="FontVariation" id="FontVariation_hqkji"]
+base_font = ExtResource("5_2dise")
+spacing_glyph = 8
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_song_paint"]
 shader = ExtResource("5_paint")
@@ -169,6 +183,70 @@ offset_top = -29.0
 offset_right = 1949.0
 offset_bottom = 1107.0
 texture = ExtResource("3_7ro7t")
+
+[node name="SimplePlayerInfo" type="Control" parent="CanvasLayer/Control" unique_id=660147728]
+layout_mode = 1
+anchor_left = 0.35
+anchor_right = 0.65
+anchor_bottom = 0.06
+offset_left = -0.24005127
+offset_top = -5.4000006
+offset_right = 0.4399414
+offset_bottom = 0.19999695
+script = ExtResource("4_264ml")
+points = PackedVector2Array(0, 0, 1, 0, 0.9239147, 1, 0.07363657, 1)
+texture = SubResource("GradientTexture2D_264ml")
+metadata/_custom_type_script = "uid://biyd8nb610cfv"
+
+[node name="NicknameLabel" type="Label" parent="CanvasLayer/Control/SimplePlayerInfo" unique_id=1097961889]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.098000005
+anchor_top = 0.134
+anchor_right = 0.521
+anchor_bottom = 0.915
+offset_left = -0.27458954
+offset_top = -0.0335989
+offset_right = -0.2102356
+offset_bottom = -0.015991211
+theme_override_fonts/font = SubResource("FontVariation_hqkji")
+theme_override_font_sizes/font_size = 35
+text = "GUEST"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RatingLabel" type="Label" parent="CanvasLayer/Control/SimplePlayerInfo" unique_id=1815568426]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.60400003
+anchor_top = 0.19000001
+anchor_right = 0.89900005
+anchor_bottom = 0.87200004
+offset_left = -0.07467651
+offset_top = 0.024001122
+offset_right = -0.1953125
+offset_bottom = 0.011203766
+theme_override_fonts/font = ExtResource("5_2dise")
+theme_override_font_sizes/font_size = 35
+text = "5.000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/SimplePlayerInfo" unique_id=33297070]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.531
+anchor_top = 0.5
+anchor_right = 0.63900006
+anchor_bottom = 0.75900006
+offset_left = 0.022979736
+offset_top = -4.7999954
+offset_right = -0.2584839
+offset_bottom = -0.033599854
+theme_override_fonts/font = ExtResource("7_1dcig")
+text = "Rating"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="SongSelectionHolder" type="Control" parent="CanvasLayer/Control" unique_id=2007234695]
 layout_mode = 1

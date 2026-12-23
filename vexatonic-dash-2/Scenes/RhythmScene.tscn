@@ -37,6 +37,11 @@
 [ext_resource type="Texture2D" uid="uid://uhkluxp366mf" path="res://Textures/Tutorial/KeyL.svg" id="35_eom7d"]
 [ext_resource type="Texture2D" uid="uid://jugyusbrgtuh" path="res://Textures/Tutorial/KeySpace.svg" id="36_space"]
 [ext_resource type="Script" uid="uid://c78mb6rmoymak" path="res://Scripts/UI/VScoreDisplay.gd" id="90_v_score"]
+[ext_resource type="Script" uid="uid://m0ymigm72qm4" path="res://Scripts/Ingame/ScorePanel.gd" id="91_score_panel"]
+[ext_resource type="Script" uid="uid://biyd8nb610cfv" path="res://Scripts/UI/PolygonControl.gd" id="92_polygon"]
+[ext_resource type="Script" uid="uid://unwjnmmrdxq6" path="res://Scripts/Ingame/TrackInfo.gd" id="93_track"]
+[ext_resource type="FontFile" uid="uid://cjnp3ijv3elar" path="res://Fonts/VexaLamp.ttf" id="94_vexa_lamp"]
+[ext_resource type="Script" uid="uid://d345w20wu74kt" path="res://Scripts/Effect/ElectricEffect.gd" id="95_electric"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -44,41 +49,82 @@ glow_enabled = true
 glow_intensity = 0.8
 glow_hdr_scale = 1.5
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_score"]
-content_margin_left = 18.0
-content_margin_top = 12.0
-content_margin_right = 18.0
-content_margin_bottom = 14.0
-bg_color = Color(0.034, 0.041, 0.065, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
-shadow_color = Color(0.94, 0.97, 1, 0.44)
-shadow_size = 8
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_score"]
+content_margin_left = 32.0
+content_margin_top = 31.0
+content_margin_right = 20.0
+content_margin_bottom = 26.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_forced_stop"]
-content_margin_left = 12.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_forced_stop"]
+content_margin_left = 8.0
 content_margin_top = 9.0
-content_margin_right = 12.0
+content_margin_right = 8.0
 content_margin_bottom = 9.0
-bg_color = Color(0.21, 0.027, 0.052, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(1, 0.2, 0.33, 1)
-corner_radius_top_left = 11
-corner_radius_top_right = 11
-corner_radius_bottom_right = 11
-corner_radius_bottom_left = 11
-shadow_color = Color(1, 0.08, 0.22, 0.58)
-shadow_size = 8
+
+[sub_resource type="Gradient" id="Gradient_difficulty"]
+colors = PackedColorArray(0.46, 0.46, 0.46, 1, 0.2, 0.2, 0.2, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_difficulty"]
+gradient = SubResource("Gradient_difficulty")
+width = 512
+height = 4
+
+[sub_resource type="Gradient" id="Gradient_song"]
+colors = PackedColorArray(0.27, 0.27, 0.27, 1, 0.09, 0.09, 0.09, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_song"]
+gradient = SubResource("Gradient_song")
+width = 512
+height = 4
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_beam"]
+blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_combo_dot"]
+offsets = PackedFloat32Array(0, 0.33, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.95, 1, 1, 1, 0.28, 0.88, 1, 0.42, 0, 0.5, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_combo_dot"]
+gradient = SubResource("Gradient_combo_dot")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_combo_fade"]
+offsets = PackedFloat32Array(0, 0.32, 0.72, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.82, 1, 1, 1, 0.4, 0.9, 1, 0.65, 0.2, 0.72, 1, 0)
+
+[sub_resource type="Gradient" id="Gradient_do0g3"]
+offsets = PackedFloat32Array(0, 0.4722222, 0.60353535, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0.93333334, 1, 1, 0, 0.93333316, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_do0g3"]
+gradient = SubResource("Gradient_do0g3")
+fill_from = Vector2(0.5, 0.1)
+fill_to = Vector2(0.5, 0.90000004)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_beam"]
+offsets = PackedFloat32Array(0, 0.05, 0.16, 0.35, 0.65, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.95, 1, 1, 1, 0.48, 0.88, 0.95, 1, 0.12, 0.65, 0.62, 0.84, 0.04, 0.8, 0.16, 0.6, 0, 0.86, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_beam"]
+gradient = SubResource("Gradient_beam")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_eom7d"]
+offsets = PackedFloat32Array(0, 0.4722222, 1)
+colors = PackedColorArray(1, 1, 1, 0.5529412, 1, 0.53333336, 1, 1, 1, 1, 1, 0.5686275)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5h11f"]
+gradient = SubResource("Gradient_eom7d")
+fill_to = Vector2(1, 0.25719425)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pdrka"]
 shader = ExtResource("21_402nt")
@@ -188,6 +234,18 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ElectricEffect" type="Control" parent="CanvasLayer/Control" unique_id=1601809347]
+visible = false
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("95_electric")
+
 [node name="RightCover" type="TextureRect" parent="CanvasLayer/Control" unique_id=791685082]
 visible = false
 modulate = Color(0.2789908, 0.27899083, 0.27899083, 1)
@@ -266,7 +324,8 @@ offset_left = -8.0
 offset_right = -0.5600281
 offset_bottom = 0.519989
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_score")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_score")
+script = ExtResource("91_score_panel")
 
 [node name="Content" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel" unique_id=165487724]
 layout_mode = 2
@@ -323,9 +382,11 @@ horizontal_alignment = 2
 script = ExtResource("90_v_score")
 
 [node name="ForcedStopSection" type="PanelContainer" parent="CanvasLayer/Control/ScorePanel/Content" unique_id=1697058118]
+custom_minimum_size = Vector2(243, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_forced_stop")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_forced_stop")
 
 [node name="Rows" type="VBoxContainer" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection" unique_id=1335261546]
 layout_mode = 2
@@ -337,24 +398,139 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="ForcedStopInfo" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows/ForcedStopPanel" unique_id=1438789805]
+custom_maximum_size = Vector2(1000, 1000)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("16_r4r31")
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 24
 text = "SSS 미만 시 강제종료:"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="ForcedStopScorePanel" type="MarginContainer" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows" unique_id=717095095]
 layout_mode = 2
 mouse_filter = 2
 
 [node name="ForcedStopInfo" type="Label" parent="CanvasLayer/Control/ScorePanel/Content/ForcedStopSection/Rows/ForcedStopScorePanel" unique_id=1138581811]
+custom_maximum_size = Vector2(1000, 1000)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.86, 0.89, 1)
 theme_override_fonts/font = ExtResource("16_r4r31")
 theme_override_font_sizes/font_size = 22
 text = "앞으로 1000000"
 horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TrackInfo" type="Control" parent="CanvasLayer/Control" unique_id=1928928187]
+z_index = 2
+layout_mode = 1
+anchor_left = 0.749
+anchor_top = 0.851
+anchor_right = 0.9990001
+anchor_bottom = 0.975
+offset_left = 15.919922
+offset_top = -0.08001709
+offset_right = 15.919922
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("93_track")
+
+[node name="DifficultyShadow" type="Control" parent="CanvasLayer/Control/TrackInfo" unique_id=1943039935]
+layout_mode = 1
+anchor_left = 0.573
+anchor_top = 0.045
+anchor_right = 0.9850001
+anchor_bottom = 0.46300003
+offset_left = -0.040008545
+offset_top = -0.03000021
+offset_right = 0.19995117
+offset_bottom = -0.04200363
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(0.115, 0, 1, 0, 1, 1, 0, 1)
+color = Color(0.34, 0.34, 0.38, 1)
+
+[node name="DifficultyPanel" type="Control" parent="CanvasLayer/Control/TrackInfo" unique_id=1477253610]
+layout_mode = 1
+anchor_left = 0.59000003
+anchor_right = 1.0
+anchor_bottom = 0.418
+offset_left = -0.2000122
+offset_bottom = -0.012001038
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(0.115, 0, 1, 0, 1, 1, 0, 1)
+color = Color(0.8, 0.4, 1, 1)
+texture = SubResource("GradientTexture2D_difficulty")
+border_width = 2.0
+border_color = Color(0.03, 0.025, 0.045, 1)
+
+[node name="Difficulty" type="Label" parent="CanvasLayer/Control/TrackInfo/DifficultyPanel" unique_id=1726682543]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18300001
+anchor_right = 0.827
+anchor_bottom = 1.0
+offset_left = -0.050949097
+offset_right = 0.08105469
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("16_r4r31")
+theme_override_font_sizes/font_size = 28
+text = "Vex  11"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="SongShadow" type="Control" parent="CanvasLayer/Control/TrackInfo" unique_id=1145657595]
+layout_mode = 1
+anchor_left = -0.015000001
+anchor_top = 0.46300003
+anchor_right = 0.9850001
+anchor_bottom = 1.0450001
+offset_left = 0.20000029
+offset_top = -0.04200363
+offset_right = 0.19995117
+offset_bottom = -0.030014038
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(0.1, 0, 1, 0, 1, 1, 0, 1)
+color = Color(0.34, 0.34, 0.38, 1)
+
+[node name="SongPanel" type="Control" parent="CanvasLayer/Control/TrackInfo" unique_id=133000483]
+layout_mode = 1
+anchor_top = 0.418
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -0.012001038
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(0.1, 0, 1, 0, 1, 1, 0, 1)
+color = Color(0.8, 0.4, 1, 1)
+texture = SubResource("GradientTexture2D_song")
+border_width = 2.0
+border_color = Color(0.03, 0.025, 0.045, 1)
+
+[node name="SongTitle" type="Label" parent="CanvasLayer/Control/TrackInfo/SongPanel" unique_id=1619330712]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.106000006
+anchor_right = 0.92700005
+anchor_bottom = 1.0
+offset_left = 0.11999512
+offset_right = 0.039978027
+offset_bottom = 4.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("16_r4r31")
+theme_override_font_sizes/font_size = 36
+text = "Music Name"
+horizontal_alignment = 2
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="LampTextHolder" type="Control" parent="CanvasLayer/Control" unique_id=442854916]
 z_index = 4
@@ -409,48 +585,241 @@ text = "Game Finished"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FullComboText" type="Label" parent="CanvasLayer/Control/LampTextHolder" unique_id=749141514]
+[node name="FullCombo" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=1601809348]
 visible = false
-clip_contents = true
+material = SubResource("CanvasItemMaterial_beam")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dots" type="CPUParticles2D" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=1601809349]
+material = SubResource("CanvasItemMaterial_beam")
+emitting = false
+amount = 112
+texture = SubResource("GradientTexture2D_combo_dot")
+lifetime = 1.55
+one_shot = true
+explosiveness = 0.91
+lifetime_randomness = 0.34
+local_coords = true
+emission_shape = 5
+emission_points = PackedVector2Array()
+emission_normals = PackedVector2Array()
+emission_colors = PackedColorArray()
+spread = 32.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 145.0
+initial_velocity_max = 395.0
+damping_min = 72.0
+damping_max = 125.0
+scale_amount_min = 0.45
+scale_amount_max = 1.15
+color_ramp = SubResource("Gradient_combo_fade")
+
+[node name="FullComboText" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=749141514]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.3
-anchor_right = 0.85
-anchor_bottom = 0.5
-focus_mode = 3
-mouse_filter = 0
-theme_override_colors/font_color = Color(0, 0.9019608, 1, 1)
-theme_override_colors/font_shadow_color = Color(0.37576506, 0.7707434, 0.99999994, 0.3137255)
-theme_override_constants/shadow_offset_x = 5
-theme_override_constants/shadow_offset_y = 5
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_outline_size = 10
-theme_override_font_sizes/font_size = 150
-text = "FULL COMBO!"
+anchor_left = 0.109000005
+anchor_top = 0.38900003
+anchor_right = 0.89100003
+anchor_bottom = 0.59300005
+offset_left = 0.71998596
+offset_top = -0.120025635
+offset_right = -0.7200928
+offset_bottom = -0.44006348
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.43, 0.87, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.55, 1, 0.98)
+theme_override_colors/font_outline_color = Color(0.015, 0.13, 0.32, 1)
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 9
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 200
+text = "FULL COMBO"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FullVexatonicText" type="Label" parent="CanvasLayer/Control/LampTextHolder" unique_id=536036725]
-visible = false
-clip_contents = true
+[node name="FullComboShadow" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullCombo/FullComboText" unique_id=1601809350]
+show_behind_parent = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.3
-anchor_right = 0.85
-anchor_bottom = 0.5
-focus_mode = 3
-mouse_filter = 0
-theme_override_colors/font_color = Color(1, 0.25882354, 1, 1)
-theme_override_colors/font_shadow_color = Color(1, 0.6133026, 0.83044773, 0.3137255)
-theme_override_constants/shadow_offset_x = 5
-theme_override_constants/shadow_offset_y = 5
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_outline_size = 10
-theme_override_font_sizes/font_size = 150
-text = "FULL VEXATONIC!!"
+anchor_left = -0.039
+anchor_top = 0.35500002
+anchor_right = 0.961
+anchor_bottom = 1.355
+offset_left = 0.5
+offset_top = -0.1000061
+offset_right = 0.5
+offset_bottom = -0.1000061
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.41960785)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 200
+text = "FULL COMBO"
 horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FullComboFlash" type="TextureRect" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=303592196]
+modulate = Color(1, 1, 1, 0.49803922)
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_do0g3")
+
+[node name="FullVexatonic" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=536036725]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -760.0
+offset_top = -295.0
+offset_right = 760.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FullText" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809341]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.124000005
+anchor_right = 0.32900003
+anchor_bottom = 0.50600004
+offset_right = -0.08004761
+offset_bottom = -1.0000153
+theme_override_colors/font_color = Color(1, 0.76, 0.99, 1)
+theme_override_colors/font_shadow_color = Color(0.95, 0.12, 0.69, 0.9)
+theme_override_colors/font_outline_color = Color(0.18, 0.025, 0.24, 1)
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 190
+text = "FULL"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="FullTextShadow" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic/FullText" unique_id=1811767054]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.14400001
+anchor_top = 0.545
+anchor_right = 0.85600007
+anchor_bottom = 1.5450001
+offset_top = -0.09500122
+offset_right = -3.0517578e-05
+offset_bottom = -0.09500122
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.3529412)
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 190
+text = "FULL"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BeamSource" type="TextureRect" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809344]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_beam")
+layout_mode = 0
+offset_right = 400.0
+offset_bottom = 400.0
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_beam")
+expand_mode = 1
+
+[node name="Slash" type="Control" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809342]
+anchors_preset = 0
+offset_left = 630.3702
+offset_right = 645.6298
+offset_bottom = 552.0471
+rotation = 0.4377215
+pivot_offset_ratio = Vector2(0.5, 0)
+mouse_filter = 2
+script = ExtResource("92_polygon")
+points = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
+color = Color(1, 0.94, 1, 1)
+border_width = 3.0
+border_color = Color(1, 0.22, 0.77, 1)
+glow_width = 6.0
+
+[node name="SideGlow" type="NinePatchRect" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic/Slash" unique_id=1601809345]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+material = SubResource("CanvasItemMaterial_beam")
+layout_mode = 0
+offset_right = 104.0
+offset_bottom = 128.0
+texture = SubResource("GradientTexture2D_beam")
+patch_margin_top = 63
+patch_margin_bottom = 63
+
+[node name="VexatonicText" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809343]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35900003
+anchor_top = 0.48000002
+anchor_right = 1.0
+anchor_bottom = 0.80200005
+offset_left = -0.6800537
+offset_top = -1.5258789e-05
+offset_bottom = -1.0000305
+theme_override_colors/font_color = Color(1, 0.32, 0.95, 1)
+theme_override_colors/font_shadow_color = Color(0.64, 0.1, 0.69, 0.95)
+theme_override_colors/font_outline_color = Color(0.18, 0.025, 0.24, 1)
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 160
+text = "VEXATONIC"
+vertical_alignment = 1
+
+[node name="VexatonicTextShadow" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic/VexatonicText" unique_id=435404109]
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.076000005
+anchor_top = -0.497
+anchor_right = 1.075
+anchor_bottom = 0.689
+offset_left = -0.099975586
+offset_top = 0.016967773
+offset_right = -0.125
+offset_bottom = 0.07096863
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.3529412)
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 160
+text = "VEXATONIC"
 vertical_alignment = 1
 
 [node name="PerfectPaintText" type="Label" parent="CanvasLayer/Control/LampTextHolder" unique_id=1974658059]
@@ -470,7 +839,20 @@ text = "Perfect Paint"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="VexatonicFlash" type="TextureRect" parent="CanvasLayer/Control/LampTextHolder" unique_id=928641950]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_5h11f")
+
 [node name="ResultPanelHolder" type="ColorRect" parent="CanvasLayer/Control" unique_id=2075620177]
+visible = false
 z_index = 4
 layout_mode = 1
 anchors_preset = 15
@@ -1241,4 +1623,5 @@ vertical_alignment = 1
 visible = false
 
 [connection signal="status_updated" from="RhythmManager/IngameDataManager" to="RhythmManager/IngameUIManager" method="_on_status_update"]
+[connection signal="draw" from="CanvasLayer/Control/LampTextHolder/FullCombo" to="RhythmManager/IngameUIManager" method="_draw_full_combo_glow"]
 [connection signal="pressed" from="CanvasLayer/Control/ResultPanelHolder/ResultPanel/ConstantLabelHolder/Button" to="RhythmManager/IngameUIManager" method="_on_result_confirm"]

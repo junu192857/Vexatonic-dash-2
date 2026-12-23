@@ -18,6 +18,24 @@ extends Node
 @onready var forcedStopInfo: Label = forcedStopPanel.get_node("ForcedStopInfo")
 @onready var forcedStopScoreInfo: Label = forcedStopScorePanel.get_node("ForcedStopInfo")
 
+@onready var game_over_text: Label = lampTextHolder.get_node("GameOverText")
+@onready var game_finished_text: Label = lampTextHolder.get_node("GameFinishedText")
+@onready var full_combo: Control = lampTextHolder.get_node("FullCombo")
+@onready var full_combo_text: Label = full_combo.get_node("FullComboText")
+@onready var full_combo_shadow: Label = full_combo_text.get_node("FullComboShadow")
+@onready var full_combo_dots: CPUParticles2D = full_combo.get_node("Dots")
+@onready var full_combo_flash: TextureRect = full_combo.get_node("FullComboFlash")
+@onready var full_vexatonic: Control = lampTextHolder.get_node("FullVexatonic")
+@onready var electric_effect: ElectricEffect = canvasLayer.get_node("Control/ElectricEffect")
+@onready var full_text: Label = full_vexatonic.get_node("FullText")
+@onready var beam_source: TextureRect = full_vexatonic.get_node("BeamSource")
+@onready var slash: PolygonControl = full_vexatonic.get_node("Slash")
+@onready var side_glow: NinePatchRect = slash.get_node("SideGlow")
+@onready var vexatonic_text: Label = full_vexatonic.get_node("VexatonicText")
+@onready var vexatonic_flash: TextureRect = lampTextHolder.get_node("VexatonicFlash")
+@onready var perfect_paint_text: Label = lampTextHolder.get_node("PerfectPaintText")
+var _beam_pulse: Tween
+
 @onready var resultPanel = resultPanelHolder.get_node("ResultPanel")
 @onready var scoreText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/ScoreText")
 @onready var paintText = resultPanelHolder.get_node("ResultPanel/VariableLabelHolder/PaintText")
@@ -37,6 +55,7 @@ extends Node
 
 
 func setup():
+	canvasLayer.get_node("Control/TrackInfo").setup(get_parent().levelData.metadata, GameSession.difficulty)
 	resultVScoreLabel.add_theme_color_override(&"font_color", VScoreDisplay.SCORE_COLOR)
 	set_cover()
 	_refresh_v_score()
@@ -74,18 +93,21 @@ func _forced_stop_text() -> String:
 
 func refresh_UI():
 	resultPanelHolder.visible = false
-	lampTextHolder.get_node("PerfectPaintText").modulate.a = 0
+	_hide_lamps()
 	for label in [fastLabel, lateLabel, resultVScoreLabel]:
 		label.modulate.a = 0.0
 	for label in resultPanelHolder.get_node("ResultPanel/VariableLabelHolder").get_children():
 		label.modulate.a = 0.0
-	for i in range(4):
-		lampTextHolder.get_child(i).modulate.a = 0.0
-		lampTextHolder.get_child(i).visible = true
-	await get_tree().process_frame
-	for i in range(4):
-		lampTextHolder.get_child(i).visible = false
-		lampTextHolder.get_child(i).modulate.a = 1.0
+
+
+func _hide_lamps() -> void:
+	full_combo_dots.emitting = false
+	electric_effect.stop()
+	if _beam_pulse:
+		_beam_pulse.kill()
+		_beam_pulse = null
+	for lamp in [game_over_text, game_finished_text, full_combo, full_vexatonic, perfect_paint_text]:
+		lamp.hide()
 
 
 func _refresh_v_score() -> void:
@@ -127,21 +149,180 @@ func _on_status_update(status: GameStatus) -> void:
 const COUNT_PADDING_COLOR := Color(1, 1, 1, 0.4)
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
+func _animate_full_combo(tween: Tween) -> void:
+	const DURATION := 4.0
+	full_combo.show()
+	full_combo.queue_redraw()
+	_emit_full_combo_dots()
+	electric_effect.play_straight(full_combo_text)
+	full_combo_flash.modulate.a = 0.5
+	tween.tween_property(full_combo_flash, "modulate:a", 0.1, DURATION) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_flicker_full_combo_shadow(tween, 2.0)
+
+
+func _flicker_full_combo_shadow(tween: Tween, duration: float) -> void:
+	full_combo_shadow.show()
+	var rng := RandomNumberGenerator.new()
+	var time := rng.randf_range(0.25, 0.5)
+	# 짧게 두세 번 깜빡인 뒤에는 잠시 켜 둔다. 마지막에는 항상 켜진 채로 끝낸다.
+	while time < duration:
+		for i in rng.randi_range(2, 3):
+			var on_time := time + rng.randf_range(0.06, 0.14)
+			if on_time >= duration:
+				return
+			tween.parallel().tween_callback(full_combo_shadow.hide).set_delay(time)
+			tween.parallel().tween_callback(full_combo_shadow.show).set_delay(on_time)
+			time = on_time + rng.randf_range(0.08, 0.18)
+		time += rng.randf_range(0.35, 0.7)
+
+
+func _full_combo_text_size() -> Vector2:
+	var font := full_combo_text.get_theme_font("font")
+	return font.get_string_size(full_combo_text.text, HORIZONTAL_ALIGNMENT_LEFT, -1, full_combo_text.get_theme_font_size("font_size"))
+
+
+func _draw_full_combo_glow() -> void:
+	# 글자 모양을 따라 넓은 하늘색 후광부터 안쪽의 밝은 테두리까지 겹친다.
+	var font := full_combo_text.get_theme_font("font")
+	var font_size := full_combo_text.get_theme_font_size("font_size")
+	var baseline := full_combo_text.position + (full_combo_text.size - _full_combo_text_size()) * 0.5
+	baseline.y += font.get_ascent(font_size)
+	for i in range(8, 0, -1):
+		var glow := Color(0.05, 0.68, 1.0, 0.016 * (9 - i))
+		full_combo.draw_string_outline(font, baseline, full_combo_text.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+			font_size, 8 + i * 6, glow)
+
+
+func _emit_full_combo_dots() -> void:
+	# 글자 둘레에서 바깥쪽을 향해 발산하도록 시작점과 방향을 함께 지정한다.
+	var extent := _full_combo_text_size() * Vector2(0.5, 0.35)
+	var points := PackedVector2Array()
+	var normals := PackedVector2Array()
+	for side in [-1.0, 1.0]:
+		for i in 80:
+			var x := remap(i, 0, 79, -1.0, 1.0)
+			points.append(Vector2(x * extent.x, side * extent.y))
+			normals.append(Vector2(x * 0.75, side).normalized())
+	full_combo_dots.position = full_combo_text.get_rect().get_center()
+	full_combo_dots.emission_points = points
+	full_combo_dots.emission_normals = normals
+	full_combo_dots.restart()
+
+
+func _fit_slash_to_screen() -> void:
+	# 회전한 직사각형의 폭은 고정하고 양 끝의 테두리는 화면 밖에 둔다.
+	const OVERSCAN := 16.0
+	var direction := Vector2.DOWN.rotated(slash.rotation)
+	var pivot := slash.size * slash.pivot_offset_ratio
+	var origin := slash.position + pivot
+	origin -= direction * ((full_vexatonic.position.y + origin.y) / direction.y)
+	beam_source.position = origin - beam_source.size * 0.5
+
+	var length := lampTextHolder.size.y / direction.y + 2.0 * OVERSCAN
+	side_glow.size.x *= length / slash.size.y
+	slash.size.y = length
+	slash.position = origin - pivot - direction * OVERSCAN
+	side_glow.size.y = length + side_glow.patch_margin_top + side_glow.patch_margin_bottom
+	side_glow.position = (slash.size - side_glow.size) * 0.5
+
+
+func _animate_full_vexatonic(tween: Tween) -> void:
+	const FLY_TIME := 0.3
+	const MARGIN := 32.0
+	_fit_slash_to_screen()
+	var full_x := full_text.position.x
+	var vexatonic_x := vexatonic_text.position.x
+	var core_color := slash.color
+	var border_color := slash.border_color
+
+	# 램프 영역은 화면 전체를 채운다. 그림자까지 화면 밖에서 출발시킨다.
+	var screen_left := -full_vexatonic.position.x
+	full_text.position.x = screen_left - full_text.size.x - MARGIN
+	vexatonic_text.position.x = screen_left + lampTextHolder.size.x + MARGIN
+
+	beam_source.modulate.a = 0.0
+	side_glow.modulate.a = 1.0
+	slash.hide()
+	slash.scale.y = 0.0
+	slash.color = Color(2.0, 2.0, 2.0)
+	slash.border_color = Color(1.5, 0.75, 1.25)
+	full_vexatonic.show()
+
+	tween.tween_property(beam_source, "modulate:a", 1.0, 0.7)
+	tween.tween_callback(slash.show)
+	tween.tween_property(slash, "scale:y", 1.0, 0.1)
+	tween.parallel().tween_property(full_text, "position:x", full_x, FLY_TIME) \
+		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_interval(0.2)
+
+	# VEXATONIC이 도착하면 광원 점멸과 전류를 동시에 시작한다.
+	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(vexatonic_text, "position:x", vexatonic_x, FLY_TIME)
+	tween.parallel().tween_callback(_flash_full_vexatonic)
+	tween.parallel().tween_property(side_glow, "modulate:a", 0.0, FLY_TIME)
+	tween.parallel().tween_property(slash, "color", core_color, FLY_TIME)
+	tween.parallel().tween_property(slash, "border_color", border_color, FLY_TIME)
+	tween.tween_callback(_start_beam_pulse)
+	tween.parallel().tween_callback(electric_effect.play.bind(full_text, slash, vexatonic_text))
+	tween.set_trans(Tween.TRANS_LINEAR)
+
+
+func _start_beam_pulse() -> void:
+	_beam_pulse = beam_source.create_tween().set_loops()
+	_beam_pulse.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_beam_pulse.tween_property(beam_source, "modulate:a", 0.4, 0.5)
+	_beam_pulse.tween_property(beam_source, "modulate:a", 1.0, 0.5)
+
+
+func _flash_full_vexatonic() -> void:
+	# Perfect Paint와 결과 패널의 등장 시간을 유지하면서 잔광만 3초간 남긴다.
+	vexatonic_flash.modulate.a = 1.0
+	vexatonic_flash.show()
+	var flash_tween := vexatonic_flash.create_tween()
+	flash_tween.tween_property(vexatonic_flash, "modulate:a", 0.2, 4.0) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	flash_tween.tween_callback(vexatonic_flash.hide)
+
+
+func _play_lamp_animation(lamp: GameEnums.ComboLamp, perfect_paint: bool) -> void:
+	var tween := create_tween()
+	match lamp:
+		GameEnums.ComboLamp.GameOver:
+			game_over_text.show()
+		GameEnums.ComboLamp.None:
+			game_finished_text.show()
+		GameEnums.ComboLamp.FullCombo:
+			_animate_full_combo(tween)
+			# 섬광이 끝나기 전에도 Perfect Paint 또는 결과 대기 시간을 시작한다.
+			tween.parallel()
+		GameEnums.ComboLamp.FullVexatonic:
+			_animate_full_vexatonic(tween)
+
+	var paint_y := perfect_paint_text.position.y
+	if perfect_paint:
+		var delay := 0.7
+		if lamp == GameEnums.ComboLamp.FullVexatonic:
+			perfect_paint_text.position.y = full_vexatonic.position.y + full_vexatonic.size.y
+			delay = 0.0
+		elif lamp == GameEnums.ComboLamp.FullCombo:
+			perfect_paint_text.position.y = full_combo_shadow.get_global_rect().end.y - lampTextHolder.global_position.y
+		perfect_paint_text.modulate.a = 0.0
+		perfect_paint_text.show()
+		tween.tween_property(perfect_paint_text, "modulate:a", 1.0, 1.0).set_delay(delay)
+
+	tween.tween_interval(4.0)
+	await tween.finished
+	_hide_lamps()
+	perfect_paint_text.position.y = paint_y
+
+
 func show_result_2(data: Dictionary) -> void:
-	var tween = create_tween()
-	var lamp = data["combo_lamp"]
-	var target_text = lampTextHolder.get_child(lamp)
-	target_text.visible = true
-	
-	if data["perfect_paint"]:
-		tween.tween_interval(0.7)
-		lampTextHolder.get_node("PerfectPaintText").visible = true
-		tween.tween_property(lampTextHolder.get_node("PerfectPaintText"), "modulate:a", 1.0, 1.0).from(0.0)
+	var lamp: GameEnums.ComboLamp = data["combo_lamp"]
+	await _play_lamp_animation(lamp, data["perfect_paint"])
 
-	
-	tween.tween_interval(2.0)
-
-  # 텍스트 값 설정 (modulate.a = 0 상태이므로 보이지 않음)
+	var tween := create_tween()
+	# 텍스트 값 설정 (modulate.a = 0 상태이므로 보이지 않음)
 	scoreText.text = "%07d" % data["score"]
 	rankText.text = RANK_NAMES[data["rank"]]
 	var paint_pct: String
@@ -167,11 +348,7 @@ func show_result_2(data: Dictionary) -> void:
 	var orig_panel_x = resultPanel.position.x
 	resultPanel.position.x = orig_panel_x + vp_width
 
-	tween.tween_callback(func():
-		target_text.visible = false
-		lampTextHolder.get_node("PerfectPaintText").visible = false
-		resultPanelHolder.visible = true
-	)
+	resultPanelHolder.show()
 
 	  # 1. ResultPanel - 효과A: 오른쪽에서 날아옴
 	tween.tween_property(resultPanel, "position:x", orig_panel_x, 1.0) \
