@@ -20,7 +20,11 @@ extends Node
 
 @onready var game_over_text: Label = lampTextHolder.get_node("GameOverText")
 @onready var game_finished_text: Label = lampTextHolder.get_node("GameFinishedText")
-@onready var full_combo: FullComboEffect = lampTextHolder.get_node("FullCombo")
+@onready var full_combo: Control = lampTextHolder.get_node("FullCombo")
+@onready var full_combo_text: Label = full_combo.get_node("FullComboText")
+@onready var full_combo_shadow: Label = full_combo_text.get_node("FullComboShadow")
+@onready var full_combo_dots: CPUParticles2D = full_combo.get_node("Dots")
+@onready var full_combo_flash: ColorRect = full_combo.get_node("Flash")
 @onready var full_vexatonic: Control = lampTextHolder.get_node("FullVexatonic")
 @onready var electric_effect: ElectricEffect = canvasLayer.get_node("Control/ElectricEffect")
 @onready var full_text: Label = full_vexatonic.get_node("FullText")
@@ -97,12 +101,12 @@ func refresh_UI():
 
 
 func _hide_lamps() -> void:
-	full_combo.stop()
+	full_combo_dots.emitting = false
 	electric_effect.stop()
 	if _beam_pulse:
 		_beam_pulse.kill()
 		_beam_pulse = null
-	for lamp in [game_over_text, game_finished_text, full_vexatonic, perfect_paint_text]:
+	for lamp in [game_over_text, game_finished_text, full_combo, full_vexatonic, perfect_paint_text]:
 		lamp.hide()
 
 
@@ -144,6 +148,48 @@ func _on_status_update(status: GameStatus) -> void:
 
 const COUNT_PADDING_COLOR := Color(1, 1, 1, 0.4)
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
+
+func _animate_full_combo(tween: Tween) -> void:
+	full_combo.show()
+	full_combo.queue_redraw()
+	_emit_full_combo_dots()
+	full_combo_flash.modulate.a = 1.0
+	tween.tween_property(full_combo_flash, "modulate:a", 0.0, 0.85) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+
+
+func _full_combo_text_size() -> Vector2:
+	var font := full_combo_text.get_theme_font("font")
+	return font.get_string_size(full_combo_text.text, HORIZONTAL_ALIGNMENT_LEFT, -1, full_combo_text.get_theme_font_size("font_size"))
+
+
+func _draw_full_combo_glow() -> void:
+	# 글자 모양을 따라 넓은 하늘색 후광부터 안쪽의 밝은 테두리까지 겹친다.
+	var font := full_combo_text.get_theme_font("font")
+	var font_size := full_combo_text.get_theme_font_size("font_size")
+	var baseline := full_combo_text.position + (full_combo_text.size - _full_combo_text_size()) * 0.5
+	baseline.y += font.get_ascent(font_size)
+	for i in range(8, 0, -1):
+		var glow := Color(0.05, 0.68, 1.0, 0.016 * (9 - i))
+		full_combo.draw_string_outline(font, baseline, full_combo_text.text, HORIZONTAL_ALIGNMENT_LEFT, -1,
+			font_size, 8 + i * 6, glow)
+
+
+func _emit_full_combo_dots() -> void:
+	# 글자 둘레에서 바깥쪽을 향해 발산하도록 시작점과 방향을 함께 지정한다.
+	var extent := _full_combo_text_size() * Vector2(0.5, 0.35)
+	var points := PackedVector2Array()
+	var normals := PackedVector2Array()
+	for side in [-1.0, 1.0]:
+		for i in 80:
+			var x := remap(i, 0, 79, -1.0, 1.0)
+			points.append(Vector2(x * extent.x, side * extent.y))
+			normals.append(Vector2(x * 0.75, side).normalized())
+	full_combo_dots.position = full_combo_text.get_rect().get_center()
+	full_combo_dots.emission_points = points
+	full_combo_dots.emission_normals = normals
+	full_combo_dots.restart()
+
 
 func _fit_slash_to_screen() -> void:
 	# 회전한 직사각형의 폭은 고정하고 양 끝의 테두리는 화면 밖에 둔다.
@@ -228,22 +274,23 @@ func _play_lamp_animation(lamp: GameEnums.ComboLamp, perfect_paint: bool) -> voi
 		GameEnums.ComboLamp.None:
 			game_finished_text.show()
 		GameEnums.ComboLamp.FullCombo:
-			full_combo.play()
+			_animate_full_combo(tween)
+			# 섬광이 끝나기 전에도 Perfect Paint 또는 결과 대기 시간을 시작한다.
+			tween.parallel()
 		GameEnums.ComboLamp.FullVexatonic:
 			_animate_full_vexatonic(tween)
 
 	var paint_y := perfect_paint_text.position.y
 	if perfect_paint:
+		var delay := 0.7
 		if lamp == GameEnums.ComboLamp.FullVexatonic:
-			# 두 줄로 구성된 램프 아래에 배치한다.
 			perfect_paint_text.position.y = full_vexatonic.position.y + full_vexatonic.size.y
-		else:
-			if lamp == GameEnums.ComboLamp.FullCombo:
-				perfect_paint_text.position.y = full_combo.shadow.get_global_rect().end.y - lampTextHolder.global_position.y
-			tween.tween_interval(0.7)
+			delay = 0.0
+		elif lamp == GameEnums.ComboLamp.FullCombo:
+			perfect_paint_text.position.y = full_combo_shadow.get_global_rect().end.y - lampTextHolder.global_position.y
 		perfect_paint_text.modulate.a = 0.0
 		perfect_paint_text.show()
-		tween.tween_property(perfect_paint_text, "modulate:a", 1.0, 1.0)
+		tween.tween_property(perfect_paint_text, "modulate:a", 1.0, 1.0).set_delay(delay)
 
 	tween.tween_interval(4.0)
 	await tween.finished
