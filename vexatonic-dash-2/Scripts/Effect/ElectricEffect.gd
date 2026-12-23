@@ -53,9 +53,24 @@ func _ready() -> void:
 
 
 func play(full: Label, slash: Control, vexatonic: Label) -> void:
-	stop()
 	_build_path(full, slash, vexatonic)
-	_style_lines()
+	_play_path(electric_color)
+
+
+func play_straight(label: Label) -> void:
+	var y := (get_global_transform().affine_inverse() * label.get_global_rect().get_center()).y
+	_path = PackedVector2Array([Vector2(0.0, y), Vector2(size.x, y)])
+	_play_path(label.get_theme_color("font_color"))
+
+
+func _play_path(tint: Color) -> void:
+	stop()
+	_distances.resize(_path.size())
+	_distances[0] = 0.0
+	for i in range(1, _path.size()):
+		_distances[i] = _distances[i - 1] + _path[i - 1].distance_to(_path[i])
+
+	_style_lines(tint)
 	show()
 	_tween = create_tween()
 	_tween.tween_method(_reveal, 0.0, _distances[-1], duration)
@@ -72,14 +87,14 @@ func stop() -> void:
 		line.clear_points()
 
 
-func _style_lines() -> void:
+func _style_lines(tint: Color) -> void:
 	var dim := Color(Color.WHITE, trail_alpha)
 	_brightness.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
 	_brightness.colors = PackedColorArray([dim, dim, Color.WHITE])
 	var widths := [glow_width, glow_width * 0.5, line_width, line_width * 0.43]
 	var colors := [
-		Color(electric_color, 0.12 * glow_strength), Color(electric_color, 0.35 * glow_strength),
-		electric_color, electric_color.lerp(Color.WHITE, 0.72),
+		Color(tint, 0.12 * glow_strength), Color(tint, 0.35 * glow_strength),
+		tint, tint.lerp(Color.WHITE, 0.72),
 	]
 	for i in _lines.size():
 		_lines[i].width = widths[i]
@@ -108,11 +123,6 @@ func _build_path(full: Label, slash: Control, vexatonic: Label) -> void:
 	_append_wave([Vector2(0.1, 0), Vector2(0.28, -0.45), Vector2(0.39, 0.6),
 		Vector2(0.5, 0)], lower.end.x, size.x, y2)
 	_path.append(Vector2(size.x, y2))
-
-	_distances.resize(_path.size())
-	_distances[0] = 0.0
-	for i in range(1, _path.size()):
-		_distances[i] = _distances[i - 1] + _path[i - 1].distance_to(_path[i])
 
 
 func _append_wave(wave: Array, left: float, right: float, baseline: float) -> void:
