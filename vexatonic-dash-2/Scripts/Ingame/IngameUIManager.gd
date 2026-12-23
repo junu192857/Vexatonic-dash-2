@@ -198,7 +198,7 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, 0.1)
 	tween.parallel().tween_property(full_text, "position:x", full_x, FLY_TIME) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_interval(0.4)
+	tween.tween_interval(0.2)
 
 	# 빛이 양끝에서 줄어드는 동안 VEXATONIC도 동시에 제자리로 들어온다.
 	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -218,7 +218,7 @@ func _flash_full_vexatonic() -> void:
 	vexatonic_flash.modulate.a = 1.0
 	vexatonic_flash.show()
 	var flash_tween := vexatonic_flash.create_tween()
-	flash_tween.tween_property(vexatonic_flash, "modulate:a", 0.2, 3.0) \
+	flash_tween.tween_property(vexatonic_flash, "modulate:a", 0.2, 4.0) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	flash_tween.tween_callback(vexatonic_flash.hide)
 
@@ -246,7 +246,7 @@ func _play_lamp_animation(lamp: GameEnums.ComboLamp, perfect_paint: bool) -> voi
 		perfect_paint_text.show()
 		tween.tween_property(perfect_paint_text, "modulate:a", 1.0, 1.0)
 
-	tween.tween_interval(2.0)
+	tween.tween_interval(4.0)
 	await tween.finished
 	_hide_lamps()
 	perfect_paint_text.position.y = paint_y
