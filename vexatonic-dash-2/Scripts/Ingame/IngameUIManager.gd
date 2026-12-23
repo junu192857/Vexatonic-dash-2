@@ -151,7 +151,6 @@ const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
 func _animate_full_combo(tween: Tween) -> void:
 	const DURATION := 4.0
-	const SHADOW_PULSES := 4.0
 	full_combo.show()
 	full_combo.queue_redraw()
 	_emit_full_combo_dots()
@@ -159,11 +158,23 @@ func _animate_full_combo(tween: Tween) -> void:
 	full_combo_flash.modulate.a = 0.5
 	tween.tween_property(full_combo_flash, "modulate:a", 0.1, DURATION) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_method(_pulse_full_combo_shadow, 0.0, SHADOW_PULSES, DURATION)
+	_flicker_full_combo_shadow(tween, DURATION)
 
 
-func _pulse_full_combo_shadow(cycles: float) -> void:
-	full_combo_shadow.modulate.a = 0.5 + 0.5 * cos(TAU * cycles)
+func _flicker_full_combo_shadow(tween: Tween, duration: float) -> void:
+	full_combo_shadow.show()
+	var rng := RandomNumberGenerator.new()
+	var time := rng.randf_range(0.25, 0.5)
+	# 짧게 두세 번 깜빡인 뒤에는 잠시 켜 둔다. 마지막에는 항상 켜진 채로 끝낸다.
+	while time < duration:
+		for i in rng.randi_range(2, 3):
+			var on_time := time + rng.randf_range(0.06, 0.14)
+			if on_time >= duration:
+				return
+			tween.parallel().tween_callback(full_combo_shadow.hide).set_delay(time)
+			tween.parallel().tween_callback(full_combo_shadow.show).set_delay(on_time)
+			time = on_time + rng.randf_range(0.08, 0.18)
+		time += rng.randf_range(0.35, 0.7)
 
 
 func _full_combo_text_size() -> Vector2:
