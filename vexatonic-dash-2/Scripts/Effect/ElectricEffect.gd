@@ -1,11 +1,11 @@
 class_name ElectricEffect
 extends Control
 
-@export var electric_color := Color("#ffe600")
+@export var electric_color := Color("ff23ffff")
 @export_range(1.0, 20.0, 0.5, "suffix:px") var line_width := 7.0
 @export_range(1.0, 96.0, 1.0, "suffix:px") var glow_width := 32.0
-@export_range(0.0, 2.0, 0.05) var glow_strength := 1.0
-@export_range(0.1, 5.0, 0.1, "suffix:s") var duration := 2.0
+@export_range(0.0, 2.0, 0.05) var glow_strength := 3.0
+@export_range(0.1, 5.0, 0.1, "suffix:s") var duration := 1.0
 @export_range(0.0, 200.0, 1.0, "suffix:px") var amplitude := 80.0
 ## 전류가 지나간 뒤에도 남는 선의 불투명도
 @export_range(0.0, 1.0, 0.01) var trail_alpha := 0.32
