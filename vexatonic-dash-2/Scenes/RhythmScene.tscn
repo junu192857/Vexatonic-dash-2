@@ -96,6 +96,16 @@ fill_to = Vector2(1, 0.5)
 offsets = PackedFloat32Array(0, 0.32, 0.72, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0.82, 1, 1, 1, 0.4, 0.9, 1, 0.65, 0.2, 0.72, 1, 0)
 
+[sub_resource type="Gradient" id="Gradient_do0g3"]
+offsets = PackedFloat32Array(0, 0.4722222, 0.60353535, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0.93333334, 1, 1, 0, 0.93333316, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_do0g3"]
+gradient = SubResource("Gradient_do0g3")
+fill_from = Vector2(0.5, 0.1)
+fill_to = Vector2(0.5, 0.90000004)
+metadata/_snap_enabled = true
+
 [sub_resource type="Gradient" id="Gradient_beam"]
 offsets = PackedFloat32Array(0, 0.05, 0.16, 0.35, 0.65, 1)
 colors = PackedColorArray(1, 1, 1, 1, 1, 0.95, 1, 1, 1, 0.48, 0.88, 0.95, 1, 0.12, 0.65, 0.62, 0.84, 0.04, 0.8, 0.16, 0.6, 0, 0.86, 0)
@@ -576,6 +586,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="FullCombo" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=1601809348]
+visible = false
 material = SubResource("CanvasItemMaterial_beam")
 layout_mode = 1
 anchors_preset = 15
@@ -611,15 +622,15 @@ color_ramp = SubResource("Gradient_combo_fade")
 
 [node name="FullComboText" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=749141514]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -750.0
-offset_top = -200.0
-offset_right = 750.0
-offset_bottom = 20.0
+anchors_preset = -1
+anchor_left = 0.109000005
+anchor_top = 0.38900003
+anchor_right = 0.89100003
+anchor_bottom = 0.59300005
+offset_left = 0.71998596
+offset_top = -0.120025635
+offset_right = -0.7200928
+offset_bottom = -0.44006348
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0.43, 0.87, 1, 1)
@@ -638,17 +649,19 @@ vertical_alignment = 1
 [node name="FullComboShadow" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullCombo/FullComboText" unique_id=1601809350]
 show_behind_parent = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -58.0
-offset_top = 78.0
-offset_right = -58.0
-offset_bottom = 78.0
+anchors_preset = -1
+anchor_left = -0.039
+anchor_top = 0.35500002
+anchor_right = 0.961
+anchor_bottom = 1.355
+offset_left = 0.5
+offset_top = -0.1000061
+offset_right = 0.5
+offset_bottom = -0.1000061
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0)
-theme_override_colors/font_outline_color = Color(0.76, 0.95, 1, 0.42)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 0.41960785)
 theme_override_constants/outline_size = 9
 theme_override_fonts/font = ExtResource("94_vexa_lamp")
 theme_override_font_sizes/font_size = 200
@@ -656,8 +669,8 @@ text = "FULL COMBO"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Flash" type="ColorRect" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=1601809351]
-modulate = Color(1, 1, 1, 0)
+[node name="FullComboFlash" type="TextureRect" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=303592196]
+modulate = Color(1, 1, 1, 0.49803922)
 z_index = 1
 layout_mode = 1
 anchors_preset = 15
@@ -666,7 +679,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.85, 0.97, 1, 0.9)
+texture = SubResource("GradientTexture2D_do0g3")
 
 [node name="FullVexatonic" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=536036725]
 visible = false
