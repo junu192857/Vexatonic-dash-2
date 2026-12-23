@@ -20,7 +20,7 @@ extends Node
 
 @onready var game_over_text: Label = lampTextHolder.get_node("GameOverText")
 @onready var game_finished_text: Label = lampTextHolder.get_node("GameFinishedText")
-@onready var full_combo_text: Label = lampTextHolder.get_node("FullComboText")
+@onready var full_combo: FullComboEffect = lampTextHolder.get_node("FullCombo")
 @onready var full_vexatonic: Control = lampTextHolder.get_node("FullVexatonic")
 @onready var electric_effect: ElectricEffect = canvasLayer.get_node("Control/ElectricEffect")
 @onready var full_text: Label = full_vexatonic.get_node("FullText")
@@ -97,11 +97,12 @@ func refresh_UI():
 
 
 func _hide_lamps() -> void:
+	full_combo.stop()
 	electric_effect.stop()
 	if _beam_pulse:
 		_beam_pulse.kill()
 		_beam_pulse = null
-	for lamp in [game_over_text, game_finished_text, full_combo_text, full_vexatonic, perfect_paint_text]:
+	for lamp in [game_over_text, game_finished_text, full_vexatonic, perfect_paint_text]:
 		lamp.hide()
 
 
@@ -227,7 +228,7 @@ func _play_lamp_animation(lamp: GameEnums.ComboLamp, perfect_paint: bool) -> voi
 		GameEnums.ComboLamp.None:
 			game_finished_text.show()
 		GameEnums.ComboLamp.FullCombo:
-			full_combo_text.show()
+			full_combo.play()
 		GameEnums.ComboLamp.FullVexatonic:
 			_animate_full_vexatonic(tween)
 
@@ -237,6 +238,8 @@ func _play_lamp_animation(lamp: GameEnums.ComboLamp, perfect_paint: bool) -> voi
 			# 두 줄로 구성된 램프 아래에 배치한다.
 			perfect_paint_text.position.y = full_vexatonic.position.y + full_vexatonic.size.y
 		else:
+			if lamp == GameEnums.ComboLamp.FullCombo:
+				perfect_paint_text.position.y = full_combo.shadow.get_global_rect().end.y - lampTextHolder.global_position.y
 			tween.tween_interval(0.7)
 		perfect_paint_text.modulate.a = 0.0
 		perfect_paint_text.show()

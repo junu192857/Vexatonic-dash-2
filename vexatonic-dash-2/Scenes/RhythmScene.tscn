@@ -42,6 +42,7 @@
 [ext_resource type="Script" uid="uid://unwjnmmrdxq6" path="res://Scripts/Ingame/TrackInfo.gd" id="93_track"]
 [ext_resource type="FontFile" uid="uid://cjnp3ijv3elar" path="res://Fonts/VexaLamp.ttf" id="94_vexa_lamp"]
 [ext_resource type="Script" uid="uid://d345w20wu74kt" path="res://Scripts/Effect/ElectricEffect.gd" id="95_electric"]
+[ext_resource type="Script" uid="uid://rgq7md2ehd82" path="res://Scripts/Effect/FullComboEffect.gd" id="96_combo"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -79,6 +80,22 @@ height = 4
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_beam"]
 blend_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_combo_dot"]
+offsets = PackedFloat32Array(0, 0.33, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.95, 1, 1, 1, 0.28, 0.88, 1, 0.42, 0, 0.5, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_combo_dot"]
+gradient = SubResource("Gradient_combo_dot")
+width = 20
+height = 20
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_combo_fade"]
+offsets = PackedFloat32Array(0, 0.32, 0.72, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.82, 1, 1, 1, 0.4, 0.9, 1, 0.65, 0.2, 0.72, 1, 0)
 
 [sub_resource type="Gradient" id="Gradient_beam"]
 offsets = PackedFloat32Array(0, 0.05, 0.16, 0.35, 0.65, 1)
@@ -559,27 +576,98 @@ text = "Game Finished"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FullComboText" type="Label" parent="CanvasLayer/Control/LampTextHolder" unique_id=749141514]
+[node name="FullCombo" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=1601809348]
 visible = false
-clip_contents = true
+material = SubResource("CanvasItemMaterial_beam")
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 0.3
-anchor_right = 0.85
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("96_combo")
+
+[node name="Dots" type="CPUParticles2D" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=1601809349]
+material = SubResource("CanvasItemMaterial_beam")
+emitting = false
+amount = 112
+lifetime = 1.55
+one_shot = true
+explosiveness = 0.91
+lifetime_randomness = 0.34
+local_coords = true
+texture = SubResource("GradientTexture2D_combo_dot")
+emission_shape = 5
+direction = Vector2(1, 0)
+spread = 32.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 145.0
+initial_velocity_max = 395.0
+damping_min = 72.0
+damping_max = 125.0
+scale_amount_min = 0.45
+scale_amount_max = 1.15
+color_ramp = SubResource("Gradient_combo_fade")
+
+[node name="FullComboText" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=749141514]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
 anchor_bottom = 0.5
-focus_mode = 3
-mouse_filter = 0
-theme_override_colors/font_color = Color(0, 0.9019608, 1, 1)
-theme_override_colors/font_shadow_color = Color(0.37576506, 0.7707434, 0.99999994, 0.3137255)
-theme_override_constants/shadow_offset_x = 5
-theme_override_constants/shadow_offset_y = 5
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_outline_size = 10
-theme_override_font_sizes/font_size = 150
-text = "FULL COMBO!"
+offset_left = -750.0
+offset_top = -200.0
+offset_right = 750.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.43, 0.87, 1, 1)
+theme_override_colors/font_outline_color = Color(0.015, 0.13, 0.32, 1)
+theme_override_colors/font_shadow_color = Color(0.04, 0.55, 1, 0.98)
+theme_override_constants/shadow_offset_x = -3
+theme_override_constants/shadow_offset_y = 7
+theme_override_constants/outline_size = 9
+theme_override_constants/shadow_outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 200
+text = "FULL COMBO"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="FullComboShadow" type="Label" parent="CanvasLayer/Control/LampTextHolder/FullCombo/FullComboText" unique_id=1601809350]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -58.0
+offset_top = 78.0
+offset_right = -58.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0)
+theme_override_colors/font_outline_color = Color(0.76, 0.95, 1, 0.42)
+theme_override_constants/outline_size = 9
+theme_override_fonts/font = ExtResource("94_vexa_lamp")
+theme_override_font_sizes/font_size = 200
+text = "FULL COMBO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Flash" type="ColorRect" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=1601809351]
+modulate = Color(1, 1, 1, 0)
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.85, 0.97, 1, 0.9)
 
 [node name="FullVexatonic" type="Control" parent="CanvasLayer/Control/LampTextHolder" unique_id=536036725]
 layout_mode = 1
