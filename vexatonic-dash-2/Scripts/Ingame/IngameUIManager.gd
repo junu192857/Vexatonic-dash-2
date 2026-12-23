@@ -136,21 +136,45 @@ const COUNT_PADDING_COLOR := Color(1, 1, 1, 0.4)
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
 func _animate_full_vexatonic(tween: Tween) -> void:
-	full_text.modulate.a = 0.0
-	vexatonic_text.modulate.a = 0.0
+	const SETTLE_TIME := 0.3
+	const MARGIN := 32.0
+	var full_x := full_text.position.x
+	var vexatonic_x := vexatonic_text.position.x
+	var slash_position := slash.position
+	var core_color := slash.color
+	var glow_width := slash.glow_width
+	var border_color := slash.border_color
+
+	# 램프 영역은 화면 전체를 채운다. 그림자까지 화면 밖에서 출발시킨다.
+	var screen_left := -full_vexatonic.position.x
+	full_text.position.x = screen_left - full_text.size.x - MARGIN
+	vexatonic_text.position.x = screen_left + lampTextHolder.size.x + MARGIN
+
+	# 사선의 오른쪽 위 끝을 같은 기울기로 화면 위까지 연장해 발사점으로 사용한다.
+	var top_distance := full_vexatonic.position.y + slash_position.y + MARGIN
+	var beam_scale := (lampTextHolder.size.y + 2.0 * MARGIN) / slash.size.y
 	slash.pivot_offset = Vector2(slash.size.x, 0.0)
+	slash.position += Vector2(slash.size.x / slash.size.y, -1.0) * top_distance
 	slash.scale = Vector2.ZERO
+	slash.color = Color(2.0, 2.0, 2.0)
+	slash.glow_width = 32.0
+	slash.border_color = Color(1.5, 0.75, 1.25)
 	full_vexatonic.show()
 
-	# FULL → 오른쪽 위에서 왼쪽 아래로 뻗는 사선 → VEXATONIC (총 0.7초)
-	tween.tween_property(full_text, "position:x", full_text.position.x, 0.2) \
-		.from(full_text.position.x - 90.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(full_text, "modulate:a", 1.0, 0.2)
-	tween.tween_property(slash, "scale", Vector2.ONE, 0.2) \
+	tween.tween_property(full_text, "position:x", full_x, 0.2) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	tween.tween_property(vexatonic_text, "position:x", vexatonic_text.position.x, 0.3) \
-		.from(vexatonic_text.position.x + 135.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tween.parallel().tween_property(vexatonic_text, "modulate:a", 1.0, 0.3)
+	tween.tween_property(slash, "scale", Vector2.ONE * beam_scale, 0.16)
+	tween.tween_interval(0.04)
+
+	# 빛이 양끝에서 줄어드는 동안 VEXATONIC도 동시에 제자리로 들어온다.
+	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(slash, "position", slash_position, SETTLE_TIME)
+	tween.parallel().tween_property(slash, "scale", Vector2.ONE, SETTLE_TIME)
+	tween.parallel().tween_property(slash, "color", core_color, SETTLE_TIME)
+	tween.parallel().tween_property(slash, "glow_width", glow_width, SETTLE_TIME)
+	tween.parallel().tween_property(slash, "border_color", border_color, SETTLE_TIME)
+	tween.parallel().tween_property(vexatonic_text, "position:x", vexatonic_x, SETTLE_TIME)
+	tween.set_trans(Tween.TRANS_LINEAR)
 
 
 func _play_lamp_animation(lamp: GameEnums.ComboLamp, perfect_paint: bool) -> void:
