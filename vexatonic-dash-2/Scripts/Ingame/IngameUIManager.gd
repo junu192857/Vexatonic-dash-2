@@ -27,7 +27,7 @@ extends Node
 @onready var slash: PolygonControl = full_vexatonic.get_node("Slash")
 @onready var side_glow: NinePatchRect = slash.get_node("SideGlow")
 @onready var vexatonic_text: Label = full_vexatonic.get_node("VexatonicText")
-@onready var vexatonic_flash: ColorRect = lampTextHolder.get_node("VexatonicFlash")
+@onready var vexatonic_flash: TextureRect = lampTextHolder.get_node("VexatonicFlash")
 @onready var perfect_paint_text: Label = lampTextHolder.get_node("PerfectPaintText")
 
 @onready var resultPanel = resultPanelHolder.get_node("ResultPanel")
@@ -198,7 +198,7 @@ func _flash_full_vexatonic() -> void:
 	vexatonic_flash.modulate.a = 1.0
 	vexatonic_flash.show()
 	var flash_tween := vexatonic_flash.create_tween()
-	flash_tween.tween_property(vexatonic_flash, "modulate:a", 0.0, 3.0) \
+	flash_tween.tween_property(vexatonic_flash, "modulate:a", 0.2, 3.0) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	flash_tween.tween_callback(vexatonic_flash.hide)
 
