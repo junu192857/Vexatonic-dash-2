@@ -530,7 +530,7 @@ func generate_preview(selected: int) -> Node2D:
 			my_preview = NOTE_SCENE.instantiate()
 			add_child(my_preview)
 			if (adjusted_toggled or selected_note == 14):
-				my_preview.set_line()
+				my_preview.set_editor_line(adjusted_toggled, selected_color)
 			my_preview.position = get_preview_pos_for_note()
 			my_preview.set_color(selected_color)
 		else: #Note이고 Placing인 경우: 무조건 LongNote
@@ -540,7 +540,7 @@ func generate_preview(selected: int) -> Node2D:
 			my_preview = NOTE_SCENE.instantiate()
 			add_child(my_preview)
 			if (adjusted_toggled or selected_note == 14):
-				my_preview.set_line()
+				my_preview.set_editor_line(adjusted_toggled, selected_color)
 			my_preview.position = long_start_pos
 			my_preview.set_color(selected_color)
 			
@@ -746,7 +746,7 @@ func put_keyframe_indicator():
 	var indicator = NOTE_SCENE.instantiate()
 	add_child(indicator)
 	indicator.global_position = Vector2(PositionCalculator.get_posx_from_time(target_keyframe.kf.x), target_keyframe.kf.y)
-	indicator.sprite.modulate = Color(0,0,0)
+	indicator.body.modulate = Color(0,0,0)
 	return indicator
 
 # 마우스가 정상 위치에 있는지 확인. 해당 위치에 있어야 preview를 볼 수 있다.
@@ -1360,6 +1360,8 @@ func save_chart_automatically():
 		save_chart()
 
 func save_chart():
+	if levelData == null or loadPanel.visible:
+		return
 	if (!chart_loaded):
 		if save_difficulty == -1:
 			savePanel.get_node("OnlyForNewSave/WarningLabel").text = "WARNING: Please set difficulty"
@@ -1451,6 +1453,8 @@ func find_chart():
 	loadPanel.get_node("FileDialog").popup()
 
 func select_chart(path: String):
+	if chart_loaded:
+		return
 	chart_path = path
 	var dir = DirAccess.open(path.get_base_dir())
 	for file in dir.get_files():
@@ -1497,17 +1501,39 @@ func select_chart(path: String):
 	
 
 func finish_load_chart():
-	parse(chart_path)
-	chart_loaded = true
-	loadPanel.visible = false
+	if chart_loaded or levelData == null:
+		return
+	editor_ready = false
+	# 실패한 시도의 레인이나 노트가 다음 불러오기에 섞이지 않도록 분리한다.
+	var candidate := LevelData.new()
+	candidate.metadata = levelData.metadata
+	var result := ChartParser.parse_chart(chart_path, candidate, true)
+	if result == null or not result.error.is_empty():
+		var message := "Invalid chart." if result == null else result.error
+		var location := "Line %d" % result.line if result != null and result.line > 0 else "Chart"
+		loadPanel.get_node("MusicLabel").text = "%s - %s" % [location, message]
+		loadPanel.visible = true
+		return
+
+	# 노드 생성까지 끝나기 전에는 원본을 자동 저장 대상으로 등록하지 않는다.
+	var previous_count := get_child_count()
+	if not _build_chart_nodes(candidate):
+		for i in range(previous_count, get_child_count()):
+			get_child(i).queue_free()
+		loadPanel.get_node("MusicLabel").text = "Could not build chart."
+		loadPanel.visible = true
+		return
+
+	levelData = candidate
 	levelData.triggers.append(EditorTrigger.new(Trigger.TYPE.BPM, GameConstants.INFINITE, 60.0, 0.0, 0.0))
 	initiate_editor()
 	place_bar_lines()
-	
+	loadPanel.visible = false
+	chart_loaded = true
 
-func parse(chart_path: String):
-	ChartParser.parse_chart(chart_path, levelData, true)
-	for lane in levelData.lanes:
+
+func _build_chart_nodes(data: LevelData) -> bool:
+	for lane in data.lanes:
 		for i in range(lane.keyframes.size() - 1):
 			var start_time = lane.keyframes[i].kf.x
 			var start_pos = Vector2(PositionCalculator.get_posx_from_time(start_time), lane.keyframes[i].kf.y)
@@ -1521,9 +1547,9 @@ func parse(chart_path: String):
 			lane.add_editor_connector(connector)
 			
 	
-	for noteData in levelData.noteDatas:
+	for noteData in data.noteDatas:
 		var note: ENote = NOTE_SCENE.instantiate()
-		var lane = Lane.find_lane(levelData.lanes, noteData.lane)
+		var lane = Lane.find_lane(data.lanes, noteData.lane)
 		note.set_data(noteData)
 		add_child(note)
 		if (noteData.adjusted):
@@ -1567,7 +1593,7 @@ func parse(chart_path: String):
 			marker.is_marker = true
 			marker.global_position = Vector2(PositionCalculator.get_posx_from_time(noteData.end_time), lane.get_height(noteData.end_time))
 	
-	for trigger: EditorTrigger in levelData.triggers:
+	for trigger: EditorTrigger in data.triggers:
 		var trigger_node
 		match trigger.type:
 			Trigger.TYPE.Move:
@@ -1587,7 +1613,8 @@ func parse(chart_path: String):
 		trigger.assign_node(trigger_node)
 		trigger.unselect_trigger()
 		trigger.show_data()
-	
+	return true
+
 # ================================ 편의 기능 ============================
 
 var music_playing: bool = false
