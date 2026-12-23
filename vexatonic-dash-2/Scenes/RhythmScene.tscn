@@ -639,12 +639,14 @@ expand_mode = 1
 
 [node name="Slash" type="Control" parent="CanvasLayer/Control/LampTextHolder/FullVexatonic" unique_id=1601809342]
 anchors_preset = 0
-offset_left = 404.0
-offset_right = 638.0
-offset_bottom = 500.0
+offset_left = 630.3702
+offset_right = 645.6298
+offset_bottom = 552.0471
+rotation = 0.4377215
+pivot_offset_ratio = Vector2(0.5, 0)
 mouse_filter = 2
 script = ExtResource("92_polygon")
-points = PackedVector2Array(1, 0, 0.536, 0.5, 0, 1, 0.464, 0.5)
+points = PackedVector2Array(0, 0, 1, 0, 1, 1, 0, 1)
 color = Color(1, 0.94, 1, 1)
 border_width = 3.0
 border_color = Color(1, 0.22, 0.77, 1)

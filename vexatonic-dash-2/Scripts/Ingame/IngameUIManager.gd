@@ -143,20 +143,20 @@ const COUNT_PADDING_COLOR := Color(1, 1, 1, 0.4)
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
 func _fit_slash_to_screen() -> void:
-	# 기존 기울기를 유지하며 화면 상단부터 하단까지 사선을 연장한다.
-	var top := -full_vexatonic.position.y
-	var ratio := lampTextHolder.size.y / slash.size.y
-	var slope := slash.size.x / slash.size.y
-	var right := slash.position.x + slash.size.x + (slash.position.y - top) * slope
-	slash.size *= ratio
-	slash.position = Vector2(right - slash.size.x, top)
+	# 회전한 직사각형의 폭은 고정하고 양 끝의 테두리는 화면 밖에 둔다.
+	const OVERSCAN := 16.0
+	var direction := Vector2.DOWN.rotated(slash.rotation)
+	var pivot := slash.size * slash.pivot_offset_ratio
+	var origin := slash.position + pivot
+	origin -= direction * ((full_vexatonic.position.y + origin.y) / direction.y)
+	beam_source.position = origin - beam_source.size * 0.5
 
-	# 중앙 두 꼭짓점의 실제 간격과 발사 시 후광 폭은 그대로 유지한다.
-	var points := slash.points.duplicate()
-	for i in [1, 3]:
-		points[i].x = 0.5 + (points[i].x - 0.5) / ratio
-	slash.points = points
-	side_glow.size.x *= ratio
+	var length := lampTextHolder.size.y / direction.y + 2.0 * OVERSCAN
+	side_glow.size.x *= length / slash.size.y
+	slash.size.y = length
+	slash.position = origin - pivot - direction * OVERSCAN
+	side_glow.size.y = length + side_glow.patch_margin_top + side_glow.patch_margin_bottom
+	side_glow.position = (slash.size - side_glow.size) * 0.5
 
 
 func _animate_full_vexatonic(tween: Tween) -> void:
@@ -173,27 +173,17 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 	full_text.position.x = screen_left - full_text.size.x - MARGIN
 	vexatonic_text.position.x = screen_left + lampTextHolder.size.x + MARGIN
 
-	# 사선의 위쪽 끝에 광원을 고정한다.
-	var direction := Vector2(-slash.size.x, slash.size.y)
-	slash.pivot_offset = Vector2(slash.size.x, 0.0)
-	beam_source.position = slash.position + slash.pivot_offset - beam_source.size * 0.5
 	beam_source.modulate.a = 0.0
-
-	# 후광의 양 끝은 둥글게 유지하고, 가운데만 사선 길이만큼 늘린다.
-	side_glow.size.y = direction.length() + side_glow.patch_margin_top + side_glow.patch_margin_bottom
-	side_glow.pivot_offset = side_glow.size * 0.5
-	side_glow.position = slash.size * 0.5 - side_glow.pivot_offset
-	side_glow.rotation = Vector2.DOWN.angle_to(direction)
 	side_glow.modulate.a = 1.0
 	slash.hide()
-	slash.scale = Vector2.ZERO
+	slash.scale.y = 0.0
 	slash.color = Color(2.0, 2.0, 2.0)
 	slash.border_color = Color(1.5, 0.75, 1.25)
 	full_vexatonic.show()
 
 	tween.tween_property(beam_source, "modulate:a", 1.0, 0.7)
 	tween.tween_callback(slash.show)
-	tween.tween_property(slash, "scale", Vector2.ONE, 0.1)
+	tween.tween_property(slash, "scale:y", 1.0, 0.1)
 	tween.parallel().tween_property(full_text, "position:x", full_x, FLY_TIME) \
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_interval(0.2)
