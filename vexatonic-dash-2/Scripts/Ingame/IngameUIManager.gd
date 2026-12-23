@@ -27,6 +27,7 @@ extends Node
 @onready var slash: PolygonControl = full_vexatonic.get_node("Slash")
 @onready var side_glow: NinePatchRect = slash.get_node("SideGlow")
 @onready var vexatonic_text: Label = full_vexatonic.get_node("VexatonicText")
+@onready var vexatonic_flash: ColorRect = lampTextHolder.get_node("VexatonicFlash")
 @onready var perfect_paint_text: Label = lampTextHolder.get_node("PerfectPaintText")
 
 @onready var resultPanel = resultPanelHolder.get_node("ResultPanel")
@@ -182,6 +183,7 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 	# 빛이 양끝에서 줄어드는 동안 VEXATONIC도 동시에 제자리로 들어온다.
 	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(vexatonic_text, "position:x", vexatonic_x, FLY_TIME)
+	tween.parallel().tween_callback(_flash_full_vexatonic)
 	tween.parallel().tween_property(beam_source, "modulate:a", 0.0, FLY_TIME)
 	tween.parallel().tween_property(side_glow, "modulate:a", 0.0, FLY_TIME)
 	tween.parallel().tween_property(slash, "position", slash_position, FLY_TIME)
@@ -189,6 +191,16 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 	tween.parallel().tween_property(slash, "color", core_color, FLY_TIME)
 	tween.parallel().tween_property(slash, "border_color", border_color, FLY_TIME)
 	tween.set_trans(Tween.TRANS_LINEAR)
+
+
+func _flash_full_vexatonic() -> void:
+	# Perfect Paint와 결과 패널의 등장 시간을 유지하면서 잔광만 3초간 남긴다.
+	vexatonic_flash.modulate.a = 1.0
+	vexatonic_flash.show()
+	var flash_tween := vexatonic_flash.create_tween()
+	flash_tween.tween_property(vexatonic_flash, "modulate:a", 0.0, 3.0) \
+		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	flash_tween.tween_callback(vexatonic_flash.hide)
 
 
 func _play_lamp_animation(lamp: GameEnums.ComboLamp, perfect_paint: bool) -> void:
