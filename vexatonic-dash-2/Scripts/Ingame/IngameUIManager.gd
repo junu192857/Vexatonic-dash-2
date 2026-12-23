@@ -150,12 +150,20 @@ const COUNT_PADDING_COLOR := Color(1, 1, 1, 0.4)
 const RANK_NAMES = ["", "D", "C", "B", "A", "AA", "AAA", "S", "SS", "SSS", "V"]
 
 func _animate_full_combo(tween: Tween) -> void:
+	const DURATION := 4.0
+	const SHADOW_PULSES := 4.0
 	full_combo.show()
 	full_combo.queue_redraw()
 	_emit_full_combo_dots()
+	electric_effect.play_straight(full_combo_text)
 	full_combo_flash.modulate.a = 0.5
-	tween.tween_property(full_combo_flash, "modulate:a", 0.1, 4.0) \
+	tween.tween_property(full_combo_flash, "modulate:a", 0.1, DURATION) \
 		.set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_method(_pulse_full_combo_shadow, 0.0, SHADOW_PULSES, DURATION)
+
+
+func _pulse_full_combo_shadow(cycles: float) -> void:
+	full_combo_shadow.modulate.a = 0.5 + 0.5 * cos(TAU * cycles)
 
 
 func _full_combo_text_size() -> Vector2:
