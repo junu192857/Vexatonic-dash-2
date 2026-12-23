@@ -42,7 +42,6 @@
 [ext_resource type="Script" uid="uid://unwjnmmrdxq6" path="res://Scripts/Ingame/TrackInfo.gd" id="93_track"]
 [ext_resource type="FontFile" uid="uid://cjnp3ijv3elar" path="res://Fonts/VexaLamp.ttf" id="94_vexa_lamp"]
 [ext_resource type="Script" uid="uid://d345w20wu74kt" path="res://Scripts/Effect/ElectricEffect.gd" id="95_electric"]
-[ext_resource type="Script" uid="uid://rgq7md2ehd82" path="res://Scripts/Effect/FullComboEffect.gd" id="96_combo"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -586,7 +585,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("96_combo")
 
 [node name="Dots" type="CPUParticles2D" parent="CanvasLayer/Control/LampTextHolder/FullCombo" unique_id=1601809349]
 material = SubResource("CanvasItemMaterial_beam")
@@ -1613,3 +1611,4 @@ visible = false
 
 [connection signal="status_updated" from="RhythmManager/IngameDataManager" to="RhythmManager/IngameUIManager" method="_on_status_update"]
 [connection signal="pressed" from="CanvasLayer/Control/ResultPanelHolder/ResultPanel/ConstantLabelHolder/Button" to="RhythmManager/IngameUIManager" method="_on_result_confirm"]
+[connection signal="draw" from="CanvasLayer/Control/LampTextHolder/FullCombo" to="RhythmManager/IngameUIManager" method="_draw_full_combo_glow"]
