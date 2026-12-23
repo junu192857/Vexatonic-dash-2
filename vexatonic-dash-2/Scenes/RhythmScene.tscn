@@ -664,6 +664,18 @@ text = "Perfect Paint"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="VexatonicFlash" type="ColorRect" parent="CanvasLayer/Control/LampTextHolder" unique_id=1601809346]
+visible = false
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
 [node name="ResultPanelHolder" type="ColorRect" parent="CanvasLayer/Control" unique_id=2075620177]
 visible = false
 z_index = 4
