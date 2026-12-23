@@ -41,6 +41,7 @@
 [ext_resource type="Script" uid="uid://biyd8nb610cfv" path="res://Scripts/UI/PolygonControl.gd" id="92_polygon"]
 [ext_resource type="Script" uid="uid://unwjnmmrdxq6" path="res://Scripts/Ingame/TrackInfo.gd" id="93_track"]
 [ext_resource type="FontFile" uid="uid://cjnp3ijv3elar" path="res://Fonts/VexaLamp.ttf" id="94_vexa_lamp"]
+[ext_resource type="Script" uid="uid://d345w20wu74kt" path="res://Scripts/Effect/ElectricEffect.gd" id="95_electric"]
 
 [sub_resource type="Environment" id="Environment_5h11f"]
 background_mode = 3
@@ -206,6 +207,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ElectricEffect" type="Control" parent="CanvasLayer/Control" unique_id=1601809347]
+visible = false
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("95_electric")
 
 [node name="RightCover" type="TextureRect" parent="CanvasLayer/Control" unique_id=791685082]
 visible = false

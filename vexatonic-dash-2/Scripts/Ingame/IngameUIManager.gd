@@ -22,6 +22,7 @@ extends Node
 @onready var game_finished_text: Label = lampTextHolder.get_node("GameFinishedText")
 @onready var full_combo_text: Label = lampTextHolder.get_node("FullComboText")
 @onready var full_vexatonic: Control = lampTextHolder.get_node("FullVexatonic")
+@onready var electric_effect: ElectricEffect = canvasLayer.get_node("Control/ElectricEffect")
 @onready var full_text: Label = full_vexatonic.get_node("FullText")
 @onready var beam_source: TextureRect = full_vexatonic.get_node("BeamSource")
 @onready var slash: PolygonControl = full_vexatonic.get_node("Slash")
@@ -96,6 +97,7 @@ func refresh_UI():
 
 
 func _hide_lamps() -> void:
+	electric_effect.stop()
 	if _beam_pulse:
 		_beam_pulse.kill()
 		_beam_pulse = null
@@ -188,7 +190,7 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 		.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_interval(0.2)
 
-	# 사선은 화면 전체에 유지하고 VEXATONIC이 도착한 뒤부터 광원만 점멸한다.
+	# VEXATONIC이 도착하면 광원 점멸과 전류를 동시에 시작한다.
 	tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tween.tween_property(vexatonic_text, "position:x", vexatonic_x, FLY_TIME)
 	tween.parallel().tween_callback(_flash_full_vexatonic)
@@ -196,6 +198,7 @@ func _animate_full_vexatonic(tween: Tween) -> void:
 	tween.parallel().tween_property(slash, "color", core_color, FLY_TIME)
 	tween.parallel().tween_property(slash, "border_color", border_color, FLY_TIME)
 	tween.tween_callback(_start_beam_pulse)
+	tween.parallel().tween_callback(electric_effect.play.bind(full_text, slash, vexatonic_text))
 	tween.set_trans(Tween.TRANS_LINEAR)
 
 
