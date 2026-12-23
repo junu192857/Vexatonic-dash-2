@@ -530,7 +530,7 @@ func generate_preview(selected: int) -> Node2D:
 			my_preview = NOTE_SCENE.instantiate()
 			add_child(my_preview)
 			if (adjusted_toggled or selected_note == 14):
-				my_preview.set_line()
+				my_preview.set_editor_line(adjusted_toggled, selected_color)
 			my_preview.position = get_preview_pos_for_note()
 			my_preview.set_color(selected_color)
 		else: #Note이고 Placing인 경우: 무조건 LongNote
@@ -540,7 +540,7 @@ func generate_preview(selected: int) -> Node2D:
 			my_preview = NOTE_SCENE.instantiate()
 			add_child(my_preview)
 			if (adjusted_toggled or selected_note == 14):
-				my_preview.set_line()
+				my_preview.set_editor_line(adjusted_toggled, selected_color)
 			my_preview.position = long_start_pos
 			my_preview.set_color(selected_color)
 			
